@@ -1,1 +1,7 @@
 *.apkg
+node_modules/
+dist-play/
+android/
+google-services.json
+*.keystore
+*.jks

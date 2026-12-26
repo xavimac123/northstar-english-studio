@@ -5,6 +5,7 @@ import {CARDS,DECKS} from './content-cards.js';
 import {UOE,READING,LIS} from './exam-index.js';
 import {mock,ruleOfDay} from './learn.js';
 import {GRAM} from './content-learn.js';
+import {invite} from './cloud.js';
 import {SCENES} from './scenes.js';
 
 export const SK={uoe:['Use of English','g'],reading:['Reading','r'],listening:['Listening','l'],writing:['Writing','w'],speaking:['Speaking','s'],test:['Evaluación','g'],rest:['Descanso','g']};
@@ -65,7 +66,7 @@ export function vToday(){const fo=focus();const k=S.settings.week[day()],[n]=SK[
  const g=ruleOfDay();
  const step=(done,t,s,min,href,lab,col)=>`<li class="step ${done?'done':''}" style="--k:var(--${col})"><span class="dot">${done?icon('check'):''}</span><div><h3>${t}</h3><p>${s}</p></div><small>${min} min</small><a class="btn ${done?'':'main'}" href="${href}">${done?'Repetir':lab}</a></li>`;
  const mon=addDays(iso(),-((day()+6)%7));
- return `<section class="hero"><div class="herot"><h1>${fmt(iso(),{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</h1>
+ return `${invite()}<section class="hero"><div class="herot"><h1>${fmt(iso(),{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</h1>
  <p>${verdict()}</p>${x&&left>=0?`<p class="count"><b>${left}</b> ${left===1?'día':'días'} para tu examen, el ${fmt(x,{day:'numeric',month:'long',year:'numeric'})}</p>`:`<a class="btn star" href="#/ajustes">Poner fecha al examen</a>`}</div>${sky()}</section>
  ${S.settings.migrated?`<div class="note">Tus registros de la versión anterior ya están aquí. Los errores y frases del diario pasaron a Repaso. ${btn('Entendido','migok')}</div>`:''}
  <section><h2>Tu sesión de hoy: ${n}</h2><ol class="steps">

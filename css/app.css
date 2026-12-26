@@ -130,3 +130,6 @@ dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);paddi
 .lis form{display:grid;gap:12px;margin-top:18px}.lis input{font-size:24px;text-align:center;padding:12px}.spell{font:600 30px/1.4 "Atkinson Hyperlegible Next",sans-serif;letter-spacing:.06em}.spell del{color:var(--bad)}.spell ins{color:var(--ok);text-decoration:underline;text-underline-offset:5px}.okt{color:var(--ok)}
 .lvs{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 18px}#dkmake .ck{border-top:1px solid var(--line);padding:9px 0}#dkmake .btn{margin-top:14px}
 #dk{display:grid;gap:18px}#dk>*{margin-top:0;margin-bottom:0}#dk .grades{position:sticky;bottom:16px;z-index:2}@media(max-width:860px){#dk .grades{bottom:calc(84px + env(safe-area-inset-bottom))}}
+/* cuenta y anuncios */
+.cog.in{position:relative}.cog.in::after{content:'';position:absolute;right:4px;top:6px;width:9px;height:9px;border-radius:50%;background:#6fdca2;border:2px solid var(--night)}
+@media(max-width:760px){#nav{bottom:var(--ad,0px)}#main{padding-bottom:calc(110px + var(--ad,0px))}}

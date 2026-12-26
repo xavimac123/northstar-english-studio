@@ -2,7 +2,8 @@ import {S,all,put,drop,iso,addDays,uid,media} from './store.js';
 import {$,$$,esc,fmt,icon,btn,link,bar,seg,toast,ask,shuffle,playSeg} from './ui.js';
 import {LESSONS,SKILLS,LEVELS} from './content-kids.js';
 import {UNITS,ORDER} from './content-units.js';
-import {KCAN} from './content-tech.js';
+import {KCAN} from './content-kcan.js';
+import {vMethodKids} from './method-kids.js';
 const head=(t,s,back)=>`<header class="ph">${back?`<a class="back" href="${back}">${icon('back')}Volver</a>`:''}<h1>${t}</h1>${s?`<p>${s}</p>`:''}</header>`;
 export const age=s=>{if(!/^\d{4}-\d{2}$/.test(s.born||''))return null;const [y,m]=s.born.split('-').map(Number),d=new Date();return d.getFullYear()-y-(d.getMonth()+1<m?1:0)};
 const LV={'Pre-A1':'Primeros pasos',A1:'Principiante',A2:'Elemental'},lvOf=s=>KCAN[s.cefr]?s.cefr:'Pre-A1',can=(s,l)=>{const f=Object.entries(KCAN[l]).flatMap(([k,a])=>a.map((_,i)=>`k-${s.id}-${l}-${k}-${i}`));return[f.filter(i=>S.cando[i]?.v===1).length,f.length]};
@@ -96,3 +97,8 @@ export function forms(f){const d=new FormData(f);
  if(f.id==='klass'){const who=d.getAll('who');if(!who.length){toast('Marca quién participó');return}const old=S.classes[f.dataset.id]?.obs||{},obs={...old};for(const s of who){const o={note:d.get('n-'+s).trim()};for(const q of SKILLS){const v=d.get(`o-${s}-${q}`);if(v!==null)o[q]=+v}obs[s]=o}
   put('classes',f.dataset.id||'c'+uid(),{date:d.get('date'),min:+d.get('min'),lesson:+d.get('lesson'),topic:d.get('topic').trim(),who,did:d.get('did').trim(),home:d.get('home').trim(),obs,photos});toast('Clase guardada');location.hash='#/k/registro'}}
 export function change(e){if(e.dataset.can){put('cando',e.dataset.can,{v:e.checked?1:0,date:iso()});const op=$$('details[open]').map(d=>d.dataset.lv);return{op}}if(e.name==='who')$(`.obs[data-s="${e.value}"]`).hidden=!e.checked;if(e.name==='lesson')$('#topicf').hidden=e.value!=='0';if(e.id==='phin')addPhotos(e)}
+// Lo que main.js necesita para mostrar este espacio.
+export const NAV=[['k','Inicio','today'],['k/lecciones','Lecciones','lessons'],['k/registro','Registro','log'],['k/informe','Informe','report'],['ajustes','Ajustes','gear']];
+export const PARENT={'k/nino':'k','k/leccion':'k/lecciones','k/hoja':'k/lecciones','k/unidad':'k/lecciones','k/cuento':'k/lecciones','k/repaso':'k/lecciones','k/metodo':'k/lecciones','k/registrar':'k/registro','k/hijos':'ajustes'};
+export const route=(x,a,b)=>({lecciones:kLessons,leccion:kLesson,unidad:kUnit,cuento:kStory,repaso:kReview,metodo:vMethodKids,hoja:kSheet,registro:kLog,registrar:kForm,informe:kReport,hijos:kKids,nino:kChild}[x]||kHome)(a,b);
+export const settingsBit=()=>`<h2>Mis hijos</h2><p>Nombres y punto de partida.</p>${link('Editar','#/k/hijos')}`;

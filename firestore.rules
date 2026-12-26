@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Uso personal: cambia TU_CORREO en la consola de Firebase, no aquí (este repositorio es público).
+    match /users/{uid} {
+      function dueno() { return request.auth != null && request.auth.uid == uid
+        && request.auth.token.email == 'TU_CORREO@gmail.com' && request.auth.token.email_verified == true; }
+      allow get, delete: if dueno();
+      allow create, update: if dueno()
+        && request.resource.data.keys().hasOnly(['v', 't'])
+        && request.resource.data.v is map && request.resource.data.v.size() <= 80
+        && request.resource.data.t == request.time;
+      match /d/{parte} {
+        allow read, delete: if dueno();
+        allow create, update: if dueno()
+          && parte.matches('^[a-z]{2,20}(-[0-9]{1,2})?$')
+          && request.resource.data.keys().hasOnly(['j', 'r'])
+          && request.resource.data.j is string && request.resource.data.j.size() <= 950000
+          && request.resource.data.r is int;
+      }
+    }
+  }
+}
