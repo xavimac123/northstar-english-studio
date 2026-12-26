@@ -1771,16 +1771,17 @@ function v7PaintSync(){
 }
 function v7SyncContent(){
  const supported=typeof window.showOpenFilePicker==='function'&&typeof window.showSaveFilePicker==='function';
- return '<h2>Sincronización entre dispositivos</h2><p class="sub">Comparte tus registros mediante un archivo elegido por ti. GitHub Pages distribuye la aplicación y no sincroniza los registros personales.</p>'+
+ return '<div class="eyebrow">Google Drive</div><h2>Sincronización entre dispositivos</h2><p class="sub">Usa tu Drive existente para guardar el archivo de progreso. No necesitas crear un proyecto de Google Cloud.</p>'+
  '<p class="syncstatus" aria-live="polite">'+esc(v7SyncMessage)+'</p>'+
  (v7Pending?'<div class="syncconflict"><b>Hay cambios que necesitan tu decisión.</b><p>Se combinarán los campos compatibles. Elige qué versión conservar en los campos en conflicto.</p><small>'+esc(v7Pending.conflicts.slice(0,5).join(' · '))+'</small><div class="row">'+btn('Conservar este dispositivo','v7Resolve(\'local\')')+btn('Usar archivo en conflictos','v7Resolve(\'remote\')')+btn('Cancelar','v7Cancel()')+'</div></div>':'')+
- '<h3>Archivo compartido</h3><p class="sub">En la PC, elige una carpeta que tu servicio de archivos ya sincronice. Northstar revisará el archivo mientras la app esté abierta.</p>'+
- (supported?'<div class="row">'+btn('Crear archivo','v7Link(true)',true)+btn('Vincular archivo existente','v7Link(false)')+(v7Handle?btn('Sincronizar ahora','v7SyncNow()')+btn('Desvincular','v7Unlink()'):'')+'</div>':
- '<p class="sub">Este navegador no permite vincular archivos automáticamente. Usa el intercambio manual de abajo.</p>')+
- '<h3>Intercambio manual</h3><p class="sub">En el celular, guarda o comparte una copia y luego impórtala en el otro dispositivo. Los cambios compatibles se combinan.</p>'+
- '<div class="row">'+btn('Compartir copia','v7Share()')+btn('Descargar copia combinable','v7Download()')+'</div>'+
- '<label class="field">Importar y combinar<input type="file" accept=".json,application/json" onchange="v7Import(this)"></label>'+
- '<p class="footnote">Guarda el archivo en una ubicación privada. Evita publicar copias con datos de alumnos.</p>';
+ '<h3>1 · Vincular la PC</h3><ol class="list"><li>Instala Drive para ordenadores y abre tu carpeta de Mi unidad.</li><li>En Chrome de escritorio, crea el archivo dentro de esa carpeta o vincula el que ya existe.</li><li>Deja Northstar abierto para que guarde y revise el archivo automáticamente.</li></ol>'+
+ (supported?'<div class="row">'+btn('Crear en carpeta de Drive','v7Link(true)',true)+btn('Vincular archivo de Drive','v7Link(false)')+(v7Handle?btn('Sincronizar ahora','v7SyncNow()')+btn('Desvincular','v7Unlink()'):'')+'</div>':
+ '<p class="notice">Este navegador no permite vincular archivos. En la PC prueba Chrome de escritorio o usa el intercambio manual.</p>')+
+ '<h3>2 · Traer progreso al celular</h3><p class="sub">En el celular, selecciona desde Drive el archivo más reciente y pulsa Importar y combinar. También puedes descargarlo desde Drive y seleccionarlo aquí.</p>'+
+ '<label class="field">Importar y combinar desde Drive<input type="file" accept=".json,application/json" onchange="v7Import(this)"></label>'+
+ '<h3>3 · Devolver cambios del celular</h3><p class="sub">Comparte la copia con Google Drive o descárgala y súbela a Drive. Después, en la PC importa esa copia aquí. Si la PC está vinculada, Northstar guardará la combinación en el archivo vinculado.</p>'+
+ '<div class="row">'+btn('Compartir copia a Drive','v8DriveExport(true)',true)+btn('Descargar copia','v8DriveExport(false)')+ext('https://drive.google.com/drive/my-drive','Abrir Google Drive')+'</div>'+
+ '<p class="footnote">El celular requiere estos pasos manuales. Las copias móviles llevan fecha para distinguirlas. Drive puede crear archivos duplicados si subes varias copias. Mantén los registros de alumnos en una ubicación privada.</p>';
 }
 function v7SyncPanel(){return '<section class="card section syncpanel" id="v7SyncPanel">'+v7SyncContent()+'</section>'}
 async function v7InitSync(){
@@ -1792,6 +1793,9 @@ async function v7InitSync(){
  }catch(e){v7Ready=true}
  v7PaintSync();
  if(typeof setInterval==='function')setInterval(()=>{if(document.visibilityState==='visible'&&v7Handle&&!v7Pending)v7SyncNow(false)},20000);
+ if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'&&v7Handle&&!v7Pending)v7SyncNow(false);
+ });
 }
 function v7QueueSync(){
  if(v7Busy){v7Dirty=true;return}
@@ -1860,6 +1864,7 @@ async function v7Resolve(choice){
 }
 async function v7Import(input){
  const f=input.files[0];if(!f)return;
+ if(v7Pending){v7Message('Resuelve o cancela la combinación pendiente antes de importar.');input.value='';return}
  try{
   if(f.size>20000000)throw Error('El archivo es demasiado grande.');
   const raw=JSON.parse(await f.text()),remote=v7Decode(raw);
@@ -1880,6 +1885,17 @@ async function v7Share(){
  if(navigator.canShare?.({files:[f]})&&navigator.share){
   try{await navigator.share({files:[f],title:'Northstar · Progreso'})}catch(e){if(e.name!=='AbortError')v7Download()}
  }else v7Download();
+}
+async function v8DriveExport(share){
+ const stamp=new Date().toISOString().replace(/[:.]/g,'-').replace('T','_').slice(0,19);
+ const name='Northstar-progreso-'+stamp+'.json';
+ const body=JSON.stringify(v7Envelope(v7Snapshot(),v7ExchangeBase));
+ const file=new File([body],name,{type:'application/json'});
+ if(share&&navigator.canShare?.({files:[file]})&&navigator.share){
+  try{await navigator.share({files:[file],title:'Guardar progreso en Google Drive'});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ downloadFile(name,body,'application/json');
 }
 
 
@@ -2123,7 +2139,7 @@ function readBackup(raw){
 async function importData(input){try{const f=input.files[0];if(!f)return;const restored=readBackup(JSON.parse(await f.text()));if(confirm('¿Reemplazar los registros actuales con esta copia?')){db=restored;studentId=db.kids.students[0].id;page='home';save();render()}}catch(e){alert('No se pudo leer la copia. Selecciona un archivo JSON de Northstar.')}input.value=''}
 function dataPage(){return head('Northstar · Datos locales','Datos y copias','Tus registros se guardan en este navegador y dispositivo cuando el almacenamiento está disponible.')+v7SyncPanel()+v6MobileGuide()+
  '<div class="two"><div class="card"><h2>Copia de seguridad</h2><p class="sub">Incluye el estudio adulto, las notas, las fichas y los registros de alumnos. Guarda el archivo en un lugar privado.</p><div class="spacer"></div>'+btn('Descargar copia JSON','exportData()',true)+'<label class="field">Restaurar copia de Northstar<input type="file" accept=".json,application/json" onchange="importData(this)"><small>Admite copias de la versión anterior y de esta versión. Se solicitará confirmación antes de reemplazar los datos.</small></label></div>'+
- '<div class="card"><h3>Uso local</h3><p class="sub">No hay cuentas ni sincronización entre dispositivos. Si cambias de navegador, restaurar una copia permite recuperar tus registros. Evita incluir información sensible de los alumnos.</p></div></div>';
+ '<div class="card"><h3>Uso local</h3><p class="sub">Cada navegador guarda sus registros. Para llevarlos a otro dispositivo, usa la sincronización con archivo de Drive o restaura una copia de respaldo. Evita incluir información sensible de los alumnos.</p></div></div>';
 }
 render();
 

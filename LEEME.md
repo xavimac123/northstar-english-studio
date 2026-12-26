@@ -51,19 +51,26 @@ distintas del catálogo Northstar. La importación se realiza localmente.
 Los avisos de fuentes y licencias se encuentran en Northstar-licencias.txt y
 en Diccionario > Fuentes y licencias del diccionario.
 
-## Tema y sincronización
+## Tema y sincronización con Google Drive
 
 El selector Tema ofrece Sistema, Claro y Oscuro. La opción Sistema sigue la
 preferencia visual del dispositivo. Nori es la mascota de los espacios Adult y KIDS.
 
-GitHub Pages publica la aplicación. Los registros personales permanecen en el
-dispositivo hasta que tú compartas un archivo. En un navegador de escritorio
-compatible, Datos y copias > Sincronización permite crear o vincular un archivo
-JSON en una carpeta que ya sincronice tu servicio de archivos. Northstar revisa
-el archivo mientras está abierto. Si aparecen cambios simultáneos incompatibles,
-la sincronización se detiene para que elijas qué conservar.
+GitHub Pages publica la aplicación. Para usar tu Drive existente, instala Drive
+para ordenadores desde https://support.google.com/drive/answer/10838124
 
-En navegadores móviles que no permiten vincular archivos, utiliza Compartir copia
-o Descargar copia combinable y luego Importar y combinar en el otro dispositivo.
-Este intercambio requiere una acción manual. Mantén las copias de alumnos en una
-ubicación privada y conserva una copia de respaldo antes de resolver conflictos.
+1. Abre Northstar en Chrome de escritorio. En Datos y copias, crea el archivo
+   dentro de Mi unidad o vincula uno existente. Northstar revisa y guarda el
+   archivo mientras está abierto. Drive para ordenadores sincroniza la carpeta.
+2. En el celular, descarga o selecciona el archivo desde Drive en Importar y
+   combinar. Si el selector no muestra Drive, descarga el archivo primero.
+3. Tras estudiar en el celular, comparte una copia a Drive o descárgala y súbela.
+   En la PC importa esa copia desde Northstar. Si está vinculada, la PC guarda
+   la combinación en el archivo original. Las copias móviles tienen fecha para
+   distinguirlas. Espera a que Drive termine de sincronizar.
+
+El celular requiere importar y compartir manualmente. La aplicación no accede
+directamente a tu cuenta de Google ni necesita un proyecto de Google Cloud.
+Si hay cambios incompatibles, Northstar se detiene para que elijas qué conservar.
+Mantén los registros de alumnos en una ubicación privada y conserva una copia
+de respaldo antes de resolver conflictos.
