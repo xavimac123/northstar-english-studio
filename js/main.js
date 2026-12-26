@@ -62,4 +62,7 @@ if(!location.hash&&S.settings.space==='kids')history.replaceState(0,'','#/k');
 applyTheme();render();
 media.get('file').then(h=>{if(h){fh=h;fsay('Vinculado a '+h.name);fsync()}}).catch(()=>{});
 navigator.storage?.persist?.();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+ // Una versión nueva se aplica sola: en cuanto cambies de pantalla, sin cortar un ejercicio a medias.
+ const sw=navigator.serviceWorker;let had=!!sw.controller,stale=0;sw.addEventListener('controllerchange',()=>{if(had)stale=1;had=true});addEventListener('hashchange',()=>{if(stale){stale=0;location.reload()}});
+ sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
