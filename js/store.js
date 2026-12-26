@@ -5,7 +5,7 @@ export const addDays=(s,n)=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()+
 export const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 // domingo = 0
 const WEEK=['reading','uoe','listening','writing','speaking','test','speaking'];
-const COLL=['cards','custom','attempts','scores','writings','talks','days','packs','students','classes','sentences','cando'];
+const COLL=['cards','custom','attempts','scores','writings','talks','days','packs','students','classes','sentences','cando','decks'];
 const fresh=()=>({v:3,settings:{exam:'',minutes:30,week:WEEK,voice:'',newCards:8,space:'b2',u:0},...Object.fromEntries(COLL.map(c=>[c,{}]))});
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
 export let S=fresh(),canSave=true;

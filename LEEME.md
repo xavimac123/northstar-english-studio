@@ -37,3 +37,5 @@ No subas copias de seguridad a este repositorio: es público y las copias llevan
 Los ejercicios son originales y siguen el formato del examen, pero no son de Cambridge. Las conversiones de puntos usan la guía oficial de Cambridge para exámenes de práctica.
 
 Las canciones y cuentos externos solo se enlazan: son de LearnEnglish Kids, del British Council. Cambridge y el British Council no participan en esta app.
+
+`js/decks.js` y `js/apkg.js` abren mazos de Anki en el dispositivo. No subas archivos `.apkg` a este repositorio: es público y esos mazos tienen sus propios derechos.
