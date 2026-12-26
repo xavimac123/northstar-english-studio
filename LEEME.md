@@ -39,3 +39,6 @@ Los ejercicios son originales y siguen el formato del examen, pero no son de Cam
 Las canciones y cuentos externos solo se enlazan: son de LearnEnglish Kids, del British Council. Cambridge y el British Council no participan en esta app.
 
 `js/decks.js` y `js/apkg.js` abren mazos de Anki en el dispositivo. No subas archivos `.apkg` a este repositorio: es público y esos mazos tienen sus propios derechos.
+
+## Sincronización
+`js/cloud.js` combina los datos de cada dispositivo con la cuenta de Google del dueño, en Firestore. `js/config.js` lleva la configuración pública de Firebase, que no es una clave secreta. Quien protege los datos son las reglas de `firestore.rules`: en la consola solo aceptan el correo del dueño. No escribas ese correo en este repositorio. Los mazos importados se suben a esa cuenta privada desde la pantalla de cada mazo, nunca al repositorio.
