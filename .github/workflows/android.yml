@@ -1,0 +1,53 @@
+name: Cuentas y app Android
+on:
+  push:
+    branches: [cuentas, main]
+    paths: ['js/**','css/**','tools/**','legal/**','package*.json','firestore.rules','.github/workflows/android.yml']
+  workflow_dispatch:
+    inputs:
+      publicar: {description: 'Generar el paquete firmado para Google Play', type: boolean, default: false}
+permissions: {contents: read}
+jobs:
+  nube:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, cache: npm}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run test:reglas
+  android:
+    runs-on: ubuntu-latest
+    needs: nube
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24, cache: npm}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 21}
+      - run: npm ci --no-audit --no-fund
+      - name: Configuración de Google
+        env: {GS: '${{ secrets.GOOGLE_SERVICES_JSON }}'}
+        run: if [ -n "$GS" ]; then printf '%s' "$GS" > google-services.json; fi
+      - run: npm run play
+      - run: npm run android
+        env: {VERSION_CODE: '${{ github.run_number }}', PUBLICAR: '${{ inputs.publicar && 1 || '''' }}'}
+      - name: App de prueba
+        run: cd android && ./gradlew assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with: {name: app-de-prueba, path: android/app/build/outputs/apk/debug/app-debug.apk}
+      - name: Paquete firmado para Google Play
+        if: ${{ inputs.publicar }}
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          printf '%s' "$KS" | base64 -d > "$RUNNER_TEMP/subida.jks"
+          cd android && KEYSTORE="$RUNNER_TEMP/subida.jks" ./gradlew bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.publicar }}
+        with: {name: paquete-google-play, path: android/app/build/outputs/bundle/release/app-release.aab}

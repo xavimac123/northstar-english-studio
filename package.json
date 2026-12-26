@@ -1,0 +1,3 @@
+{"name":"northstar","private":true,"type":"module","scripts":{"firebase":"node tools/build-firebase.mjs","play":"node tools/build-play.mjs","android":"node tools/android.mjs","test:reglas":"firebase emulators:exec --project demo-northstar --only auth,firestore \"node tools/test-nube.mjs\""},
+"dependencies":{"@capacitor-community/admob":"9.1.2","@capacitor-community/text-to-speech":"9.0.1","@capacitor-firebase/authentication":"9.0.0","@capacitor/android":"9.2.1","@capacitor/app":"9.0.3","@capacitor/core":"9.2.1","@capacitor/filesystem":"9.0.0","@capacitor/share":"9.0.3","firebase":"13.5.1"},
+"devDependencies":{"@capacitor/cli":"9.2.1","esbuild":"0.28.2","firebase-tools":"16.0.1"}}
