@@ -50,3 +50,20 @@ distintas del catálogo Northstar. La importación se realiza localmente.
 
 Los avisos de fuentes y licencias se encuentran en Northstar-licencias.txt y
 en Diccionario > Fuentes y licencias del diccionario.
+
+## Tema y sincronización
+
+El selector Tema ofrece Sistema, Claro y Oscuro. La opción Sistema sigue la
+preferencia visual del dispositivo. Nori es la mascota de los espacios Adult y KIDS.
+
+GitHub Pages publica la aplicación. Los registros personales permanecen en el
+dispositivo hasta que tú compartas un archivo. En un navegador de escritorio
+compatible, Datos y copias > Sincronización permite crear o vincular un archivo
+JSON en una carpeta que ya sincronice tu servicio de archivos. Northstar revisa
+el archivo mientras está abierto. Si aparecen cambios simultáneos incompatibles,
+la sincronización se detiene para que elijas qué conservar.
+
+En navegadores móviles que no permiten vincular archivos, utiliza Compartir copia
+o Descargar copia combinable y luego Importar y combinar en el otro dispositivo.
+Este intercambio requiere una acción manual. Mantén las copias de alumnos en una
+ubicación privada y conserva una copia de respaldo antes de resolver conflictos.
