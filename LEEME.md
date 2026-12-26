@@ -13,7 +13,12 @@ No subas copias de seguridad a este repositorio: es público y las copias llevan
 | Archivo | Contenido |
 | --- | --- |
 | `js/content-exam.js` | Use of English, Reading, Writing, Speaking, escala de puntuación y enlaces |
-| `js/listening.js` y `audio/l*.mp3` | Listening, con guion y respuestas |
+| `js/content-exam2.js`, `js/exam-index.js` | Más Use of English y Reading; índice de todos los conjuntos |
+| `js/listening.js`, `js/listening2.js` y `audio/l*.mp3` | Listening, con guion y respuestas |
+| `js/content-learn.js` y `audio/p-*`, `v-*`, `s-*` | Gramática, phrasal verbs, vocabulario y pronunciación |
+| `js/content-tech.js` | Técnica de examen y logros según el MCER |
+| `js/learn.js` | Pantallas de Aprender y simulacro |
+| `data/words.json` | Lista de palabras por nivel |
 | `js/content-cards.js` | Tarjetas de repaso |
 | `js/content-kids.js` y `audio/k*.mp3` | 24 lecciones para niños |
 | `js/adult.js`, `js/kids.js` | Pantallas |

@@ -205,12 +205,6 @@ lang:{2:[['Comparar',['Both pictures show…','While the people in the first pic
 
 export const SCALE={r:{n:'Reading',max:42,p:[[10,122],[16,140],[24,160],[37,180],[42,190]]},g:{n:'Use of English',max:28,p:[[7,122],[11,140],[18,160],[24,180],[28,190]]},w:{n:'Writing',max:40,p:[[10,122],[16,140],[24,160],[34,180],[40,190]]},l:{n:'Listening',max:30,p:[[8,122],[12,140],[18,160],[27,180],[30,190]]},s:{n:'Speaking',max:60,p:[[14,122],[24,140],[36,160],[54,180],[60,190]]}};
 
-export const EXAM=[
-['Reading and Use of English','75 min','7 partes, 52 preguntas','r',[['Part 1','Multiple-choice cloze','8 preguntas, 1 punto'],['Part 2','Open cloze','8 preguntas, 1 punto'],['Part 3','Word formation','8 preguntas, 1 punto'],['Part 4','Key word transformations','6 preguntas, 2 puntos'],['Part 5','Multiple choice','6 preguntas, 2 puntos'],['Part 6','Gapped text','6 preguntas, 2 puntos'],['Part 7','Multiple matching','10 preguntas, 1 punto']]],
-['Writing','80 min','2 textos de 140 a 190 palabras','w',[['Part 1','Essay obligatorio','20 puntos'],['Part 2','Eliges un género entre tres','20 puntos']]],
-['Listening','unos 40 min','4 partes, 30 preguntas','l',[['Part 1','8 extractos breves','8 puntos'],['Part 2','Completar frases','10 puntos'],['Part 3','Relacionar 5 hablantes','5 puntos'],['Part 4','Entrevista','7 puntos']]],
-['Speaking','14 min por pareja','4 partes con otro candidato','s',[['Part 1','Preguntas personales','2 min'],['Part 2','Comparar dos fotos','1 min por persona'],['Part 3','Tarea en pareja','4 min'],['Part 4','Debate del tema','4 min']]]];
-
 export const LINKS=[
 ['Exámenes de muestra oficiales','Cambridge','Lo más parecido al examen real. Úsalos para medir tu nivel.','https://www.cambridgeenglish.org/exams-and-tests/qualifications/first/preparation/'],
 ['Fechas del examen','Cambridge','Fechas de 2027. Confírmalas siempre con el centro.','https://www.cambridgeenglish.org/exams-and-tests/first/exam-dates/'],
