@@ -10,6 +10,19 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['v', 't'])
         && request.resource.data.v is map && request.resource.data.v.size() <= 80
         && request.resource.data.t == request.time;
+      // Mazos importados, en trozos. La ficha se escribe al final, cuando ya están todos.
+      match /m/{mazo} {
+        allow read, delete: if dueno();
+        allow create, update: if dueno()
+          && request.resource.data.keys().hasOnly(['n', 'c', 's'])
+          && request.resource.data.n is int && request.resource.data.n <= 400;
+        match /p/{i} {
+          allow read, delete: if dueno();
+          allow create, update: if dueno()
+            && request.resource.data.keys().hasOnly(['b'])
+            && request.resource.data.b is bytes && request.resource.data.b.size() <= 900000;
+        }
+      }
       match /d/{parte} {
         allow read, delete: if dueno();
         allow create, update: if dueno()
