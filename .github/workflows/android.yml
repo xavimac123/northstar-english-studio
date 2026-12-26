@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 25}
       - run: npm ci --no-audit --no-fund
-      - run: npm run test:reglas
+      - run: timeout -k 5 180 npm run test:reglas
         timeout-minutes: 5
   android:
     runs-on: ubuntu-latest
