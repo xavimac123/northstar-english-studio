@@ -1,0 +1,60 @@
+import {S,load,save,setting,merge,decode,replace,onSave,canSave,iso,media,all} from './store.js';
+import {$,$$,esc,icon,btn,link,toast,ask,download,seg,speak} from './ui.js';
+import * as A from './adult.js';
+import * as K from './kids.js';
+load();
+const NAV={b2:[['','Hoy','today'],['practicar','Practicar','practice'],['repaso','Repaso','cards'],['progreso','Progreso','progress'],['mas','Más','more']],kids:[['k','Inicio','today'],['k/lecciones','Lecciones','lessons'],['k/registro','Registro','log'],['k/informe','Informe','report'],['ajustes','Ajustes','gear']]};
+const PARENT={uoe:'practicar',lectura:'practicar',escucha:'practicar',escribir:'practicar',hablar:'practicar',examen:'mas',gramatica:'mas',diccionario:'mas',ajustes:'mas','k/leccion':'k/lecciones','k/hoja':'k/lecciones','k/registrar':'k/registro','k/hijos':'ajustes'};
+const V={'':A.vToday,practicar:A.vPractice,uoe:(p,i)=>i?A.vUoe(p,i):A.vUoeList(p),lectura:A.vReading,escucha:A.vListening,escribir:A.vWrite,hablar:A.vSpeak,progreso:A.vProgress,mas:A.vMore,examen:A.vExam,gramatica:A.vGrammar,diccionario:A.vDict,ajustes:settings,
+ repaso:(x,d)=>x==='sesion'?A.vSession(d):A.vCards(),k:(x,a,b)=>({lecciones:K.kLessons,leccion:K.kLesson,hoja:K.kSheet,registro:K.kLog,registrar:K.kForm,informe:K.kReport,hijos:K.kKids}[x]||K.kHome)(a,b)};
+function render(keep){A.stopAll();const h=location.hash.replace(/^#\/?/,''),[r,...a]=h.split('/').map(decodeURIComponent);
+ if(r==='k'&&S.settings.space!=='kids')setting('space','kids');else if(r!=='k'&&r!=='ajustes'&&S.settings.space!=='b2')setting('space','b2');const sp=S.settings.space;
+ document.body.dataset.space=sp;const key=r==='k'&&a[0]?'k/'+a[0]:r,act=sp==='kids'&&r==='ajustes'?'ajustes':PARENT[key]??key;
+ $('#nav').innerHTML=NAV[sp].map(([p,t,i])=>`<a href="#/${p}" ${p===act?'aria-current="page"':''}>${icon(i)}<span>${t}</span></a>`).join('');
+ $$('#space a').forEach(x=>x.toggleAttribute('aria-current',x.dataset.s===sp));
+ $('#main').innerHTML=(canSave?'':'<div class="note bad">Este navegador no permite guardar. Descarga una copia en Ajustes antes de salir.</div>')+(V[r]||A.vToday)(...a);
+ if(!keep){scrollTo(0,0);document.title=($('#main h1')?.textContent||'Hoy')+' | Northstar'}A.wcount()}
+const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+function settings(){const s=S.settings,vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return `<header class="ph"><h1>Ajustes y copias</h1></header><div class="two"><section class="card"><h2>Mi examen</h2><label class="f">Fecha del B2 First<input type="date" data-set="exam" value="${s.exam}"></label><p class="fine">¿Aún sin fecha? <a href="https://www.cambridgeenglish.org/exams-and-tests/first/exam-dates/" target="_blank" rel="noopener">Mira las fechas de 2027</a> y confirma con el centro. Una fecha real es lo que convierte el estudio en un plan.</p>
+ <label class="f">Minutos por día<select data-set="minutes">${[15,30,45,60].map(n=>`<option ${n==s.minutes?'selected':''}>${n}</option>`).join('')}</select></label><label class="f">Tarjetas nuevas por día<select data-set="newCards">${[4,8,12,16].map(n=>`<option ${n==s.newCards?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="f">Voz de las tarjetas<select data-set="voice"><option value="">Automática, británica si existe</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===s.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>${btn('Probar voz','testv',{i:'sound'})}</section>
+ <section class="card"><h2>Mi semana</h2>${[1,2,3,4,5,6,0].map(d=>`<label class="f line2">${DAYS[d]}<select data-week="${d}">${Object.entries(A.SK).map(([k,v])=>`<option value="${k}" ${s.week[d]===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>`).join('')}</section></div>
+ <div class="two"><section class="card"><h2>Copia de seguridad</h2><p>Tus datos viven en este navegador. Guarda una copia cada semana.</p><div class="row">${btn('Guardar copia','export',{c:'main'})}${btn('Copia con fotos','exportp')}</div>
+ <h3>Pasar datos entre el celular y la computadora</h3><p>Guarda la copia en uno y ábrela en el otro. Los registros se combinan solos: en cada uno se conserva el cambio más reciente.</p><label class="btn">Abrir una copia<input type="file" id="imp" accept=".json,application/json" hidden></label><p class="fine">También acepta copias de la versión anterior de Northstar.</p>
+ ${window.showSaveFilePicker?`<details><summary>Guardar automáticamente en una carpeta de Drive</summary><p>En la computadora, con Drive para ordenadores, elige un archivo dentro de Mi unidad. Northstar lo actualizará mientras esté abierto.</p><div class="row">${btn('Crear archivo','fnew')}${btn('Usar uno existente','fopen')}${btn('Dejar de usarlo','foff')}</div><p id="fst" class="fine">${esc(fmsg)}</p></details>`:''}</section>
+ <section class="card"><h2>Apariencia</h2>${seg('theme',[['system','Sistema'],['light','Claro'],['dark','Oscuro']],localStorage.getItem('northstar-theme')||'system')}<h2>Mis hijos</h2><p>Nombres y punto de partida.</p>${link('Editar','#/k/hijos')}<h2>Usar sin conexión</h2><p>Todo funciona sin internet, salvo los audios que aún no hayas abierto.</p><div class="row">${btn('Descargar los audios','offline')}${installEv?btn('Instalar app','install',{c:'main'}):''}</div><p id="ofl" class="fine"></p></section></div>`}
+const theme=t=>{localStorage.setItem('northstar-theme',t);applyTheme()},applyTheme=()=>{const t=localStorage.getItem('northstar-theme')||'system';document.documentElement.dataset.theme=t==='dark'||t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyTheme);
+let installEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
+async function send(name,body){const f=new File([body],name,{type:'application/json'});if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}download(name,body)}
+async function imp(f){try{const raw=JSON.parse(await f.text()),n=decode(raw);if(raw.photos)for(const [k,v] of Object.entries(raw.photos))if(/^f\w+$/.test(k)&&/^data:image\/jpeg;base64,/.test(v))await media.set(k,await (await fetch(v)).blob());replace(merge(S,n));toast('Copia combinada con tus datos');render()}catch(e){console.error(e);toast('Ese archivo no es una copia de Northstar')}}
+// Archivo vinculado en Drive (solo escritorio)
+let fh=null,fmsg='',ft=0;const fsay=t=>{fmsg=t;const e=$('#fst');if(e)e.textContent=t};
+async function fsync(ask){if(!fh)return;try{const o={mode:'readwrite'};if(await fh.queryPermission(o)!=='granted'&&(!ask||await fh.requestPermission(o)!=='granted')){fsay('Pulsa «Usar uno existente» para volver a dar permiso.');return}
+ const t=await (await fh.getFile()).text();if(t.trim()){const m=merge(S,decode(JSON.parse(t)));if(JSON.stringify(m)!==JSON.stringify(S)){localStorage.setItem('northstar-v3',JSON.stringify(m));replaceQuiet(m)}}
+ const w=await fh.createWritable();await w.write(JSON.stringify(S));await w.close();fsay('Guardado en '+fh.name+' a las '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}))}catch(e){fsay('No se pudo guardar en el archivo. Tus datos siguen en este navegador.')}}
+let quiet=0;const replaceQuiet=m=>{quiet=1;replace(m);quiet=0};
+onSave(()=>{if(fh&&!quiet){clearTimeout(ft);ft=setTimeout(fsync,2500)}});
+const acts={...A.actions,...K.actions,
+ testv(){speak('It was so cold that we decided to stay at home.',S.settings.voice)},
+ async export(){await send(`northstar-${iso()}.json`,JSON.stringify(S))},
+ async exportp(){const p={};for(const c of all('classes'))for(const k of c.photos||[]){const b=await media.get(k).catch(()=>0);if(b)p[k]=await b64(b)}await send(`northstar-fotos-${iso()}.json`,JSON.stringify({...S,photos:p}))},
+ async fnew(){try{fh=await showSaveFilePicker({suggestedName:'northstar.json',types:[{accept:{'application/json':['.json']}}]});await media.set('file',fh);fsync(1)}catch{}},
+ async fopen(){try{[fh]=await showOpenFilePicker({types:[{accept:{'application/json':['.json']}}]});await media.set('file',fh);await fsync(1);render(1)}catch{}},
+ async foff(){fh=null;await media.del('file');fsay('Sin archivo vinculado.')},
+ async install(){installEv?.prompt();installEv=null},
+ async offline(){const o=$('#ofl'),l=['l2','l4',...[1,2,3,4,5,6,7,8].map(i=>'l1-'+i),...[1,2,3,4,5].map(i=>'l3-'+i),...Array.from({length:24},(_,i)=>'k'+(i+1))].map(x=>`audio/${x}.mp3`);let n=0;for(const u of [...l,'data/dictionary.json']){try{const r=await fetch(u);if(!r.ok)throw 0;await r.blob();n++}catch{}o.textContent=`${n} de ${l.length+1} archivos`}o.textContent=n===l.length+1?'Listo: ya puedes usar todo sin conexión.':'Faltaron archivos. Revisa la conexión e inténtalo otra vez.'}};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();if(await acts[b.dataset.a]?.(b.dataset.v,b)===1)render(1)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='ex')return A.submit(f);if(A.forms(f)===1||K.forms(f)===1)render(1)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='txt')A.saveText();if(t.id==='gq')$('#gl').innerHTML=A.gList(t.value);if(t.id==='dq')A.dSearch(t.value)});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.set;if(k)setting(k,/^(minutes|newCards)$/.test(k)?+t.value:t.value);if(t.dataset.week){const w=[...S.settings.week];w[t.dataset.week]=t.value;setting('week',w)}if(t.name==='theme')theme(t.value);if(t.id==='imp'&&t.files[0]){imp(t.files[0]);t.value=''}K.change(t)});
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(e.target.tagName)||!location.hash.startsWith('#/repaso/sesion'))return;if(e.code==='Space'){e.preventDefault();$('[data-a=reveal]')?.click()}if('123'.includes(e.key))$(`[data-a=grade][data-v="${e.key-1}"]`)?.click()});
+document.addEventListener('play',e=>{$$('audio').forEach(a=>a!==e.target&&a.pause())},true);
+addEventListener('hashchange',()=>render());
+window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if(location.hash==='#/ajustes')render(1)});
+if(!location.hash&&S.settings.space==='kids')history.replaceState(0,'','#/k');
+applyTheme();render();
+media.get('file').then(h=>{if(h){fh=h;fsay('Vinculado a '+h.name);fsync()}}).catch(()=>{});
+navigator.storage?.persist?.();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
