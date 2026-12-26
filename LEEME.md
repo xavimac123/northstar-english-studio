@@ -20,7 +20,9 @@ No subas copias de seguridad a este repositorio: es público y las copias llevan
 | `js/learn.js` | Pantallas de Aprender y simulacro |
 | `data/words.json` | Lista de palabras por nivel |
 | `js/content-cards.js` | Tarjetas de repaso |
-| `js/content-kids.js` y `audio/k*.mp3` | 24 lecciones para niños |
+| `js/content-kids.js` y `audio/k*.mp3` | 36 lecciones para niños. No cambies su número: los registros de clase lo usan |
+| `js/content-units.js` y `audio/c*.mp3` | 18 unidades: orden, objetivos, cuentos originales, sonidos, enlaces e investigaciones |
+| `js/method.js` | Qué evidencia respalda cada decisión y sus límites |
 | `js/adult.js`, `js/kids.js` | Pantallas |
 | `js/store.js` | Guardado, combinación de copias y migración de la versión anterior |
 | `css/app.css` | Diseño |
@@ -32,3 +34,5 @@ No subas copias de seguridad a este repositorio: es público y las copias llevan
 ## Aviso
 
 Los ejercicios son originales y siguen el formato del examen, pero no son de Cambridge. Las conversiones de puntos usan la guía oficial de Cambridge para exámenes de práctica.
+
+Las canciones y cuentos externos solo se enlazan: son de LearnEnglish Kids, del British Council. Cambridge y el British Council no participan en esta app.

@@ -4,6 +4,7 @@ import {WRITING,GENRES,CRITERIA,SPEAKING,SCALE,LINKS} from './content-exam.js';
 import {CARDS,DECKS} from './content-cards.js';
 import {UOE,READING,LIS} from './exam-index.js';
 import {mock,ruleOfDay} from './learn.js';
+import {GRAM} from './content-learn.js';
 import {SCENES} from './scenes.js';
 
 export const SK={uoe:['Use of English','g'],reading:['Reading','r'],listening:['Listening','l'],writing:['Writing','w'],speaking:['Speaking','s'],test:['Evaluación','g'],rest:['Descanso','g']};
@@ -51,7 +52,16 @@ function pick(kind){const least=l=>l.sort((a,b)=>(a.n-b.n)||(a.d<b.d?-1:1))[0],w
  if(kind==='speaking')return least([2,1,3,4].map(p=>({n:all('talks').filter(x=>x.part===p).length,d:'',t:`Parte ${p}: ${['preguntas personales','comparar dos fotos','decidir en pareja','dar tu opinión'][p-1]}`,h:'#/hablar/'+p})));
  if(kind==='test'){const s=least(UOE.map(s=>({n:Math.min(...[1,2,3,4].map(p=>best(`u-${s.id}-${p}`).length)),d:'',id:s.id})));const i=[1,2,3,4].find(p=>!best(`u-${s.id}-${p}`).some(a=>a.date>=addDays(iso(),-1)))||1;return{t:`Use of English completo, conjunto ${s.id[1]}. Sigue la parte ${i}`,h:`#/uoe/${i}/${s.id}`}}
  return{t:'Hoy toca descansar. Repasa si te apetece.',h:'#/repaso'}}
-export function vToday(){const k=S.settings.week[day()],[n]=SK[k],d=S.days[iso()]||{min:0,done:{}},c=due(),p=pick(k),q=SPEAKING.p1[Math.floor(Date.now()/864e5)%SPEAKING.p1.length],m=S.settings.minutes,x=S.settings.exam,left=x?Math.ceil((new Date(x+'T08:00')-Date.now())/864e5):0;
+// Hasta tres prioridades, calculadas con resultados propios.
+export function focus(){const out=[],at=all('attempts'),by={};for(const a of at)if(/^(u-|r\d|l\d)/.test(a.ex))(by[a.ex]??=[]).push(a);
+ const redo=Object.entries(by).map(([ex,l])=>[ex,l.sort((a,b)=>b.date<a.date?-1:1)[0]]).filter(([,a])=>a.score/a.max<.7&&a.date<=addDays(iso(),-5)).sort((a,b)=>a[1].score/a[1].max-b[1].score/b[1].max)[0];
+ if(redo){const [ex,a]=redo,u=/^u-(.+)-(\d)$/.exec(ex),r=/^r(\d)/.exec(ex),l=/^l(\d)(b?)/.exec(ex);out.push([`Repite ${u?`Use of English, parte ${u[2]}`:r?`Reading, parte ${r[1]}`:`Listening, parte ${l[1]}`}`,`Sacaste ${a.score} de ${a.max} el ${fmt(a.date)}. Rehacerlo días después te dice si de verdad lo aprendiste.`,u?`#/uoe/${u[2]}/${u[1]}`:r?`#/lectura/${r[1]}/${ex}`:`#/escucha/${l[1]}/${l[2]?2:1}`])}
+ const n={};for(const c of all('custom'))if(c.deck==='err'&&c.date>=addDays(iso(),-45)&&GRAM.some(t=>t.id===c.tag))n[c.tag]=(n[c.tag]||0)+1;const g=Object.entries(n).sort((a,b)=>b[1]-a[1])[0];
+ if(g&&g[1]>1)out.push([GRAM.find(t=>t.id===g[0]).t,`Es la regla donde más fallas: ${g[1]} errores en 45 días.`,'#/gramatica/'+g[0]]);
+ const w=all('writings').find(x=>x.done&&!x.text2);if(w)out.push(['Escribe la segunda versión',`Ya corregiste «${pickTitle({id:w.task})}». Falta usar la corrección.`,`#/escribir/${w.task}`]);
+ if(out.length<3){const L=level(),k=Object.keys(SCALE).find(k=>!L[k]);if(k&&at.length)out.push([`Mide tu ${SCALE[k].n}`,'Aún no hay datos de esta habilidad, y sin ellos no se sabe si aprobarías.',{r:'#/lectura/5/r5a',g:'#/uoe/4/s1',w:'#/practicar',l:'#/escucha/1/1',s:'#/hablar/4'}[k]])}
+ return out.slice(0,3)}
+export function vToday(){const fo=focus();const k=S.settings.week[day()],[n]=SK[k],d=S.days[iso()]||{min:0,done:{}},c=due(),p=pick(k),q=SPEAKING.p1[Math.floor(Date.now()/864e5)%SPEAKING.p1.length],m=S.settings.minutes,x=S.settings.exam,left=x?Math.ceil((new Date(x+'T08:00')-Date.now())/864e5):0;
  const g=ruleOfDay();
  const step=(done,t,s,min,href,lab,col)=>`<li class="step ${done?'done':''}" style="--k:var(--${col})"><span class="dot">${done?icon('check'):''}</span><div><h3>${t}</h3><p>${s}</p></div><small>${min} min</small><a class="btn ${done?'':'main'}" href="${href}">${done?'Repetir':lab}</a></li>`;
  const mon=addDays(iso(),-((day()+6)%7));
@@ -63,6 +73,7 @@ export function vToday(){const k=S.settings.week[day()],[n]=SK[k],d=S.days[iso()
  ${step(d.done.rule,'Una regla',esc(g.t),Math.max(3,Math.round(m*.2)),'#/gramatica/'+g.id,'Estudiar','w')}
  ${step(d.done[k==='test'?'uoe':k],'Practica '+n,esc(p.t),Math.round(m*.5),p.h,'Empezar',SK[k][1])}
  ${step(d.done.talk,'Responde en voz alta',esc(q),Math.max(2,Math.round(m*.1)),'#/hablar/1','Hablar','s')}</ol></section>
+ ${fo.length?`<section class="card list"><h2>Tu foco</h2><p>Lo que más te conviene ahora, según tus resultados. Si hoy tienes poco tiempo, haz solo lo primero.</p>${fo.map(([t,s,h])=>row(h,t,s)).join('')}</section>`:''}
  <section><h2>Tu semana</h2><div class="week">${[1,2,3,4,5,6,0].map((w,i)=>{const dt=addDays(mon,i),z=S.days[dt],kk=S.settings.week[w];return `<div class="wd ${dt===iso()?'now':''}" style="--k:var(--${SK[kk][1]})"><b>${'DLMXJVS'[w]}</b><span class="orb ${z?.min>=1?'on':''}">${z?.min>=1?icon('check'):''}</span><small>${SK[kk][0]}</small><small class="mm">${z?.min>=1?Math.round(z.min)+' min':''}</small></div>`}).join('')}</div></section>`}
 
 // ---------- Practicar
@@ -117,7 +128,7 @@ export function submit(f){if(f.id!=='ex'||!cur||mock())return;const fd=new FormD
   w.hidden=false;w.className='why '+st;w.innerHTML=`<b>${i+1}. ${st==='ok'?'Correcto':st==='half'?'1 de 2 puntos':'Revisa'}</b> ${st==='ok'&&!it.right.includes('/')?'':`<span lang="en">${esc(it.right)}</span>`} ${it.note?`<span>${esc(it.note)}</span>`:''}`;
   $('#g'+i)?.classList.add(st);const g1=$('#g'+i);if(g1?.classList.contains('gap'))g1.textContent=it.right;
   $$(`[name="q${i}"]`,f).forEach(x=>{x.disabled=true;if(x.type==='radio'&&+it.ok(x.value)===m)x.parentElement.classList.add('ok');else if(x.checked)x.parentElement.classList.add('bad')});
-  if(g<m&&!it.nocard){addError(it.front,it.back||it.right.split(' / ')[0],it.note,cur.title);cards++}});
+  if(g<m&&!it.nocard){addError(it.front,it.back||it.right.split(' / ')[0],it.note,it.tag||cur.title);cards++}});
  const id=uid();put('attempts',id,{ex:cur.id,k:cur.k||'',score,max,date:iso()});logTime(spent(),cur.kind);$$('.script').forEach(x=>x.hidden=false);$('.fin').remove();
  const p=Math.round(score/max*100);$('#result').innerHTML=`<div class="card res"><strong>${score} de ${max}</strong><div><h2>${cur.kind==='rule'?(p>=80?'Dominado':'Repásalo mañana'):p>=80?'Por encima del aprobado':p>=60?'En zona de aprobado':'Por debajo del aprobado'}</h2><p>${cards?`Guardé ${cards} ${cards===1?'error':'errores'} en tu repaso. Volverán mañana.`:p===100?'Sin errores.':'Lee las explicaciones antes de seguir.'}</p><div class="row">${link('Siguiente',cur.next,'btn main')}${btn('Repetir','reload')}</div></div></div>`;$('#result').scrollIntoView({behavior:'smooth',block:'center'})}
 
@@ -140,15 +151,18 @@ export function vWrite(id){const t=WRITING.find(x=>x.id===id);if(!t)return vPrac
  return head(`${t.type}: ${pickTitle(t).toLowerCase()}`,`Parte ${t.part}. Escribe de 140 a 190 palabras en unos 40 minutos.`,'#/practicar')+`<div class="split write" style="--k:var(--w)"><div><section class="card task" lang="en">${paras(t.task)}</section>
  <section class="card"><div class="row between"><h2>Tu texto</h2>${btn('Iniciar 40 min','timer',{v:40})}</div><textarea id="txt" data-task="${id}" rows="16" spellcheck="false" lang="en" placeholder="Start here…">${esc(w.text||'')}</textarea><div class="wc" id="wc"></div>
  <div class="row">${btn('Copiar para corregir con Claude','fixw',{v:id,c:'main'})}</div></section>
- <section class="card"><h2>Puntúa tu texto</h2><p>Usa la corrección de Claude o de un profesor. De 0 a 5 en cada criterio.</p><form id="wscore" data-task="${id}">${CRITERIA.w.map(([n,q],i)=>`<div class="crit"><div><b>${n}</b><small>${q}</small></div>${seg('c'+i,[0,1,2,3,4,5].map(x=>[x,x]),w.m?.[i])}</div>`).join('')}<button class="btn main">Guardar puntuación</button></form></section></div>
+ <section class="card"><h2>Puntúa tu texto</h2><p>Usa la corrección de Claude o de un profesor. De 0 a 5 en cada criterio.</p><form id="wscore" data-task="${id}">${CRITERIA.w.map(([n,q],i)=>`<div class="crit"><div><b>${n}</b><small>${q}</small></div>${seg('c'+i,[0,1,2,3,4,5].map(x=>[x,x]),w.m?.[i])}</div>`).join('')}<button class="btn main">Guardar puntuación</button></form></section>
+ <section class="card"><h2>Segunda versión</h2><p>Reescribe el texto entero con la corrección delante, sin copiarla.</p><ul class="checks">${checks().map(x=>`<li><label class="ck"><input type="checkbox"><span>${x}</span></label></li>`).join('')}</ul><textarea id="txt2" data-task="${id}" rows="${w.text2||w.done?14:5}" spellcheck="false" lang="en" aria-label="Segunda versión" placeholder="Second draft…">${esc(w.text2||'')}</textarea></section></div>
  <div class="side"><section class="card"><h2>Plan</h2><ol>${g.plan.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Registro.</b> ${g.reg}</p></section><section class="card"><h2>Frases útiles</h2><p>Toca una para insertarla.</p><div class="phr" lang="en">${g.lang.map(x=>`<button class="chip" data-a="ins" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></section>
  <details class="card"><summary>Ver un texto modelo</summary><p class="hint">Léelo después de escribir el tuyo. El tema puede ser otro.</p><div class="model" lang="en">${paras(g.model.replace(/\n\n/g,'\n'))}</div></details></div></div>`}
+const checks=()=>{const e=all('custom').filter(c=>c.deck==='err'&&c.back).sort((a,b)=>b.u-a.u).slice(0,4).map(c=>`<span lang="en">${esc(c.back)}</span>${c.note?`. ${esc(c.note)}`:''}`);return[...e.length?['Revisé si repetí alguno de mis últimos errores: '+e.map(x=>`<br>${x}`).join('')]:[],'Contesté todos los puntos de la tarea, incluida mi idea propia.','Cada verbo tiene el tiempo correcto y la <i>s</i> de tercera persona.','Cambié tres palabras simples por otras más precisas.','Cada párrafo tiene una sola idea y conecta con el anterior.']};
+export function saveText2(t){const o=all('writings').find(x=>x.task===t.dataset.task);put('writings',o?.id||uid(),{task:t.dataset.task,text2:t.value,date:iso()})}
 export function wcount(){const t=$('#txt');if(!t)return;const n=(t.value.trim().match(/\S+/g)||[]).length,ok=n>=140&&n<=190;$('#wc').innerHTML=`${bar(n/190*100,ok?'ok':n>190?'over':'')}<span><b>${n}</b> palabras${n<140?`, faltan ${140-n}`:ok?', extensión correcta':`, sobran ${n-190}`}</span>`}
 export function saveText(){const t=$('#txt');if(!t)return;const o=all('writings').find(x=>x.task===t.dataset.task);put('writings',o?.id||uid(),{task:t.dataset.task,text:t.value,date:iso()});wcount()}
 
 // ---------- Speaking
 let rec=null,sp={part:1,i:0};
-const secs={1:30,2:60,3:180,4:60};
+const secs={1:30,2:60,3:180,4:60},LAPS=[120,90,60],lim=()=>sp.lap>=0&&sp.part===4?LAPS[sp.lap]:secs[sp.part];
 export function vSpeak(p){p=+p||1;if(sp.part!==p)sp={part:p,i:0};started=Date.now();const D=SPEAKING;let task,n;
  if(p===1){n=D.p1.length;if(sp.i===0&&!sp.moved)sp.i=Math.floor(Date.now()/864e5)%n;task=`<p class="ask">${esc(D.p1[sp.i%n])}</p>`}
  if(p===2){n=D.p2.length;const x=D.p2[sp.i%n];task=`<p>${esc(x.t)}</p><p class="ask">${esc(x.q)}</p><div class="pics">${SCENES[x.a]()}${SCENES[x.b]()}</div><p><b>Pregunta breve para tu compañero:</b> ${esc(x.f)}</p>`}
@@ -156,7 +170,7 @@ export function vSpeak(p){p=+p||1;if(sp.part!==p)sp={part:p,i:0};started=Date.no
  if(p===4){const l=D.p4.flat();n=l.length;task=`<p class="ask">${esc(l[sp.i%n])}</p>`}
  sp.n=n;const key=`${p}-${sp.i%n}`,ts=all('talks').filter(t=>t.part===p).sort((a,b)=>b.u-a.u);
  return head(`Speaking, parte ${p}`,{1:'Responde con dos o tres frases y una razón.',2:'Habla un minuto sin parar: compara las fotos y responde la pregunta. No las describas una por una.',3:'Practícala con otra persona o haz las dos voces. Lo que se evalúa es la interacción.',4:'Da tu opinión, justifícala y añade un ejemplo.'}[p],'#/practicar')+`<div class="split" style="--k:var(--s)"><div><section class="card" lang="en">${task}</section>
- <section class="card rec"><div class="clock" id="clock">${mmss(secs[p])}</div><div class="row">${btn('Grabar','rec',{c:'main big',i:'s',v:key})}${('webkitSpeechRecognition' in window)?btn('Hablar y transcribir','stt',{v:key}):''}${btn('Otra pregunta','nextq')}</div><div id="recout" aria-live="polite"></div></section></div>
+ <section class="card rec"><div class="clock" id="clock">${mmss(lim())}</div><div class="row">${btn('Grabar','rec',{c:'main big',i:'s',v:key})}${('webkitSpeechRecognition' in window)?btn('Hablar y transcribir','stt',{v:key}):''}${btn('Otra pregunta','nextq')}</div>${p===4?`<div class="laps">${sp.lap>=0?`<p><b>Vuelta ${sp.lap+1} de 3: ${LAPS[sp.lap]} segundos.</b> ${['Di todo lo que se te ocurra, con ejemplos.','Las mismas ideas, con menos pausas.','Solo lo esencial, sin correr.'][sp.lap]}</p>${btn('Dejar las vueltas','lapoff')}`:`<p><b>Tres vueltas.</b> Responde lo mismo en 120, 90 y 60 segundos. Después, una pregunta nueva para comprobar si la soltura se mantiene.</p>${btn('Hacer tres vueltas','lapon')}`}</div>`:''}<div id="recout" aria-live="polite"></div></section></div>
  <div class="side"><section class="card"><h2>Frases que suman</h2>${D.lang[p].map(([h,l])=>`<h3>${h}</h3><ul lang="en">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>
  <section class="card"><h2>Tus grabaciones</h2>${ts.length?ts.slice(0,8).map(t=>`<div class="talk"><b>${fmt(t.date)}</b><small>${t.sec} s${t.avg!=null?`, ${t.avg} de 5`:''}</small><div class="row">${t.audio?btn('Oír','playt',{v:t.id}):''}<button class="x" data-a="delt" data-v="${t.id}" aria-label="Eliminar grabación">×</button></div></div>`).join(''):'<p>Graba hoy y compárate dentro de un mes. Se guardan solo en este dispositivo.</p>'}</section></div></div>`}
 const mmss=s=>`${Math.floor(Math.abs(s)/60)}:${String(Math.abs(s)%60).padStart(2,'0')}`;
@@ -164,12 +178,12 @@ function clock(from,end){clearInterval(timer);let t=0;const c=$('#clock');timer=
 const rate=(id,txt)=>`<form id="tscore" data-id="${id}"><h2>Escúchate y puntúa</h2>${CRITERIA.s.map(([n,q],i)=>`<div class="crit"><div><b>${n}</b><small>${q}</small></div>${seg('c'+i,[0,1,2,3,4,5].map(x=>[x,x]))}</div>`).join('')}<div class="row"><button class="btn main">Guardar puntuación</button>${txt?btn('Copiar para corregir con Claude','fixs'):''}</div></form>`;
 async function toggleRec(b){if(rec){rec.stop();return}let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch{toast('Permite el micrófono para poder grabar');return}
  const ch=[],m=new MediaRecorder(st),part=sp.part;rec={stop:()=>m.state!=='inactive'&&m.stop()};m.ondataavailable=e=>ch.push(e.data);
- m.onstop=async()=>{clearInterval(timer);st.getTracks().forEach(t=>t.stop());rec=null;const sec=tick,id=uid(),blob=new Blob(ch,{type:m.mimeType});let ok=true;try{await media.set(id,blob)}catch{ok=false}put('talks',id,{part,sec,date:iso(),audio:ok});logTime(spent(),part===1?'talk':'speaking');if(part===1&&S.settings.week[day()]==='speaking')logTime(0,'speaking');const o=$('#recout');if(o)o.innerHTML=`<audio controls src="${URL.createObjectURL(blob)}"></audio>${rate(id)}`;if(b.isConnected){b.lastChild.textContent='Grabar otra vez';b.classList.remove('live')}};
- m.start();b.lastChild.textContent='Detener';b.classList.add('live');clock(secs[part],()=>rec?.stop())}
+ m.onstop=async()=>{clearInterval(timer);st.getTracks().forEach(t=>t.stop());rec=null;const sec=tick,id=uid(),blob=new Blob(ch,{type:m.mimeType});let ok=true;try{await media.set(id,blob)}catch{ok=false}put('talks',id,{part,sec,date:iso(),audio:ok});logTime(spent(),part===1?'talk':'speaking');if(part===1&&S.settings.week[day()]==='speaking')logTime(0,'speaking');const o=$('#recout');if(o)o.innerHTML=`<audio controls src="${URL.createObjectURL(blob)}"></audio>${sp.lap>=0&&part===4?(sp.lap<2?btn('Siguiente vuelta','lapnext',{c:'main'}):`<p>Terminaste las tres vueltas. Ahora pasa la soltura a otra pregunta.</p>${btn('Pregunta nueva','lapend',{c:'main'})}`):''}${sp.lap>=0&&sp.lap<2&&part===4?'':rate(id)}`;if(b.isConnected){b.lastChild.textContent='Grabar otra vez';b.classList.remove('live')}};
+ m.start();b.lastChild.textContent='Detener';b.classList.add('live');clock(lim(),()=>rec?.stop())}
 let heard='';
 function stt(b){if(rec){rec.stop();return}const R=new webkitSpeechRecognition(),part=sp.part;R.lang='en-US';R.continuous=true;R.interimResults=true;heard='';let fin=0;$('#recout').innerHTML='<p class="hint">Tu navegador convierte la voz en texto con su propio servicio en línea.</p><p class="heard" id="heard" lang="en"></p>';
  rec={stop:()=>{fin=1;R.stop()}};R.onresult=e=>{heard=[...e.results].map(r=>r[0].transcript).join(' ').replace(/\s+/g,' ');const h=$('#heard');if(h)h.textContent=heard};R.onerror=e=>{if(e.error==='not-allowed'){fin=1;toast('Permite el micrófono para transcribir')}};
- R.onend=()=>{clearInterval(timer);rec=null;b.textContent='Hablar y transcribir';if(!heard)return;const id=uid();put('talks',id,{part,sec:tick,date:iso(),text:heard});logTime(spent(),part===1?'talk':'speaking');$('#recout')?.insertAdjacentHTML('beforeend',rate(id,1))};R.start();b.textContent='Detener';clock(secs[part],()=>rec?.stop())}
+ R.onend=()=>{clearInterval(timer);rec=null;b.textContent='Hablar y transcribir';if(!heard)return;const id=uid();put('talks',id,{part,sec:tick,date:iso(),text:heard});logTime(spent(),part===1?'talk':'speaking');$('#recout')?.insertAdjacentHTML('beforeend',rate(id,1))};R.start();b.textContent='Detener';clock(lim(),()=>rec?.stop())}
 
 // ---------- Progreso
 export function vProgress(){const at=all('attempts'),L=level(),sc=all('scores').sort((a,b)=>a.date<b.date?1:-1),days=Object.values(S.days),wk=addDays(iso(),-6),min=days.filter(d=>d.id>=wk).reduce((t,d)=>t+(d.min||0),0);
@@ -196,6 +210,7 @@ export const actions={
  fixw(v){const t=WRITING.find(x=>x.id===v),x=$('#txt').value;if(!x.trim()){toast('Escribe tu texto primero');return}logTime(spent(),'writing');copy(`Actúa como examinador estricto de Cambridge B2 First. Corrige mi texto de Writing Part ${t.part} (${t.type}).\n\nTAREA:\n${t.task}\n\nMI TEXTO:\n${x}\n\nResponde en español con:\n1. Puntuación de 0 a 5 en Content, Communicative Achievement, Organisation y Language, con una razón por cada una.\n2. Tabla de errores: lo que escribí, la corrección y la regla.\n3. Tres cambios que más subirían mi nota.\n4. Un párrafo mío reescrito a nivel B2 alto, sin cambiar mis ideas.\nNo suavices la evaluación.`,'Copiado. Pégalo en Claude.')},
  fixs(){copy(`Actúa como examinador estricto de Cambridge B2 First Speaking, parte ${sp.part}. Esta es la transcripción automática de mi respuesta. Ignora la falta de puntuación.\n\nTAREA:\n${$('.split .card').innerText}\n\nTRANSCRIPCIÓN:\n${heard}\n\nEn español: puntúa de 0 a 5 Grammar and Vocabulary y Discourse Management, corrige cada error con su regla, y dame una versión B2 de mi respuesta que yo pueda decir en el mismo tiempo.`,'Copiado. Pégalo en Claude.')},
  nextq(){if(rec)return;sp.i=(sp.i+1)%sp.n;sp.moved=1;return 1},
+ lapon(){if(rec)return;sp.lap=0;return 1},lapoff(){if(rec)return;sp.lap=-1;return 1},lapnext(){if(rec)return;sp.lap++;return 1},lapend(){if(rec)return;sp.lap=-1;sp.i=(sp.i+1)%sp.n;sp.moved=1;return 1},
  rec:(v,b)=>{toggleRec(b)},stt:(v,b)=>stt(b),
  async playt(v,b){const f=await media.get(v);if(!f){toast('La grabación está en otro dispositivo');return}b.parentElement.innerHTML=`<audio controls autoplay src="${URL.createObjectURL(f)}"></audio>`},
  async delt(v){if(await ask('¿Eliminar esta grabación?')){media.del(v).catch(()=>{});drop('talks',v);return 1}},
