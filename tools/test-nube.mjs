@@ -1,6 +1,7 @@
 // Prueba las cuentas contra los emuladores: cada persona ve solo lo suyo, los conflictos se detectan y borrar borra.
 import backend from '../js/firebase-backend.js';import assert from 'node:assert/strict';
 const FS=(process.env.FIRESTORE_EMULATOR_HOST||'127.0.0.1:8088').split(':'),AU='http://'+(process.env.FIREBASE_AUTH_EMULATOR_HOST||'127.0.0.1:9099');
+setTimeout(()=>{console.error('Error: la prueba se quedó esperando');process.exit(1)},90000);
 let n=0;async function person(sub){let F,db,auth;const B=await backend({apiKey:'demo',projectId:'demo-northstar',appId:'x'+n},{googleToken:async()=>JSON.stringify({sub,email:sub+'@example.com',email_verified:true})},{app:'p'+n++,setup(f,a,d){F=f;db=d;auth=a;f.connectAuthEmulator(a,AU,{disableWarnings:true});f.connectFirestoreEmulator(d,FS[0],+FS[1])}});return{B,F,db,auth}}
 const no=async(p,t)=>{await assert.rejects(p,e=>/permission|PERMISSION/.test(e.code+e.message),t);console.log('ok',t)};
 const a=await person('ana'),b=await person('beto'),x=await person('nadie');await a.B.signIn();await b.B.signIn();const A=a.B.current().uid,Z=b.B.current().uid;assert.notEqual(A,Z);
