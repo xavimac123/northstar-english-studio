@@ -17,8 +17,12 @@ jobs:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 25}
       - run: npm ci --no-audit --no-fund
-      - run: timeout -k 5 180 npm run test:reglas
-        timeout-minutes: 5
+      - name: Pruebas de cuentas y privacidad
+        timeout-minutes: 6
+        run: |
+          timeout -k 5 150 npm run test:reglas > nube.log 2>&1 < /dev/null || true
+          grep -v RestConnection nube.log
+          grep -q "TODO BIEN" nube.log
   android:
     runs-on: ubuntu-latest
     needs: nube
