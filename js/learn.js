@@ -1,6 +1,8 @@
 import {S,all,put,drop,iso,uid,media,logTime,addError,scale} from './store.js';
 import {$,$$,esc,fmt,icon,btn,link,bar,seg,toast,ask,copy,norm,shuffle,speak,playSeg} from './ui.js';
-import {PHV,VOCAB,GRAM,PRON,IPA} from './content-learn.js';
+import {VOCAB,GRAM,PRON,IPA} from './content-learn.js';
+import {PHV} from './content-verbs.js';
+import {FORMS} from './verbs.js';
 import {TECH,DAY,LEVELS_INFO,CANDO} from './content-tech.js';
 import {SCALE,LINKS} from './content-exam.js';
 import {MOCKS} from './exam-index.js';
@@ -17,7 +19,7 @@ const quiz=(id,title,items,next,kind)=>A.setCur({id,k:'',kind,title,items,next})
 export function vLearn(){const g=GRAM.filter(t=>bestOf('g-'+t.id)>=.8).length,p=PHV.filter(t=>bestOf('p-'+t.v)>=.8).length,v=VOCAB.filter((t,i)=>bestOf('v-'+(i+1))>=.8).length,s=PRON.filter(u=>bestOf('s-'+u.id)>=.8).length,cd=Object.values(CANDO).flat().length,cn=all('cando').filter(c=>c.id.startsWith('b2')&&c.v===2).length;
  const T=(h,i,c,t,d,n,m)=>`<a class="ltile" href="${h}" style="--k:var(--${c})">${icon(i)}<b>${t}</b><small>${d}</small>${m?`${bar(n/m*100)}<em>${n} de ${m}</em>`:''}</a>`;
  return head('Aprender','Consulta una regla cuando la necesites y practícala en el momento. Un bloque cuenta como dominado a partir del 80 %. <a href="#/metodo">Por qué está hecho así</a>')+`<div class="ltiles">
- ${T('#/gramatica','r','g','Gramática','Reglas en español con ejercicios',g,GRAM.length)}${T('#/phrasal','cards','w','Phrasal verbs','Por verbo, con audio y tipo',p,PHV.length)}${T('#/vocabulario','lessons','r','Vocabulario B2','Por tema, en contexto y con tus oraciones',v,VOCAB.length)}
+ ${T('#/gramatica','r','g','Gramática','Reglas en español con ejercicios',g,GRAM.length)}${T('#/phrasal','cards','w','Phrasal verbs','Por verbo: estructura, uso y diálogos',p,PHV.length)}${T('#/irregulares','cards','g','Verbos irregulares','95 verbos por patrón, en todos los tiempos')}${T('#/frases','lessons','s','Frases del día a día','Phrasal verbs en 80 frases con audio')}${T('#/vocabulario','lessons','r','Vocabulario B2','Por tema, en contexto y con tus oraciones',v,VOCAB.length)}
  ${T('#/sonidos','sound','l','Pronunciación','Sonidos difíciles para hispanohablantes',s,PRON.length)}${T('#/palabras','practice','s','Lista por niveles','7000 palabras de A1 a C2 y diccionario')}${T('#/tecnica','today','g','Cómo se hace el examen','Técnica por parte y simulacro cronometrado')}${T('#/mcer','progress','l','Mi nivel según el MCER','Qué debes poder hacer en B2',cn,cd)}</div>`}
 // ---------- Gramática
 let gl='';
@@ -40,15 +42,27 @@ function gramPage(t){A.start();const i=GRAM.indexOf(t),n=GRAM[(i+1)%GRAM.length]
  <section class="card"><h2>Errores típicos</h2>${t.e.map(([a,b,c])=>`<div class="err"><p lang="en"><del>${esc(a)}</del></p><p lang="en"><ins>${esc(b)}</ins></p><small>${esc(c)}</small></div>`).join('')}</section><section class="card tip"><h2>En el examen</h2><p>${esc(t.x)}</p></section></div>
  <div><form id="ex"><section class="card"><h2>Practica</h2><p>Escribe solo lo que falta.</p>${t.q.map((q,i)=>`<fieldset class="q tight" id="q${i}"><p lang="en">${i+1}. ${esc(q[0]).replace('___',`<input class="mid" name="q${i}" aria-label="Respuesta ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}</p>${why(i)}</fieldset>`).join('')}</section>${tail()}</div></div>`}
 // ---------- Phrasal verbs
+const NM=g=>g.x?g.es[0].toUpperCase()+g.es.slice(1):g.v,PEG='https://www.perfect-english-grammar.com/';
 export function vPhr(v){const g=PHV.find(x=>x.v===v);if(g)return phrPage(g);
- return head('Phrasal verbs',`${PHV.reduce((t,g)=>t+g.l.length,0)} significados agrupados por verbo.`,B.b)+`<label class="f search">Buscar en inglés o español<input id="pq" autocapitalize="off" placeholder="put off, cancelar"></label><div id="pl">${phrList('')}</div><section class="card"><h2>Los cuatro tipos</h2>${Object.values(TYPE).map(([a,b])=>`<p><b>${a}.</b> ${b}</p>`).join('')}</section>`}
-export function phrList(q){q=flat(q.trim());if(!q)return `<div class="chips">${PHV.map(g=>{const p=pc('p-'+g.v);return `<a class="vchip ${p>=80?'done':''}" href="#/phrasal/${g.v}"><b lang="en">${g.v}</b><small>${g.es}</small><small>${p===null?g.l.length+' significados':p+' %'}</small></a>`}).join('')}</div>`;
+ return head('Phrasal verbs',`${PHV.reduce((t,g)=>t+g.l.length,0)} usos organizados por verbo. Cada uno trae su estructura, cuándo se usa y dos ejemplos con audio.`,B.b)+`
+ <section class="card daybox"><div><h2>Frases del día a día</h2><p>80 frases completas de rutina, casa, trabajo, amigos y más. Escúchalas, repítelas y pásalas a tu repaso.</p></div>${link('Ver frases','#/frases','btn main')}</section>
+ <section class="card"><h2>Mira primero dónde va el objeto</h2><div class="types"><div><h3>${TYPE.S[0]}</h3><p lang="en">turn off the light<br>turn the light off<br><b>turn it off</b></p><p>Con it, them, me, el objeto va siempre en medio.</p></div><div><h3>${TYPE.N[0]}</h3><p lang="en">look after the baby<br><b>look after him</b></p><p>El objeto va siempre detrás.</p></div><div><h3>${TYPE.I[0]}</h3><p lang="en"><b>My alarm went off.</b></p><p>La frase termina ahí o sigue con lugar o tiempo.</p></div><div><h3>${TYPE.T[0]}</h3><p lang="en">run out of milk<br><b>run out of it</b></p><p>Las tres palabras no se separan.</p></div></div></section>
+ <label class="f search">Buscar en inglés o español<input id="pq" autocapitalize="off" placeholder="put off, cancelar"></label><div id="pl">${phrList('')}</div>
+ <section class="card"><h2>Para practicar más</h2><p>Perfect English Grammar explica 60 de los más frecuentes en cuatro lecciones, con un ejercicio cada una. Sirve para medirte con frases que no has visto aquí.</p><div class="row">${[1,2,3,4].map(n=>`<a class="btn" href="${PEG}phrasal-verbs-exercise-${n}.html" target="_blank" rel="noopener">Ejercicio ${n}</a>`).join('')}</div></section>`}
+export function phrList(q){q=flat(q.trim());const chip=g=>{const p=pc('p-'+g.v);return `<a class="vchip ${p>=80?'done':''}" href="#/phrasal/${g.v}"><b ${g.x?'':'lang="en"'}>${NM(g)}</b>${g.x?'':`<small>${g.es}</small>`}<small>${p===null?g.l.length+' usos':p+' %'}</small></a>`};
+ if(!q)return `<div class="chips">${PHV.filter(g=>!g.x).map(chip).join('')}</div><h2 class="mt">Otros verbos, por situación</h2><p>Verbos muy usados que solo forman uno o dos phrasals.</p><div class="chips">${PHV.filter(g=>g.x).map(chip).join('')}</div>`;
  const m=PHV.flatMap(g=>g.l.map((x,i)=>[g,x,i])).filter(([g,x])=>flat(x[0]+' '+x[2]).includes(q));return m.length?`<div class="card">${m.slice(0,30).map(([g,x,i])=>phrRow(g,x,i)).join('')}</div>`:'<p>Sin coincidencias.</p>'}
-const phrRow=(g,x,i)=>`<div class="pv"><div class="pvh"><h3 lang="en">${x[0]}</h3>${ear('p-'+g.v,i*2,'Escuchar '+x[0])}<span class="ipa">/${x[4]}/</span><span class="tag" title="${TYPE[x[1]][1]}">${TYPE[x[1]][0]}</span></div><p>${esc(x[2])}</p><p class="eg" lang="en">${ear('p-'+g.v,i*2+1,'Escuchar ejemplo')}${esc(x[3])}</p></div>`;
-function phrPage(g){A.start();const all_=PHV.flatMap(x=>x.l),i=PHV.indexOf(g),qs=shuffle(g.l,i*7+3).slice(0,8).map((x,j)=>{const o=shuffle([...new Set([...g.l,...shuffle(all_,j+i*11+1)].filter(y=>y[0]!==x[0]&&y[2]!==x[2]).map(y=>y[0]))].slice(0,3).concat(x[0]),j*13+i+5);return{x,o}});
- quiz('p-'+g.v,'Phrasal verbs con '+g.v,qs.map(({x,o})=>({ok:a=>o[+a]===x[0],right:x[0],note:x[3],front:`${g.v} ___ (${x[2]})`,back:x[0]})),'#/phrasal/'+PHV[(i+1)%PHV.length].v,'rule');
- return head(`<span lang="en">${g.v}</span>`,g.es[0].toUpperCase()+g.es.slice(1),'#/phrasal')+`<section class="card">${g.l.map((x,i)=>phrRow(g,x,i)).join('')}<div class="row">${btn('Añadir los '+g.l.length+' a mi repaso','addphr',{v:g.v,c:'main'})}</div></section>
- <h2>Comprueba lo que recuerdas</h2><form id="ex" class="listen" style="--k:var(--w)">${qs.map(({x,o},i)=>`<fieldset class="q card" id="q${i}"><legend>${i+1}. ${esc(x[2][0].toUpperCase()+x[2].slice(1))}</legend>${opts(i,o,0)}${why(i)}</fieldset>`).join('')}${tail()}`}
+export function pattern(x){const [n,t,,,o]=x,[v,...r]=n.split(' '),p=r.join(' '),[a,b]=o.replace('=','').split('>');if(t==='I')return[];
+ return t!=='S'?[`${n} ${a}`,...(a!==b?[`${n} ${b}`]:[])]:[...(o[0]==='='?[]:[`${v} ${p} ${a}`]),`${v} ${a} ${p}`,`${v} ${b} ${p}`]}
+const phrRow=(g,x,i)=>{const f='pv-'+g.v,p=pattern(x);return `<div class="pv"><div class="pvh"><h3 lang="en">${x[0]}</h3>${ear(f,i*3,'Escuchar '+x[0])}<span class="ipa">/${x[7]}/</span><span class="tag">${TYPE[x[1]][0]}</span></div><p><b>${esc(x[2][0].toUpperCase()+x[2].slice(1))}.</b> ${esc(x[5])}</p>${p.length?`<p class="pat" lang="en">${p.map((y,k)=>`<span class="${k===p.length-1?'last':''}">${esc(y)}</span>`).join('')}</p>`:''}<p class="eg2" lang="en">${ear(f,i*3+1,'Escuchar ejemplo 1')}<span>${esc(x[3])}</span></p><p class="eg2" lang="en">${ear(f,i*3+2,'Escuchar ejemplo 2')}<span>${esc(x[6])}</span></p></div>`};
+function phrPage(g){A.start();const all_=PHV.flatMap(x=>x.l),i=PHV.indexOf(g),nq=shuffle(g.l,i*7+3),
+ mean=nq.slice(0,7).map((x,j)=>{const o=shuffle([...new Set([...g.l,...shuffle(all_,j+i*11+1)].filter(y=>y[0]!==x[0]&&y[2]!==x[2]).map(y=>y[0]))].slice(0,3).concat(x[0]),j*13+i+5);return{q:`¿Cómo se dice «${x[2]}»?`,o,r:x[0],n:x[3],f:`${x[2]} (phrasal con ${x[0].split(' ')[0]})`}}),
+ ord=nq.filter(x=>x[1]!=='I'&&!/^(it|=)/.test(x[4])).slice(0,3).map((x,j)=>{const [v,...r]=x[0].split(' '),b=x[4].split('>')[1],p=r.join(' '),mid=`${v} ${b} ${p}`,end=`${x[0]} ${b}`,ok=x[1]==='S'?mid:end;return{q:`${x[0]} + ${b}: ¿cuál es correcta?`,o:shuffle([mid,end],j+i),r:ok,n:x[1]==='S'?'Es separable: el pronombre va en medio.':x[1]==='T'?'Tiene tres partes y no se separa.':'Es inseparable: el objeto va detrás.',f:`${x[0]} + ${b}`}}),qs=[...mean,...ord],n=g.l.length*3,F=FORMS[g.v];
+ quiz('p-'+g.v,g.x?'Phrasal verbs: '+g.es:'Phrasal verbs con '+g.v,qs.map(({o,r,n,f})=>({ok:a=>o[+a]===r,right:r,note:n,front:f,back:r})),'#/phrasal/'+PHV[(i+1)%PHV.length].v,'rule');
+ return head(g.x?NM(g):`<span lang="en">${g.v}</span>`,g.x?'Phrasal verbs que se usan en esta situación.':g.es[0].toUpperCase()+g.es.slice(1)+(F?`. Formas: <a href="#/irregulares/${g.v}" lang="en">${g.v}, ${F[1]}, ${F[2]}</a>`:'. Es regular: añade -ed en pasado'),'#/phrasal')+`
+ <section class="card"><h2>En una conversación</h2><div class="dlg" lang="en">${g.d.map((x,k)=>`<p class="${k%2?'b':''}">${ear('pv-'+g.v,n+k,'Escuchar frase')}<span>${esc(x)}</span></p>`).join('')}</div>${btn('Escuchar todo','segs',{v:`pv-${g.v}|${n}|${n+g.d.length-1}`,i:'sound'})}</section>
+ <section class="card"><h2>Significado y uso</h2>${g.l.map((x,i)=>phrRow(g,x,i)).join('')}<div class="row">${btn('Añadir los '+g.l.length+' a mi repaso','addphr',{v:g.v,c:'main'})}</div></section>
+ <h2>Comprueba lo que recuerdas</h2><form id="ex" class="listen" style="--k:var(--w)">${qs.map(({q,o},i)=>`<fieldset class="q card" id="q${i}"><legend>${i+1}. ${esc(q)}</legend>${opts(i,o,0)}${why(i)}</fieldset>`).join('')}${tail()}`}
 // ---------- Vocabulario en contexto
 const sent=w=>all('sentences').find(s=>s.w===w);
 export function vVoc(n){n=+n;if(VOCAB[n-1])return vocPage(n);const ss=all('sentences').filter(s=>s.t);
@@ -105,8 +119,8 @@ export function vMockEnd(){if(!last)return vTech();const {out,tot,min,n}=last;re
 // ---------- Acciones
 let pr=null;
 export const actions={
- seg(v){const [f,i]=v.split('|');playSeg(f,+i)},
- addphr(v){const g=PHV.find(x=>x.v===v);for(const x of g.l)put('custom',`pv${x[0]}${x[1]}`.replace(/\W/g,''),{deck:'phr',front:`${v} ___ (${x[2]})`,back:x[0],note:x[3],date:iso()});toast(g.l.length+' tarjetas en tu repaso')},
+ seg(v){const [f,i]=v.split('|');playSeg(f,+i)},segs(v){const [f,i,j]=v.split('|');playSeg(f,+i,+j)},
+ addphr(v){const g=PHV.find(x=>x.v===v);g.l.forEach((x,i)=>put('custom',`pv${x[0]}${x[1]}`.replace(/\W/g,''),{deck:'phr',front:`${x[0].split(' ')[0]} …`,es:x[2],back:x[0],note:x[3],au:`pv-${v}|${i*3+1}`,date:iso()}));toast(g.l.length+' tarjetas en tu repaso')},
  fixsent(){const ss=all('sentences').filter(s=>s.t);copy(`Actúa como profesor de inglés B2, estricto y claro. Corrige estas oraciones que escribí para practicar vocabulario.\n\n${ss.map((s,i)=>`${i+1}. [${s.w}] ${s.t}`).join('\n')}\n\nEn español, para cada una: di si la palabra está bien usada en significado y combinación, corrige los errores con su regla y dame una versión más natural. Al final, señala mis dos errores más repetidos.`,'Copiado. Pégalo en Claude.')},
  wpage(v){paintWords({p:Math.max(0,wf.p+ +v)});$('#wl').scrollIntoView({block:'start'})},
  addpage(){const p=($('#wl').pg||[]).filter(w=>w[3].length&&!(S.custom['v'+w[0]]&&!S.custom['v'+w[0]].del));p.forEach(w=>put('custom','v'+w[0],{deck:'voc',front:w[3].join(', '),back:w[0],note:w[5],date:iso()}));toast(p.length+' palabras en tu repaso');paintWords()},

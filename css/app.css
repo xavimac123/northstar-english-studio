@@ -116,3 +116,12 @@ dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);paddi
 @media(max-width:760px){.units,.ev{grid-template-columns:1fr}.pair{gap:8px}.les{padding:12px}.three div{height:120px}}
 .laps{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.checks{list-style:none;padding:0}.checks li{margin:6px 0}
 .kplan h3{margin:14px 0 8px}.chips+.btn{margin-top:14px;display:inline-flex}.pics8 small{display:block;font-size:14px;line-height:1.2;color:#444}.pics8 span{font-size:34px}.trace .ln{font-size:14px;color:#444}
+/* phrasal verbs, frases e irregulares */
+.daybox{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.daybox>div{flex:1;min-width:240px}.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.types h3{margin:0 0 4px}.types p{margin:4px 0}
+.pat{display:flex;flex-wrap:wrap;gap:6px}.pv .pat{margin:8px 0}.pat span{border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:16px}.pat .last{border-color:var(--main);font-weight:650}
+.pv .eg2,.eg2{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;margin:6px 0}.dlg{display:grid;gap:8px;margin-bottom:14px}.dlg p{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;margin:0;max-width:62ch}.dlg .b{margin-left:32px}
+.daily>div{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.daily>div:first-child{border:0}.daily .en{all:unset;cursor:pointer;font-weight:600;font-size:18.5px;line-height:1.4}.daily .en:focus-visible{outline:3px solid var(--main);outline-offset:3px}.daily p{margin:2px 0}.daily small{color:var(--mute)}.daily mark,.front mark{background:none;color:var(--main);font-weight:700}.daily.hid .en:not(.on){filter:blur(7px);user-select:none}
+.irr td{vertical-align:middle}.irr td:first-child{width:52px}.es2{display:none}.conj th[scope]{border-top:1px solid var(--line);font-weight:600;white-space:nowrap}.conj td{min-width:150px}#il{display:grid;gap:16px}
+@media(max-width:560px){.irr .es{display:none}.irr .es2{display:block;color:var(--mute)}.irr td,.irr th{padding-right:8px}.dlg .b{margin-left:14px}}
+.mt{margin-top:26px}
+@media(max-width:640px){.tw .conj thead{display:none}.tw .conj tr{display:block;border-top:1px solid var(--line);padding:8px 0}.tw .conj th[scope],.tw .conj td{display:block;border:0;padding:1px 0}.tw .conj th[scope]{color:var(--mute)}}

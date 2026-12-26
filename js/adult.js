@@ -1,5 +1,5 @@
 import {S,all,put,drop,setting,iso,addDays,uid,grade,addError,logTime,scale,media,save} from './store.js';
-import {$,$$,esc,fmt,icon,btn,link,bar,seg,toast,ask,copy,download,norm,shuffle,speak} from './ui.js';
+import {$,$$,esc,fmt,icon,btn,link,bar,seg,toast,ask,copy,download,norm,shuffle,speak,playSeg} from './ui.js';
 import {WRITING,GENRES,CRITERIA,SPEAKING,SCALE,LINKS} from './content-exam.js';
 import {CARDS,DECKS} from './content-cards.js';
 import {UOE,READING,LIS} from './exam-index.js';
@@ -41,8 +41,8 @@ function verdict(){const L=level(),ks=Object.keys(SCALE),have=ks.filter(k=>L[k])
 const allCards=()=>[...CARDS,...all('custom').map(c=>({...c,deck:c.deck||'voc'}))];
 export function due(deck){const t=iso(),cs=allCards().filter(c=>!deck||c.deck===deck),old=cs.filter(c=>S.cards[c.id]&&S.cards[c.id].due<=t);
  const newToday=Object.values(S.cards).filter(c=>c.seen===1&&iso(new Date(c.u))===t).length;
- const fresh=cs.filter(c=>!S.cards[c.id]);const mine=fresh.filter(c=>c.deck==='err'||c.deck==='voc'),rest=shuffle(fresh.filter(c=>c.deck!=='err'&&c.deck!=='voc'),+t.replaceAll('-',''));
- return[...old.sort((a,b)=>S.cards[a.id].due<S.cards[b.id].due?-1:1),...[...mine,...rest].slice(0,deck?12:Math.max(0,S.settings.newCards-newToday))]}
+ const fresh=cs.filter(c=>!S.cards[c.id]);const mine=fresh.filter(c=>c.deck==='err'||c.deck==='voc'),sd=+t.replaceAll('-',''),mix=[mine,shuffle(fresh.filter(c=>c.deck==='dia'),sd),shuffle(fresh.filter(c=>!['err','voc','dia','irr'].includes(c.deck)),sd)],nw=deck?shuffle(fresh,sd):[];if(!deck)while(mix.some(m=>m.length))for(const m of mix)if(m.length)nw.push(m.shift());
+ return[...old.sort((a,b)=>S.cards[a.id].due<S.cards[b.id].due?-1:1),...nw.slice(0,deck?12:Math.max(0,S.settings.newCards-newToday))]}
 const LT=[['ocho extractos','un voluntario en una isla','aprender a conducir','la constructora de violines'],['ocho extractos','un jardín comunitario','hablar en público','los sonidos de la naturaleza']];
 function pick(kind){const least=l=>l.sort((a,b)=>(a.n-b.n)||(a.d<b.d?-1:1))[0],w=(id,t,h)=>{const b=best(id);return{n:b.length,d:b[0]?.date||'',t,h}};
  if(kind==='uoe')return least([1,2,3,4].flatMap(p=>uoeSets(p).map(s=>w(`u-${s.id}-${p}`,`Parte ${p}: ${s.title}`,`#/uoe/${p}/${s.id}`))));
@@ -69,7 +69,7 @@ export function vToday(){const fo=focus();const k=S.settings.week[day()],[n]=SK[
  <p>${verdict()}</p>${x&&left>=0?`<p class="count"><b>${left}</b> ${left===1?'día':'días'} para tu examen, el ${fmt(x,{day:'numeric',month:'long',year:'numeric'})}</p>`:`<a class="btn star" href="#/ajustes">Poner fecha al examen</a>`}</div>${sky()}</section>
  ${S.settings.migrated?`<div class="note">Tus registros de la versión anterior ya están aquí. Los errores y frases del diario pasaron a Repaso. ${btn('Entendido','migok')}</div>`:''}
  <section><h2>Tu sesión de hoy: ${n}</h2><ol class="steps">
- ${step(d.done.cards||!c.length,'Repasa',c.length?`${c.length} tarjetas, con tus errores primero.`:'No tienes tarjetas pendientes.',Math.max(3,Math.round(m*.2)),'#/repaso/sesion','Repasar','g')}
+ ${step(d.done.cards||!c.length,'Repasa',c.length?`${c.length} tarjetas, frases de uso diario y tus errores.`:'No tienes tarjetas pendientes.',Math.max(3,Math.round(m*.2)),'#/repaso/sesion','Repasar','g')}
  ${step(d.done.rule,'Una regla',esc(g.t),Math.max(3,Math.round(m*.2)),'#/gramatica/'+g.id,'Estudiar','w')}
  ${step(d.done[k==='test'?'uoe':k],'Practica '+n,esc(p.t),Math.round(m*.5),p.h,'Empezar',SK[k][1])}
  ${step(d.done.talk,'Responde en voz alta',esc(q),Math.max(2,Math.round(m*.1)),'#/hablar/1','Hablar','s')}</ol></section>
@@ -134,15 +134,15 @@ export function submit(f){if(f.id!=='ex'||!cur||mock())return;const fd=new FormD
 
 // ---------- Repaso
 let sess=null;
-export function vCards(){const d=due(),cs=allCards();return head('Repaso','Las tarjetas vuelven justo antes de que las olvides. Tus errores tienen prioridad.')+`<div class="card big2"><div><strong>${d.length}</strong><span>para hoy</span></div>${d.length?link('Empezar repaso','#/repaso/sesion','btn main big'):'<p>Vuelve mañana o elige un mazo.</p>'}</div>
+export function vCards(){const d=due(),cs=allCards();return head('Repaso','Cada sesión mezcla frases del día a día, tus errores y los demás mazos. Los verbos irregulares entran cuando abres su mazo.')+`<div class="card big2"><div><strong>${d.length}</strong><span>para hoy</span></div>${d.length?link('Empezar repaso','#/repaso/sesion','btn main big'):'<p>Vuelve mañana o elige un mazo.</p>'}</div>
  <div class="two"><section class="card"><h2>Mazos</h2>${Object.entries(DECKS).map(([k,n])=>{const c=cs.filter(x=>x.deck===k),ok=c.filter(x=>(S.cards[x.id]?.box||0)>=4).length;return `<a class="lrow" href="#/repaso/sesion/${k}"><span><b>${n}</b><small>${c.length?`${ok} dominadas de ${c.length}`:'Aún vacío'}</small></span>${bar(c.length?ok/c.length*100:0)}</a>`}).join('')}</section>
  <section class="card"><h2>Anotar un error o una palabra</h2><form id="addcard">${seg('deck',[['err','Error'],['voc','Palabra']],'err')}<label class="f">Lo que dijiste o la frase con un hueco<input name="front" required maxlength="300" placeholder="He depends of his brother"></label><label class="f">Forma correcta<input name="back" required maxlength="200" placeholder="He depends on his brother"></label><label class="f">Regla o significado (opcional)<input name="note" maxlength="300" placeholder="Depend siempre va con on"></label><button class="btn main">Guardar en repaso</button></form></section></div>
  <section class="card"><h2>Mis tarjetas</h2>${all('custom').length?`<div class="mine">${all('custom').sort((a,b)=>b.u-a.u).slice(0,60).map(c=>`<div><span lang="en">${esc(c.front)}</span><b lang="en">${esc(c.back||'Sin corregir')}</b><button class="x" data-a="delcard" data-v="${c.id}" aria-label="Eliminar tarjeta">×</button></div>`).join('')}</div><div class="row">${btn('Exportar a Anki','anki')}</div>`:'<p>Cuando falles una pregunta, aparecerá aquí con su explicación.</p>'}</section>`}
 export function vSession(deck){if(!sess||sess.deck!==deck||!sess.q.length)sess={deck,q:due(deck),n:0,open:0,good:0};started=started||Date.now();return cardView()}
 function cardView(){const c=sess.q[0];if(!c){const n=sess.n;if(n){logTime(spent(),'cards')}sess=null;return head('Repaso terminado',n?`Repasaste ${n} tarjetas.`:'No hay tarjetas pendientes en este mazo.')+`<div class="row">${link('Volver a hoy','#/','btn main')}${link('Ver mazos','#/repaso')}</div>`}
  return `<div class="cardwrap"><div class="cardtop"><a class="back" href="#/repaso">${icon('back')}Salir</a>${bar(sess.n/(sess.n+sess.q.length)*100)}<span>${sess.q.length}</span></div>
- <article class="flash"><small>${DECKS[c.deck]}</small><p class="front" lang="en">${esc(c.front).replace(/___/g,sess.open&&c.back&&!c.back.includes('…')?`<mark>${esc(c.back)}</mark>`:'<i class="hole"></i>')}</p>${c.es?`<p class="cue">${esc(c.es)}</p>`:''}
- ${sess.open?`<div class="ans">${/___/.test(c.front)&&!c.back.includes('…')?'':c.back?`<p class="back2" lang="en">${esc(c.back)}</p>`:`<form id="fixcard" data-id="${c.id}"><label class="f">Esta nota viene de tu diario. Escribe la forma correcta<input name="back" required autocomplete="off"></label><button class="btn main">Guardar</button></form>`}${c.note?`<p>${esc(c.note)}</p>`:''}${!c.back?'':btn('Escuchar','say',{i:'sound',v:c.front.includes('___')&&!c.back.includes('…')&&!c.back.includes('(')?c.front.replace(/\([^)]*\)/g,'').replace('___',c.back.split(' / ')[0]):c.back})}</div>`:''}</article>
+ <article class="flash"><small>${DECKS[c.deck]}</small><p class="front" lang="en">${c.full?esc(c.front).replace(/\[(.+?)\]/g,sess.open?'<mark>$1</mark>':'<i class="hole"></i>'):esc(c.front).replace(/___/g,sess.open&&c.back&&!c.back.includes('…')?`<mark>${esc(c.back)}</mark>`:'<i class="hole"></i>')}</p>${c.es?`<p class="cue">${esc(c.es)}</p>`:''}
+ ${sess.open?`<div class="ans">${c.full||/___/.test(c.front)&&!c.back.includes('…')?'':c.back?`<p class="back2" lang="en">${esc(c.back)}</p>`:`<form id="fixcard" data-id="${c.id}"><label class="f">Esta nota viene de tu diario. Escribe la forma correcta<input name="back" required autocomplete="off"></label><button class="btn main">Guardar</button></form>`}${c.note?`<p>${esc(c.note)}</p>`:''}${!c.back?'':c.au?btn('Escuchar','seg',{i:'sound',v:c.au}):btn('Escuchar','say',{i:'sound',v:c.front.includes('___')&&!c.back.includes('…')&&!c.back.includes('(')?c.front.replace(/\([^)]*\)/g,'').replace('___',c.back.split(' / ')[0]):c.back})}</div>`:''}</article>
  ${sess.open?`<div class="grades">${btn('No la sabía','grade',{v:0,c:'g0'})}${btn('Bien','grade',{v:1,c:'g1'})}${btn('Fácil','grade',{v:2,c:'g2'})}</div>`:`<div class="grades">${btn('Mostrar respuesta','reveal',{c:'main big'})}</div><p class="hint">Dila en voz alta antes de mirar.</p>`}</div>`}
 
 // ---------- Writing
@@ -200,7 +200,7 @@ const FORM={1:'"text" con huecos {1} a {8} y "q": 8 elementos [["a","b","c","d"]
 export const actions={
  migok(){setting('migrated',0);return 1},reload:()=>1,
  jump(v){$('#q'+v)?.scrollIntoView({behavior:'smooth',block:'center'})},
- reveal(){sess.open=1;$('#main').innerHTML=cardView()},
+ reveal(){sess.open=1;$('#main').innerHTML=cardView();const a=sess.q[0]?.au?.split('|');if(a)playSeg(a[0],+a[1])},
  grade(v){const c=sess.q.shift();grade(c.id,+v);sess.n++;sess.open=0;if(+v===0)sess.q.splice(Math.min(4,sess.q.length),0,c);$('#main').innerHTML=cardView()},
  say(v){speak(v,S.settings.voice)},
  async delcard(v){if(await ask('¿Eliminar esta tarjeta?')){drop('custom',v);return 1}},

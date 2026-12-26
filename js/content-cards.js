@@ -113,8 +113,11 @@ spe|I'm not ___ sure about that.|so|no estoy tan seguro|Matizar una opinión.
 spe|It really ___ on the person.|depends|depende de|Gana tiempo y permite desarrollar.
 spe|That's a good ___. I hadn't thought of that.|point|buen argumento|Reaccionar a tu compañero.
 `;
-export const DECKS={err:'Mis errores',col:'Colocaciones',pre:'Preposiciones',art:'Artículos y cantidad',ver:'Formas verbales',con:'Conectores',fam:'Familias de palabras',wri:'Frases de Writing',spe:'Frases de Speaking',phr:'Phrasal verbs',voc:'Mi vocabulario'};
+export const DECKS={dia:'Frases del día a día',phr:'Phrasal verbs',irr:'Verbos irregulares',err:'Mis errores',col:'Colocaciones',pre:'Preposiciones',art:'Artículos y cantidad',ver:'Formas verbales',con:'Conectores',fam:'Familias de palabras',wri:'Frases de Writing',spe:'Frases de Speaking',voc:'Mi vocabulario'};
 const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
 export const CARDS=T.trim().split('\n').map(l=>{const [deck,front,back,es,note]=l.split('|');return{id:deck+hash(front),deck,front,back,es,note}});
 import {PHRASAL} from './content-ref.js';
 CARDS.push(...PHRASAL.map(p=>({id:'phr'+hash(p[0]+p[1]),deck:'phr',front:p[1],back:p[0],es:p[3],note:p[2]})));
+import {DAILY,IRR} from './content-verbs.js';
+DAILY.forEach((g,k)=>g.l.forEach((x,i)=>CARDS.push({id:'dia'+hash(x[0]),deck:'dia',front:x[0],full:1,back:x[0].replace(/[[\]]/g,''),es:x[1],note:x[2],au:`d-${k+1}|${i}`})));
+IRR.forEach((g,k)=>g.l.forEach((v,i)=>CARDS.push({id:'irr'+v[0],deck:'irr',front:v[0]+', …, …',back:v.slice(0,3).join(', '),es:v[3],note:v[4],au:`iv-${k+1}|${i*2}`})));

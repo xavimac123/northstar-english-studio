@@ -22,6 +22,7 @@ No subas copias de seguridad a este repositorio: es público y las copias llevan
 | `js/content-cards.js` | Tarjetas de repaso |
 | `js/content-kids.js` y `audio/k*.mp3` | 36 lecciones para niños. No cambies su número: los registros de clase lo usan |
 | `js/content-units.js` y `audio/c*.mp3` | 18 unidades: orden, objetivos, cuentos originales, sonidos, enlaces e investigaciones |
+| `js/content-verbs.js`, `js/verbs.js` y `audio/pv-*`, `d-*`, `iv-*` | Phrasal verbs, frases del día a día y verbos irregulares |
 | `js/method.js` | Qué evidencia respalda cada decisión y sus límites |
 | `js/adult.js`, `js/kids.js` | Pantallas |
 | `js/store.js` | Guardado, combinación de copias y migración de la versión anterior |
