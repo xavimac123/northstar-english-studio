@@ -15,7 +15,7 @@ let B=null,user=null,ready=false,state='',busy=null,timer=0,quiet=0,redraw=()=>{
 const meta=()=>{try{return JSON.parse(localStorage.getItem(MKEY))||{}}catch{return{}}},setMeta=m=>{try{m?localStorage.setItem(MKEY,JSON.stringify(m)):localStorage.removeItem(MKEY)}catch{}};
 export const enabled=()=>!!B||!!FIREBASE,who=()=>user;
 const say=(t,again=1)=>{state=t;const e=document.querySelector('#cst');if(e)e.textContent=t;else if(again)paintBadge()};
-const paintBadge=()=>{const a=document.querySelector('.top .cog');if(a)a.classList.toggle('in',!!user)};
+const paintBadge=()=>{const a=document.querySelector('.top .cog:not(.lens)');if(a)a.classList.toggle('in',!!user)};
 const hasData=()=>COLL.some(c=>Object.keys(S[c]).length);
 const dirty=m=>{const p=split(S);return Object.keys(p).filter(k=>m.h?.[k]!==hash(p[k]))};
 

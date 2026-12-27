@@ -5,6 +5,7 @@ import {$,esc,icon,btn,speak} from './ui.js';
 import {guided,openPop,hidePop} from './help.js';
 import {words,mock} from './learn.js';
 import {FORMS} from './verbs.js';
+import {lookup} from './lexicon.js';
 
 let D=null,wait=null;
 export const loadDict=()=>D?Promise.resolve(D):wait??=fetch('data/dict.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(x=>D=x).catch(e=>{wait=null;throw e});
@@ -47,12 +48,13 @@ async function show(a,r,quiet){try{await loadDict()}catch{openPop('Diccionario',
  let e=look(a.s,a.key),l=e?e[0]:guess(a.s),se=e?senses(l,e[1]):senses(l,''),lv='',auto=0;
  const big1=await big().catch(()=>null),w=big1?.get(l)||big1?.get(a.s);if(w)lv=w[2];
  if(!e&&!D.l[l]){const q=big1&&guess(a.s);if(q&&big1.has(q)){l=q;const x=big1.get(q);se={es:x[3].join(', '),en:x[5],also:[]};lv=x[2];auto=1}}
+ if(!e&&!D.l[l]||!se){const x=await lookup(a.s).catch(()=>null);if(x){l=x.w;se={es:x.e[3],en:x.e[10]||x.e[5][0]?.[1][0]?.[0]||'',also:[]};lv=x.e[2]||lv;auto=1}}
  if(!se&&quiet)return;const p=D.p[a.s]||(l===a.s?w?.[4]:'')||'',o=e?form(a.s,e):l!==a.s?[`Viene de <b lang="en">${esc(l)}</b>`,/ed$/.test(a.s)?'Puede ser pasado simple o participio.':/ing$/.test(a.s)?'Forma en -ing.':'']:[],en=e?ending(a.s,l,e[2],p):'',word=a.raw==='I'?'I':a.s;
  if(se&&!se.en&&!auto&&w&&w[1]&&!w[1].includes(',')&&(D.l[l]||[]).length<2)se.en=w[5]||'';
  now={l,es:se?.es||'',raw:a};
  openPop(word,`<div class="poph"><b lang="en">${esc(word)}</b><button type="button" class="ear" data-a="wdsay" data-v="${esc(word)}" aria-label="Escuchar">${icon('sound')}</button><button type="button" class="slow" data-a="wdslow" data-v="${esc(word)}">Lento</button><button type="button" class="x" data-a="pvx" aria-label="Cerrar">×</button></div>
  <p class="ty">${p?`<span class="ipa">/${esc(p)}/</span>`:''}${lv?` <span class="tag">${lv}</span>`:''}${en?`<br>${en}`:''}</p><dl>${se?.es?`<dt>Significa</dt><dd>${esc(se.es)}${auto?'<small>Significado general: puede no ser el de esta frase.</small>':''}</dd>`:'<dt>Significa</dt><dd>No está en el diccionario de la app.</dd>'}${se?.en?`<dt>In English</dt><dd lang="en">${esc(se.en)}</dd>`:''}${o.filter(Boolean).length?`<dt>Aquí es</dt><dd>${o.filter(Boolean).map(x=>`<span class="fl">${x}</span>`).join('')}</dd>`:''}${se?.also.length?`<dt>También</dt><dd>${esc(se.also.join('; '))}</dd>`:''}</dl>
- <div class="row">${se?.es?btn(has(l)?'Ya está en tu repaso':'Añadir a mi repaso','wdadd',{x:has(l)?'disabled':''}):''}<a class="btn" href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(l)}" target="_blank" rel="noopener">Cambridge</a></div>`,r)}
+ <div class="row">${se?.es?btn(has(l)?'Ya está en tu repaso':'Añadir a mi repaso','wdadd',{x:has(l)?'disabled':''}):''}${btn('Ver ficha','dopen',{v:l})}</div>`,r)}
 const ZONE='.text p,.text h2,.script p,.qs legend,.q legend,.q p,.sents li,.ori,.model p,.task p,.ask,.say,.eg,#main [lang=en]',SKIP='a,button,input,select,textarea,label,summary,.phv,.gapin,.brief,.modebar,.hintbox,#pop,.poph',on=()=>document.body.dataset.space!=='kids'&&!mock()&&(guided()||!$('#ex .fin'));
 const range=a=>{const r=document.createRange();r.setStart(a.node,a.start);r.setEnd(a.node,a.start+a.raw.length);return r};
 function mark(a){try{CSS.highlights.set('word',new Highlight(range(a)))}catch{}}

@@ -6,6 +6,7 @@ import {PHV} from './content-verbs.js';
 import {TECH} from './content-tech.js';
 import {mock,pattern} from './learn.js';
 import {formOf} from './dict.js';
+import {stage,stageBody} from './results.js';
 
 // ---------- Con ayuda o como en el examen
 export const guided=()=>!mock()&&S.settings.help!=='exam';
@@ -18,11 +19,20 @@ const times=k=>{if(mute)return 9;try{const m=JSON.parse(localStorage.getItem('no
 export function brief(k){if(mock())return'';const p=PART[k];let why,st,trap='',meta='';
  if(p){const t=TECH.find(x=>x.k===k[0]).parts[k[1]-1];why=p[0];st=t[3];trap=t[4];meta=[t[2],p[1]?`En el examen, unos ${p[1]} minutos.`:'',p[2]?`Vale ${p[2]}.`:''].filter(Boolean).join(' ')}else[why,st]=TASK[k];
  return `<details class="brief" ${times(k)<3?'open':''}><summary><span><b>Para qué sirve.</b> ${why}</span></summary><div><h3>Qué hacer</h3><ol>${st.map(x=>`<li>${x}</li>`).join('')}</ol>${trap?`<p class="warn"><b>Trampa habitual.</b> ${trap}</p>`:''}${meta?`<p class="fine">${meta}</p>`:''}</div></details>`}
-export function modebar(k,id){if(mock())return'';const n=(PV[id]||[]).length,g=guided();
- return `<div class="modebar">${seg('gmode',[['guide','Con ayuda'],['exam','Como en el examen']],g?'guide':'exam')}<p id="gnote">${note(g,n)}</p>${goal(k)?`<b id="tclk" data-goal="${goal(k)}" title="Tiempo"></b>`:''}</div>`}
+// Barra de herramientas de cada ejercicio: modo arriba y paneles que se abren de uno en uno.
+const TK='northstar-texto',txt=()=>{try{return{s:18,l:'n',f:'a',...JSON.parse(localStorage.getItem(TK))}}catch{return{s:18,l:'n',f:'a'}}};
+export function applyText(){const t=txt(),r=document.documentElement;r.style.setProperty('--ts',t.s+'px');r.style.setProperty('--tl',t.l==='g'?2:1.72);r.dataset.tf=t.f}
+const setText=o=>{localStorage.setItem(TK,JSON.stringify({...txt(),...o}));applyText()};
+export function tools(k,id,o={}){if(mock())return'';const g=guided(),n=(PV[id]||[]).length,first=times(k)<1,st=stage(k),b=(p,i,t)=>`<button type="button" data-a="xpan" data-v="${p}" aria-expanded="${p==='g'&&first}" aria-controls="xp-${p}">${icon(i)}<span>${t}</span></button>`,P=PART[k],T=TECH.find(x=>x.k===k[0]).parts[k[1]-1];
+ return `<div class="xbar">${o.mode===0?'':`<div class="xmode">${seg('gmode',[['guide','Con ayuda'],['exam','Como en el examen']],g?'guide':'exam')}${goal(k)?`<b id="tclk" data-goal="${goal(k)}" title="Tiempo"></b>`:''}</div>`}
+ <div class="xt">${b('g','guide','Cómo se hace')}${b('s','steps',`Etapa ${st.n} de 3`)}${o.text?b('t','text','Texto'):''}<button type="button" data-a="dopen" class="xd">${icon('search')}<span>Diccionario</span></button></div>
+ <div class="xpan" id="xp-g" ${first?'':'hidden'}><p><b>Para qué sirve.</b> ${P[0]}</p><ol>${T[3].map(x=>`<li>${x}</li>`).join('')}</ol><p class="warn"><b>Trampa habitual.</b> ${T[4]}</p><p class="fine">${[T[2],P[1]?`En el examen, unos ${P[1]} minutos.`:'',P[2]?`Vale ${P[2]}.`:''].filter(Boolean).join(' ')}</p></div>
+ <div class="xpan" id="xp-s" hidden>${stageBody(k)}</div>
+ ${o.text?`<div class="xpan" id="xp-t" hidden><div class="xset"><span>Tamaño</span><div class="row">${btn('A−','tsize',{v:-1,x:'aria-label="Letra más pequeña"'})}<b id="tsz">${txt().s}</b>${btn('A+','tsize',{v:1,x:'aria-label="Letra más grande"'})}</div><span>Interlineado</span>${seg('tline',[['n','Normal'],['g','Amplio']],txt().l)}<span>Letra</span>${seg('tfont',[['a','Sencilla'],['s','De libro']],txt().f)}</div></div>`:''}
+ ${o.mode===0?'':`<p id="gnote">${note(g,n)}</p>`}</div>`}
 const note=(g,n)=>g?`${n?'Toca un phrasal verb resaltado o cualquier palabra para ver qué significa. ':'Toca cualquier palabra para ver qué significa. '}Si fallas, tendrás una pista y un segundo intento.`:'Sin resaltados, sin diccionario, sin pistas y con el reloj a la vista.';
 export function setMode(v){setting('help',v);document.body.classList.toggle('exam',v==='exam');const e=$('#gnote'),f=$('#ex');if(e)e.textContent=note(v!=='exam',f?.querySelectorAll('.phv').length);hidePop();tick()}
-export function onRender(){hidePop();seen=new Set();document.body.classList.toggle('exam',!guided());clearInterval(tk);t0=Date.now();if($('#tclk')){tick();tk=setInterval(tick,1000)}}
+export function onRender(){hidePop();seen=new Set();document.body.classList.toggle('exam',!guided());pos={};count();clearInterval(tk);t0=Date.now();if($('#tclk')){tick();tk=setInterval(tick,1000)}}
 let t0=0;
 function tick(){const e=$('#tclk');if(!e)return clearInterval(tk);if(!$('.fin'))return clearInterval(tk);const s=Math.floor((Date.now()-t0)/1000),l=e.dataset.goal*60-s;e.textContent=guided()?'':l>=0?mm(l):'+'+mm(-l);e.classList.toggle('low',l<0)}
 
@@ -56,8 +66,15 @@ let py=0,pw=0;const sy=()=>scrollY+($('.text')?.scrollTop||0);addEventListener('
 document.addEventListener('click',e=>{if(!e.target.closest('#pop,.phv')&&!e.wd)hidePop()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('phv')){e.preventDefault();e.target.click()}});
 
+// ---------- Pestañas del celular: texto y preguntas
+let pos={};
+export function tab(t,keep){const f=$('#ex');if(!f?.dataset.tab||f.dataset.tab===t)return;pos[f.dataset.tab]=scrollY;f.dataset.tab=t;const r=$(`input[name=rtab][value=${t}]`);if(r)r.checked=true;hidePop();if(!keep&&matchMedia('(max-width:980px)').matches){const y=$('.rtabs')?.getBoundingClientRect().top+scrollY;scrollTo(0,pos[t]??y)}}
+export function goto(e,o={}){if(!e)return;const z=e.closest('.text')?'t':e.closest('.qs')?'q':'';if(z)tab(z,1);e.scrollIntoView({block:'center',behavior:'smooth',...o})}
+export const tabs=(q,n)=>`<div class="rtabs">${seg('rtab',[['t','Texto'],['q',q]],'t')}<span id="rcount" data-n="${n}"></span></div>`;
+export function count(){const e=$('#rcount'),f=$('#ex');if(!e||!f)return;const d=new FormData(f);let k=0;for(let i=0;i<+e.dataset.n;i++)if(String(d.get('q'+i)??'').trim())k++;e.textContent=`${k} de ${e.dataset.n}`}
+
 // ---------- Pruebas en el texto
-export function proof(q,go){const l=$$(`.evi[data-q="${q}"]`);l.forEach(x=>x.classList.add('on'));if(go&&l[0]){$$('.evi.now').forEach(x=>x.classList.remove('now'));l[0].classList.add('now');l[0].scrollIntoView({block:'center',behavior:'smooth'})}}
+export function proof(q,go){const l=$$(`.evi[data-q="${q}"]`);l.forEach(x=>x.classList.add('on'));if(go&&l[0]){$$('.evi.now').forEach(x=>x.classList.remove('now'));l[0].classList.add('now');goto(l[0])}}
 export const hasProof=q=>!!$(`.evi[data-q="${q}"]`);
 const parN=q=>{const e=$(`.evi[data-q="${q}"]`),p=e?.closest('p');return p?[...p.parentElement.querySelectorAll('p')].indexOf(p)+1:0};
 
@@ -92,8 +109,11 @@ export function review(t,task){const o=[],w=(t.match(/\S+/g)||[]).length,ps=t.sp
  const st=(t.match(/(^|[.!?]\s+|\n)I\b/g)||[]).length;if(st>=5)o.push(['bad',`${st} frases empiezan por I. Cambia el arranque de algunas.`]);return o}
 
 export const actions={
+ xpan(v,b){const p=$('#xp-'+v),o=p.hidden;$$('.xpan').forEach(x=>x.hidden=true);$$('.xt [aria-expanded]').forEach(x=>x.setAttribute('aria-expanded',false));p.hidden=!o;b.setAttribute('aria-expanded',o)},
+ tsize(v){const s=Math.max(15,Math.min(26,txt().s+ +v));setText({s});$('#tsz').textContent=s},
+ pers(v){goto($('#p'+v),{block:'start'})},
  pv(v,b){if(guided()||!$('.fin'))showPop(v,b)},pvx(){hidePop()},pvsay(v){const d=info(v);d.au?playSeg(...d.au.split('|').map((x,i)=>i?+x:x)):speak(d.name,S.settings.voice)},
  pvadd(v,b){save(v);b.textContent='Ya está en tu repaso';b.disabled=true},
  pvall(v,b){const n=consulted().reduce((t,v)=>t+save(v),0);toast(`${n} ${n===1?'tarjeta nueva':'tarjetas nuevas'} en tu repaso`);b.closest('.cons').remove()},
  proof(v){proof(v,1)}};
-export const change=t=>{if(t.name==='gmode')setMode(t.value)};
+export const change=t=>{if(t.name==='gmode')setMode(t.value);if(t.name==='tline')setText({l:t.value});if(t.name==='tfont')setText({f:t.value});if(t.name==='rtab'){const v=t.value;$('#ex').dataset.tab===v||tab(v)}if(/^q\d+$/.test(t.name)&&t.closest('#ex')){count();const g=$('#g'+t.name.slice(1));if(t.type==='radio'&&g?.classList.contains('gap'))g.textContent=t.nextElementSibling.lastChild.textContent;if(t.closest('.gapin')&&$('.sents',t.form)){const u=new Set($$('.gapin select').map(x=>x.value).filter(Boolean));$$('.sents li').forEach((l,i)=>l.classList.toggle('used',u.has(String(i))))}}};

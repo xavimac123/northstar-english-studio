@@ -25,6 +25,13 @@ British pronunciations in data/dict.json: ipa-dict, en_UK list, same MIT license
 Word analysis in data/dict.json: generated with spaCy (MIT) and en_core_web_lg (MIT), then reviewed.
 Meanings in data/dict.json: written for Northstar.
 
+Dictionary in data/d1 (adapted, combined and shortened by Northstar; shared under CC BY-SA 3.0 where it derives from Wiktionary):
+- Definitions, examples, synonyms: Open English Wordnet 2024 (CC BY 4.0) and Princeton WordNet 3.0 (license below).
+- Translations by sense: English Wiktionary contributors, extracted by User:Matthias Buchmeier, version 2015-01-02. CC BY-SA 3.0. https://en.wiktionary.org/wiki/User:Matthias_Buchmeier https://github.com/open-dsl-dict/wiktionary-dict
+- Spanish wordnet: Multilingual Central Repository 3.0 (CC BY 3.0). http://adimen.si.ehu.es/web/MCR/
+- Inflected forms: LemmInflect (MIT). Word frequency used to select and order entries: wordfreq (data CC BY-SA 4.0).
+- Main translations of common words were reviewed or rewritten for Northstar.
+
 CEFR levels A1-B2: The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University
 of Foreign Studies. http://www.cefr-j.org/download.html (retrieved through Open Language Profiles).
 CEFR levels C1-C2: Octanove Vocabulary Profile C1/C2 1.0, Octanove Labs, CC BY-SA 4.0.

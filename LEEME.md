@@ -54,3 +54,12 @@ Las canciones y cuentos externos solo se enlazan: son de LearnEnglish Kids, del 
 | `js/content-why.js` | `WRONG` (por qué no vale cada opción), `TIPS` (consejos por etapa) y `LEVEL` (dificultad relativa de cada texto) |
 
 `data/dict.json` guarda el análisis de cada palabra junto a sus dos vecinas de cada lado. Si cambias un texto, las palabras nuevas o movidas usarán el análisis general y habrá que generar el archivo otra vez. Revisa también que las frases de `PV`, `EV` y las opciones de `WRONG` sigan apareciendo igual.
+
+## Diccionario y repaso de errores
+| Archivo | Qué hace |
+| --- | --- |
+| `js/lexicon.js` | Sección Diccionario: búsqueda en inglés y español, ficha, nota propia y ventana sobre los ejercicios |
+| `data/d1/` | Base de datos: `index.json` (lista de entradas) y un archivo por letra inicial. Se guarda sola para usarla sin conexión |
+| `js/errors.js` | Tarjetas de error por área (gramática, sintaxis, vocabulario, redacción, lectura y escucha) y diagnóstico del reverso |
+
+Si cambias los datos del diccionario, usa una carpeta nueva (`data/d2/`) y actualiza `DIR` en `js/lexicon.js`: los archivos de `data/` quedan guardados en cada equipo y no se vuelven a descargar.

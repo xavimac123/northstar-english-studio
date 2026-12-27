@@ -47,7 +47,7 @@ export const media={get:k=>tx('readonly',s=>s.get(k)),set:(k,v)=>tx('readwrite',
 // Repaso espaciado
 const GAP=[0,1,3,7,14,30,60,120];
 export function grade(id,g){const c=S.cards[id]||{box:0,seen:0,lapses:0},box=g===0?0:Math.min(GAP.length-1,c.box+g);put('cards',id,{box,seen:c.seen+1,lapses:c.lapses+(g===0?1:0),due:addDays(iso(),GAP[box])})}
-export const addError=(front,back,note,tag)=>{const id='e'+[...front+back].reduce((h,c)=>(h*33^c.charCodeAt(0))>>>0,5381).toString(36);put('custom',id,{deck:'err',front,back,note,tag:tag||'',date:iso()});if(S.cards[id])put('cards',id,{box:0,due:iso()});return id};
+export const addError=(front,back,note,tag,x={})=>{const id='e'+[...front+back].reduce((h,c)=>(h*33^c.charCodeAt(0))>>>0,5381).toString(36);const o=S.custom[id];put('custom',id,{deck:'err',front,back,note,tag:tag||'',date:iso(),n:(o&&!o.del&&o.n||(o&&!o.del?1:0))+1,...x});if(S.cards[id])put('cards',id,{box:0,due:iso()});return id};
 export function logTime(min,done){const d=iso(),x=S.days[d]||{min:0,done:{}};put('days',d,{min:Math.round(((x.min||0)+min)*10)/10,done:{...x.done,...(done?{[done]:1}:{})}})}
 
 export function scale(k,v){const p=SCALE[k].p;if(v<p[0][0])return Math.max(100,Math.round(p[0][1]-(p[0][0]-v)*2));for(let i=1;i<p.length;i++)if(v<=p[i][0]){const [a,b]=p[i-1],[c,d]=p[i];return Math.round(b+(v-a)/(c-a)*(d-b))}return 190}
