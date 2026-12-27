@@ -3,6 +3,7 @@ import {all} from './store.js';
 import {esc,icon,btn,link,norm,shuffle} from './ui.js';
 import * as A from './adult.js';
 import {head,why,tail} from './adult.js';
+import {brief} from './help.js';
 const ear=(f,i,t='Escuchar')=>`<button type="button" class="ear" data-a="seg" data-v="${f}|${i}" aria-label="${esc(t)}">${icon('sound')}</button>`;
 const ALL=IRR.flatMap((g,k)=>g.l.map((v,i)=>({v,k,i})));
 export const FORMS=Object.fromEntries(ALL.map(({v})=>[v[0],v]));
@@ -12,7 +13,7 @@ const ALT={burn:['burned','burned'],dream:['dreamed','dreamed'],learn:['learned'
 // ---------- Frases del día a día
 let hide=0;
 const plain=x=>x.replace(/[[\]]/g,'');
-export function vDaily(){return head('Frases del día a día','Phrasal verbs como se usan de verdad. Escucha, repite en voz alta y luego tapa el inglés e intenta decirlo tú.','#/phrasal')+`<div class="row between"><div class="row">${btn(hide?'Mostrar el inglés':'Tapar el inglés','dhide')}</div>${link('Repasar con tarjetas','#/repaso/sesion/dia','btn main')}</div>${DAILY.map((g,k)=>`<section class="card"><h2>${g.i} ${g.t}</h2><div class="daily ${hide?'hid':''}">${g.l.map((x,i)=>`<div>${ear('d-'+(k+1),i)}<div><button type="button" class="en" data-a="dshow" lang="en">${esc(x[0]).replace(/\[(.+?)\]/g,'<mark>$1</mark>')}</button><p>${esc(x[1])}</p><small>${esc(x[2])}</small></div></div>`).join('')}</div></section>`).join('')}`}
+export function vDaily(){return head('Frases del día a día','Phrasal verbs como se usan de verdad. Escucha, repite en voz alta y luego tapa el inglés e intenta decirlo tú.','#/phrasal')+brief('daily')+`<div class="row between"><div class="row">${btn(hide?'Mostrar el inglés':'Tapar el inglés','dhide')}</div>${link('Repasar con tarjetas','#/repaso/sesion/dia','btn main')}</div>${DAILY.map((g,k)=>`<section class="card"><h2>${g.i} ${g.t}</h2><div class="daily ${hide?'hid':''}">${g.l.map((x,i)=>`<div>${ear('d-'+(k+1),i)}<div><button type="button" class="en" data-a="dshow" lang="en">${esc(x[0]).replace(/\[(.+?)\]/g,'<mark>$1</mark>')}</button><p>${esc(x[1])}</p><small>${esc(x[2])}</small></div></div>`).join('')}</div></section>`).join('')}`}
 
 // ---------- Verbos irregulares
 const DBL='cut hit let put quit set shut run get sit win swim begin forget'.split(' '),NOPASS='become come sleep sit stand fall rise lie go be cost swim dream mean have quit let get ring swear hurt run think'.split(' '),STAT='be cost mean understand know have hear see forget forgive'.split(' ');
@@ -36,6 +37,6 @@ let dn=0;
 function drill(id){A.start();const g=id==='practica'?0:+id[1],pool=ALL.filter(x=>!g||x.k===g-1),miss=new Set(all('custom').filter(c=>c.deck==='err'&&c.tag==='irr').map(c=>c.note.split(',')[0])),sh=shuffle(pool,Date.now()%9973+dn++),qs=[...sh.filter(x=>miss.has(x.v[0])).slice(0,4)];for(const x of sh)if(qs.length<10&&!qs.includes(x))qs.push(x);
  const it=shuffle(qs,dn+3).map(({v})=>{const [b,p,pp,,e]=v,w=[...p.split(' / '),pp].find(w=>new RegExp(`\\b${w}\\b`).test(e)),part=/\b(has|have|'ve|was|were|is)\b/i.test(e.split(new RegExp(`\\b${w}\\b`))[0].replace(/’/g,"'")),al=ALT[b]?.[part?1:0];return{t:e.replace(new RegExp(`\\b${w}\\b`),'___')+` (${b})`,a:[w,...(al&&al!==w?[al]:[])],n:v.slice(0,3).join(', ')+'. '+(part?'Va tras un auxiliar: participio.':'Sin auxiliar: pasado simple.')}});
  A.setCur({id:'irr'+(g?'-'+g:''),k:'',kind:'rule',title:'Verbos irregulares',next:'#/irregulares',items:it.map(q=>({ok:a=>q.a.some(x=>norm(x)===norm(a)),right:q.a.join(' / '),note:q.n,front:q.t,tag:'irr'}))});
- return head(g?IRR[g-1].t:'Irregulares en frases','Escribe el verbo en la forma que pide la frase: pasado o participio. Lo que falles volverá en tu repaso.','#/irregulares')+`<form id="ex" style="--k:var(--g)"><section class="card">${it.map((q,i)=>`<fieldset class="q tight" id="q${i}"><p lang="en">${i+1}. ${esc(q.t).replace('___',`<input class="mid" name="q${i}" aria-label="Respuesta ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}</p>${why(i)}</fieldset>`).join('')}</section>${tail()}`}
+ return head(g?IRR[g-1].t:'Irregulares en frases','Escribe el verbo en la forma que pide la frase: pasado o participio. Lo que falles volverá en tu repaso.','#/irregulares')+brief('irr')+`<form id="ex" style="--k:var(--g)"><section class="card">${it.map((q,i)=>`<fieldset class="q tight" id="q${i}"><p lang="en">${i+1}. ${esc(q.t).replace('___',`<input class="mid" name="q${i}" aria-label="Respuesta ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`)}</p>${why(i)}</fieldset>`).join('')}</section>${tail()}`}
 export const actions={dhide(){hide=1-hide;return 1},dshow(v,b){b.classList.toggle('on')}};
 export const input=t=>{if(t.id==='iq')document.querySelector('#il').innerHTML=irrList(t.value)};
