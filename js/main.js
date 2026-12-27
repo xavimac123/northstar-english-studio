@@ -9,20 +9,22 @@ import * as DK from './decks.js';
 import * as VB from './verbs.js';
 import {vMethod} from './method.js';
 import * as H from './help.js';
+import * as T from './results.js';
+import * as D from './dict.js';
 import {TIMES} from './times.js';
 const K=EDITION.kids?await import('./kids.js'):null;
 load();
 const NAV={b2:[['','Hoy','today'],['practicar','Practicar','practice'],['aprender','Aprender','learn'],['repaso','Repaso','cards'],['progreso','Progreso','progress']]};if(K)NAV.kids=K.NAV;
-const PARENT={uoe:'practicar',lectura:'practicar',escucha:'practicar',escribir:'practicar',hablar:'practicar',gramatica:'aprender',phrasal:'aprender',mazos:'aprender',frases:'aprender',irregulares:'aprender',vocabulario:'aprender',palabras:'aprender',diccionario:'aprender',sonidos:'aprender',tecnica:'aprender',examen:'aprender',mas:'aprender',mcer:'aprender',simulacro:'aprender',ajustes:'-',metodo:'aprender',cuenta:'ajustes'};if(K)Object.assign(PARENT,K.PARENT);
+const PARENT={uoe:'practicar',lectura:'practicar',escucha:'practicar',escribir:'practicar',hablar:'practicar',gramatica:'aprender',phrasal:'aprender',mazos:'aprender',frases:'aprender',irregulares:'aprender',vocabulario:'aprender',palabras:'aprender',diccionario:'aprender',sonidos:'aprender',tecnica:'aprender',examen:'aprender',mas:'aprender',mcer:'aprender',simulacro:'aprender',ajustes:'-',metodo:'aprender',cuenta:'ajustes',errores:'progreso'};if(K)Object.assign(PARENT,K.PARENT);
 const V={'':A.vToday,practicar:A.vPractice,uoe:(p,i)=>i?A.vUoe(p,i):A.vUoeList(p),lectura:A.vReading,escucha:A.vListening,escribir:A.vWrite,hablar:A.vSpeak,progreso:A.vProgress,aprender:L.vLearn,mas:L.vLearn,examen:L.vTech,tecnica:L.vTech,gramatica:L.vGram,mazos:DK.vDecks,phrasal:L.vPhr,frases:VB.vDaily,irregulares:VB.vIrr,vocabulario:L.vVoc,palabras:L.vWords,diccionario:L.vWords,sonidos:L.vSounds,mcer:L.vCefr,simulacro:L.vMockEnd,ajustes:settings,metodo:vMethod,
- repaso:(x,d)=>x==='sesion'?A.vSession(d):A.vCards(),cuenta:CL.vAccount};if(K)V.k=K.route;
+ repaso:(x,d)=>x==='sesion'?A.vSession(d):A.vCards(),cuenta:CL.vAccount,errores:T.vErrors};if(K)V.k=K.route;
 function render(keep){A.stopAll();L.stop();DK.stop();native?.quiet?.();const h=location.hash.replace(/^#\/?/,''),[r,...a]=h.split('/').map(decodeURIComponent);
  let sp='b2';if(K){if(r==='k'&&S.settings.space!=='kids')setting('space','kids');else if(r!=='k'&&r!=='ajustes'&&S.settings.space!=='b2')setting('space','b2');sp=S.settings.space}
  document.body.dataset.space=sp;const key=r==='k'&&a[0]?'k/'+a[0]:r,act=sp==='kids'&&r==='ajustes'?'ajustes':PARENT[key]??key;
  $('#nav').innerHTML=NAV[sp].map(([p,t,i])=>`<a href="#/${p}" ${p===act?'aria-current="page"':''}>${icon(i)}<span>${t}</span></a>`).join('');
  $$('#space a').forEach(x=>x.toggleAttribute('aria-current',x.dataset.s===sp));
  $('#main').innerHTML=(canSave?'':'<div class="note bad">Este navegador no permite guardar. Descarga una copia en Ajustes antes de salir.</div>')+(V[r]||A.vToday)(...a);
- if(!keep){scrollTo(0,0);document.title=($('#main h1')?.textContent||'Hoy')+' | Northstar'}A.wcount();native?.screen?.(r);H.onRender();if(sp==='b2')L.mockUI()}
+ if(!keep){scrollTo(0,0);document.title=($('#main h1')?.textContent||'Hoy')+' | Northstar'}A.wcount();native?.screen?.(r);H.onRender();D.unmark();if($('#ex'))D.loadDict().catch(()=>{});if(sp==='b2')L.mockUI()}
 const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 function settings(){const s=S.settings,vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return `<header class="ph"><h1>Ajustes y copias</h1></header>${CL.settingsCard()}<div class="two"><section class="card"><h2>Mi examen</h2><label class="f">Fecha del B2 First<input type="date" data-set="exam" value="${s.exam}"></label><p class="fine">¿Aún sin fecha? <a href="https://www.cambridgeenglish.org/exams-and-tests/first/exam-dates/" target="_blank" rel="noopener">Mira las fechas de 2027</a> y confirma con el centro. Una fecha real es lo que convierte el estudio en un plan.</p>
  <label class="f">Minutos por día<select data-set="minutes">${[15,30,45,60].map(n=>`<option ${n==s.minutes?'selected':''}>${n}</option>`).join('')}</select></label><label class="f">Tarjetas nuevas por día<select data-set="newCards">${[4,8,12,16].map(n=>`<option ${n==s.newCards?'selected':''}>${n}</option>`).join('')}</select></label>
@@ -45,7 +47,7 @@ async function fsync(ask){if(!fh)return;try{const o={mode:'readwrite'};if(await 
  const w=await fh.createWritable();await w.write(JSON.stringify(S));await w.close();fsay('Guardado en '+fh.name+' a las '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}))}catch(e){fsay('No se pudo guardar en el archivo. Tus datos siguen en este navegador.')}}
 let quiet=0;const replaceQuiet=m=>{quiet=1;replace(m);quiet=0};
 onSave(()=>{if(fh&&!quiet){clearTimeout(ft);ft=setTimeout(fsync,2500)}});
-const acts={adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.actions,...L.actions,...VB.actions,...DK.actions,...H.actions,
+const acts={adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.actions,...L.actions,...VB.actions,...DK.actions,...H.actions,...D.actions,
  addw(v){A.actions.addw(v);if($('#wl'))L.paintWords()},
  testv(){speak('It was so cold that we decided to stay at home.',S.settings.voice)},
  async export(){await send(`northstar-${iso()}.json`,JSON.stringify(S))},
@@ -54,11 +56,11 @@ const acts={adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.acti
  async fopen(){try{[fh]=await showOpenFilePicker({types:[{accept:{'application/json':['.json']}}]});await media.set('file',fh);await fsync(1);render(1)}catch{}},
  async foff(){fh=null;await media.del('file');fsay('Sin archivo vinculado.')},
  async install(){installEv?.prompt();installEv=null},
- async offline(){const o=$('#ofl'),l=[...Object.keys(TIMES),'l2','l4','l2b','l4b','sm-1','sm-2','sm-3','sm-4',...Array.from({length:16},(_,i)=>'l1-'+(i+1)),...Array.from({length:10},(_,i)=>'l3-'+(i+1))].map(x=>`audio/${x}.mp3`);let n=0;for(const u of [...l,'data/words.json']){try{const r=await fetch(u);if(!r.ok)throw 0;await r.blob();n++}catch{}o.textContent=`${n} de ${l.length+1} archivos`}o.textContent=n===l.length+1?'Listo: ya puedes usar todo sin conexión.':'Faltaron archivos. Revisa la conexión e inténtalo otra vez.'}};
+ async offline(){const o=$('#ofl'),l=[...Object.keys(TIMES),'l2','l4','l2b','l4b','sm-1','sm-2','sm-3','sm-4',...Array.from({length:16},(_,i)=>'l1-'+(i+1)),...Array.from({length:10},(_,i)=>'l3-'+(i+1))].map(x=>`audio/${x}.mp3`);let n=0;for(const u of [...l,'data/words.json','data/dict.json']){try{const r=await fetch(u);if(!r.ok)throw 0;await r.blob();n++}catch{}o.textContent=`${n} de ${l.length+2} archivos`}o.textContent=n===l.length+2?'Listo: ya puedes usar todo sin conexión.':'Faltaron archivos. Revisa la conexión e inténtalo otra vez.'}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();if(await acts[b.dataset.a]?.(b.dataset.v,b)===1)render(1)});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='ex')return A.submit(f);if(DK.forms(f))return;if(A.forms(f)===1||K?.forms(f)===1)render(1)});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='txt')A.saveText();if(t.id==='txt2')A.saveText2(t);L.input(t);VB.input(t);DK.input(t)});
-document.addEventListener('change',e=>{const t=e.target,k=t.dataset.set;if(k)setting(k,/^(minutes|newCards)$/.test(k)?+t.value:t.value);if(t.dataset.week){const w=[...S.settings.week];w[t.dataset.week]=t.value;setting('week',w)}if(t.name==='theme')theme(t.value);if(t.id==='imp'&&t.files[0]){imp(t.files[0]);t.value=''}const z=K?.change(t);L.change(t);DK.change(t);H.change(t);if(z?.op){render(1);$$('details[data-lv]').forEach(d=>d.open=z.op.includes(d.dataset.lv))}});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.set;if(k)setting(k,/^(minutes|newCards)$/.test(k)?+t.value:t.value);if(t.dataset.week){const w=[...S.settings.week];w[t.dataset.week]=t.value;setting('week',w)}if(t.name==='theme')theme(t.value);if(t.id==='imp'&&t.files[0]){imp(t.files[0]);t.value=''}const z=K?.change(t);L.change(t);DK.change(t);T.change(t);H.change(t);if(z?.op){render(1);$$('details[data-lv]').forEach(d=>d.open=z.op.includes(d.dataset.lv))}});
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(e.target.tagName)||!location.hash.startsWith('#/repaso/sesion'))return;if(e.code==='Space'){e.preventDefault();$('[data-a=reveal]')?.click()}if('123'.includes(e.key))$(`[data-a=grade][data-v="${e.key-1}"]`)?.click()});
 document.addEventListener('play',e=>{$$('audio').forEach(a=>a!==e.target&&a.pause())},true);
 addEventListener('hashchange',()=>render());

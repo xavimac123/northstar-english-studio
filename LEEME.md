@@ -44,4 +44,13 @@ Las canciones y cuentos externos solo se enlazan: son de LearnEnglish Kids, del 
 `js/cloud.js` combina los datos de cada dispositivo con la cuenta de Google del dueño, en Firestore. `js/config.js` lleva la configuración pública de Firebase, que no es una clave secreta. Quien protege los datos son las reglas de `firestore.rules`: en la consola solo aceptan el correo del dueño. No escribas ese correo en este repositorio. Los mazos importados se suben a esa cuenta privada desde la pantalla de cada mazo, nunca al repositorio.
 
 ## Ayudas de estudio
-`js/help.js` pone la finalidad y las instrucciones de cada ejercicio, las pistas del segundo intento, el modo «Como en el examen» y la ventana de los phrasal verbs. Los datos están en `js/content-help.js`: `PV` (phrasals de cada texto), `EV` (la frase que prueba cada respuesta) y `SPM` (respuestas modelo de Speaking, con audio `sm-1` a `sm-4`). Si cambias un texto, revisa que esas frases sigan apareciendo igual.
+| Archivo | Qué hace |
+| --- | --- |
+| `js/help.js` | Finalidad e instrucciones, pistas del segundo intento, modo «Como en el examen» y ventana de los phrasal verbs |
+| `js/content-help.js` | `EV` (la frase que prueba cada respuesta) y `SPM` (respuestas modelo de Speaking, con audio `sm-1` a `sm-4`) |
+| `js/content-pv.js` | `PV`: phrasals, verbos con preposición y expresiones de cada texto. `PVG`: los que son la respuesta de un hueco. `PVX` y `PVEN`: significado en español y en inglés |
+| `js/dict.js`, `data/dict.json` | Diccionario al tocar una palabra: significado, tiempo o forma en esa frase y pronunciación británica |
+| `js/results.js` | Etapas de cada parte, por qué falla cada respuesta y página de control de errores |
+| `js/content-why.js` | `WRONG` (por qué no vale cada opción), `TIPS` (consejos por etapa) y `LEVEL` (dificultad relativa de cada texto) |
+
+`data/dict.json` guarda el análisis de cada palabra junto a sus dos vecinas de cada lado. Si cambias un texto, las palabras nuevas o movidas usarán el análisis general y habrá que generar el archivo otra vez. Revisa también que las frases de `PV`, `EV` y las opciones de `WRONG` sigan apareciendo igual.

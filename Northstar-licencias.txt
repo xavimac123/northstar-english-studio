@@ -21,6 +21,9 @@ IPA pronunciations: ipa-dict contributors, based on cmudict-ipa by Lingliang Zha
 https://github.com/open-dict-data/ipa-dict
 https://github.com/lingz/cmudict-ipa
 The IPA-derived data retain their MIT license.
+British pronunciations in data/dict.json: ipa-dict, en_UK list, same MIT license.
+Word analysis in data/dict.json: generated with spaCy (MIT) and en_core_web_lg (MIT), then reviewed.
+Meanings in data/dict.json: written for Northstar.
 
 CEFR levels A1-B2: The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University
 of Foreign Studies. http://www.cefr-j.org/download.html (retrieved through Open Language Profiles).
