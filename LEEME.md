@@ -63,3 +63,17 @@ Las canciones y cuentos externos solo se enlazan: son de LearnEnglish Kids, del 
 | `js/errors.js` | Tarjetas de error por área (gramática, sintaxis, vocabulario, redacción, lectura y escucha) y diagnóstico del reverso |
 
 Si cambias los datos del diccionario, usa una carpeta nueva (`data/d2/`) y actualiza `DIR` en `js/lexicon.js`: los archivos de `data/` quedan guardados en cada equipo y no se vuelven a descargar.
+
+## Decir frases
+| Archivo | Qué hace |
+| --- | --- |
+| `js/say.js` | Pantallas: frases en tres formas, acento de palabra, entonación y uniones |
+| `js/content-say.js` | Frases, tabla de acentos, tiempos y curvas medidas en los audios `audio/f-*`, `ac-*`, `to-*`, `fo-*`, `lk-*` (us y uk) |
+| `js/content-tone.js` | Reglas y explicaciones |
+| `js/voice.js` | Compara tu grabación con el modelo dentro del equipo: pausas, ritmo, altura de la voz y golpe principal |
+| `js/scorer.js` | Transcripción del navegador y conexión opcional con un evaluador externo |
+
+### Añadir Azure más adelante
+1. Crea un recurso de Azure Speech y un servidor propio (por ejemplo, una función en la nube) que guarde la clave. La clave no puede ir en esta app: el repositorio es público.
+2. El servidor recibe un POST con `audio` (WAV, 16 kHz, mono), `text` y `lang` (`en-US` o `en-GB`), llama a Pronunciation Assessment y devuelve la respuesta de Azure tal cual, o `{accuracy, fluency, completeness, prosody, words:[{word, score, error}]}`. Debe comprobar quién llama y permitir solo el origen de esta app.
+3. Escribe su dirección en `SPEECH.url`, en `js/config.js`. Aparecerá el botón «Evaluación detallada». Con la dirección vacía no se envía nada.

@@ -41,7 +41,7 @@ data/words.json combines these levels with the sources above and is shared under
 
 IPA in lessons: espeak-ng output adapted by Northstar.
 
-Audio: generated with Kokoro-82M (Apache License 2.0). https://github.com/thewh1teagle/kokoro-onnx
+Audio: generated with Kokoro-82M (Apache License 2.0). Pitch of the speaking phrases adjusted with Praat/Parselmouth (tool only, not distributed). https://github.com/thewh1teagle/kokoro-onnx
 The recordings are synthetic voices reading original Northstar scripts.
 
 Fonts, SIL Open Font License 1.1 (https://openfontlicense.org):

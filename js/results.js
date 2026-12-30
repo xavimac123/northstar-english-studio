@@ -70,7 +70,7 @@ export const dx=(it,a)=>{const [t,y]=it.bad?it.bad(a):['rule',''];return{t,y:t==
 // ---------- Página
 let fl='p',cache=new Map();
 const items=ex=>{if(!cache.has(ex))cache.set(ex,A.itemsFor(ex));return cache.get(ex)};
-export function collect(){const at=byU(all('attempts').filter(a=>!/^(mock|s-)/.test(a.ex))),M=new Map(),last={};for(const a of at){last[a.ex]=a;for(const w of a.w||[]){const [i,v,t,q,r,n]=w,key=q?a.ex.replace(/-g?\d+$/,'')+q:a.ex+'#'+i,o=M.get(key)||{key,ex:a.ex,i,q,r,n,c:0,log:[]};o.c++;o.v=v;o.t=t;o.date=a.date;o.u=a.u;o.log.push([a.date,v]);M.set(key,o)}}
+export function collect(){const at=byU(all('attempts').filter(a=>!/^(mock|s-|say-)/.test(a.ex))),M=new Map(),last={};for(const a of at){last[a.ex]=a;for(const w of a.w||[]){const [i,v,t,q,r,n]=w,key=q?a.ex.replace(/-g?\d+$/,'')+q:a.ex+'#'+i,o=M.get(key)||{key,ex:a.ex,i,q,r,n,c:0,log:[]};o.c++;o.v=v;o.t=t;o.date=a.date;o.u=a.u;o.log.push([a.date,v]);M.set(key,o)}}
  for(const o of M.values()){const L=last[o.ex];if(o.q){const later=at.filter(a=>a.u>o.u&&a.ex===o.ex&&!/^(mix|irr)/.test(a.ex));o.ok=later.length>0||Object.values(S.custom).some(c=>!c.del&&c.deck==='err'&&c.front===o.q&&(S.cards[c.id]?.box||0)>=3)}else o.ok=L.u>o.u&&(L.score===L.max||!!L.w)&&!(L.w||[]).some(w=>w[0]===o.i)}
  return{at,l:[...M.values()].sort((a,b)=>b.u-a.u)}}
 const NAME=k=>({g1:'Use of English 1',g2:'Use of English 2',g3:'Use of English 3',g4:'Use of English 4',g5:'Reading 5',g6:'Reading 6',g7:'Reading 7',l1:'Listening 1',l2:'Listening 2',l3:'Listening 3',l4:'Listening 4'}[k]);
