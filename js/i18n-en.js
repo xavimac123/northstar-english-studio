@@ -61,6 +61,30 @@ Decidir en pareja | Deciding together
 Dar tu opinión | Giving your opinion
 Article, email, letter, review o report | Article, email, letter, review or report
 Herramientas | Tools
+Precisión | Accuracy
+Precisión: errores típicos y párrafos | Accuracy: typical mistakes and paragraphs
+Encuentra el error y corrígelo. | Find the mistake and correct it.
+Aquí se trabaja lo que se puntúa en Language y en Use of English: escribir la forma exacta. | This trains what is marked in Language and in Use of English: writing the exact form.
+Do, make, have, take | Do, make, have, take
+Verbos que en español se dicen de otra manera | Verbs that Spanish expresses differently
+La preposición exacta | The exact preposition
+La que pide cada verbo, sustantivo o adjetivo | The one each verb, noun or adjective needs
+Qué va detrás del verbo | What follows the verb
+Con to, con -ing, con objeto o sin nada | With to, with -ing, with an object or with nothing
+Palabras que se confunden | Words that get confused
+Se parecen entre sí o al español, y significan otra cosa | They look like each other or like Spanish, but mean something else
+Contables y artículos | Countable nouns and articles
+Un error pequeño que baja la nota de Language | A small mistake that lowers your Language mark
+Para tus textos | For your texts
+Conectores y fórmulas de Writing | Linkers and set phrases for Writing
+Taller de párrafos | Paragraph workshop
+Abrir, desarrollar, enlazar y cerrar una idea en Writing | Opening, developing, linking and closing an idea in Writing
+Ocho decisiones que tomas en cada texto. Es lo que se puntúa en Organisation. | Eight decisions you make in every text. This is what Organisation is marked on.
+Escribe la forma correcta de lo que está marcado. Alguna frase puede estar bien: en ese caso, escribe OK. | Write the correct form of the marked words. Some sentences may be right: in that case, write OK.
+Qué pide cada nota | What each mark requires
+Puntúa los cinco criterios | Rate all five criteria
+Impresión general: la pone el examinador que conversa contigo | Overall impression: given by the examiner who talks to you
+Ver las fuentes | See the sources
 Para medirte y corregirte. | To measure and correct yourself.
 Simulacro y técnica por parte | Mock test and technique by part
 75 minutos seguidos, sin ayudas | 75 minutes non-stop, no help
@@ -318,7 +342,7 @@ Cada fallo tiene su pista. Cámbialo y corrige otra vez: tu nota ya está guarda
 Elige la palabra que encaja en cada hueco. | Choose the word that fits each gap.
 Escribe una sola palabra en cada hueco. | Write one word in each gap.
 Transforma la palabra en mayúsculas para que encaje en el hueco. | Change the word in capitals so that it fits the gap.
-Completa la segunda frase para que signifique lo mismo. Usa de dos a cinco palabras, incluida la palabra clave sin cambiarla. Las contracciones cuentan como dos. | Complete the second sentence so that it means the same. Use between two and five words, including the key word unchanged. Contractions count as two.
+Completa la segunda frase para que signifique lo mismo. Usa de dos a cinco palabras, incluida la palabra clave sin cambiarla. Las contracciones cuentan como dos, salvo can’t. | Complete the second sentence so that it means the same. Use between two and five words, including the key word unchanged. Contractions count as two, except can’t.
 Un texto largo con seis preguntas de cuatro opciones. | A long text with six four-option questions.
 Un texto sin seis frases que debes devolver a su sitio. | A text with six sentences removed. Put them back.
 Cuatro personas y diez preguntas: quién dice cada cosa. | Four people and ten questions: who says what.
@@ -354,7 +378,7 @@ Las cuatro opciones significan casi lo mismo. Decide la combinación, no la trad
 Mide gramática: artículos, auxiliares, preposiciones, relativos y conectores. | Tests grammar: articles, auxiliaries, prepositions, relatives and connectors.
 Piensa primero qué tipo de palabra falta. | First think what type of word is missing.
 Mira si la frase es negativa, comparativa o forma parte de una expresión fija. | Check whether the sentence is negative, comparative or part of a fixed expression.
-Escribe una sola palabra. Las contracciones cuentan como dos. | Write only one word. Contractions count as two.
+Escribe una sola palabra. Las contracciones cuentan como dos, salvo can’t, que vale como cannot. | Write only one word. Contractions count as two, except can’t, which counts as cannot.
 Comprueba que la frase completa tenga sentido, no solo las palabras vecinas. | Check that the whole sentence makes sense, not just the neighbouring words.
 Casi nunca falta una palabra «de vocabulario». Si dudas, prueba as, that, which, been, to, for, so, such, not, than. | The missing word is hardly ever a "vocabulary" word. If in doubt, try as, that, which, been, to, for, so, such, not, than.
 Mide si sabes construir familias de palabras. | Tests whether you can build word families.
@@ -404,7 +428,7 @@ Las tres opciones suelen mencionarse. Fíjate en cuál afirma de verdad la perso
 Un monólogo. Escribes de una a tres palabras exactas. | A monologue. You write one to three exact words.
 Antes de oír, predice qué falta: ¿un lugar, un objeto, un número? | Before listening, predict what is missing: a place, an object, a number?
 Escribe la palabra tal como la oyes. | Write the word exactly as you hear it.
-Revisa ortografía y plural. | Check spelling and plurals.
+Revisa el plural. Una falta de ortografía no resta si la palabra se entiende. | Check plurals. A spelling slip costs nothing if the word is clear.
 Suelen dar un dato falso antes del bueno: «I thought it would be a tent, but it was an old school». | A false detail often comes before the right one: "I thought it would be a tent, but it was an old school".
 Cinco hablantes y ocho frases. Sobran tres. | Five speakers and eight sentences. Three are extra.
 Subraya la idea clave de cada frase. | Underline the key idea in each sentence.

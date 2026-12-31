@@ -18,12 +18,13 @@ import * as GM from './gram.js';
 import {TIMES} from './times.js';
 import * as I18 from './i18n.js';
 import * as SN from './sound.js';
+import {vFix} from './fix.js';
 const K=EDITION.kids?await import('./kids.js'):null;
 load();
 const NAV={b2:[['','Hoy','today'],['practicar','Practicar','practice'],['aprender','Aprender','learn'],['repaso','Repaso','cards'],['progreso','Progreso','progress'],['diccionario','Diccionario','search']]};if(K)NAV.kids=K.NAV;
-const PARENT={uoe:'practicar',lectura:'practicar',escucha:'practicar',escribir:'practicar',hablar:'practicar',gramatica:'aprender',phrasal:'aprender',mazos:'aprender',frases:'aprender',irregulares:'aprender',vocabulario:'aprender',palabras:'aprender',diccionario:'diccionario',sonidos:'aprender',tecnica:'aprender',examen:'aprender',mas:'aprender',mcer:'aprender',simulacro:'aprender',ajustes:'-',metodo:'aprender',cuenta:'ajustes',errores:'progreso',decir:'practicar'};if(K)Object.assign(PARENT,K.PARENT);
+const PARENT={uoe:'practicar',lectura:'practicar',escucha:'practicar',escribir:'practicar',hablar:'practicar',gramatica:'aprender',phrasal:'aprender',mazos:'aprender',frases:'aprender',irregulares:'aprender',vocabulario:'aprender',palabras:'aprender',diccionario:'diccionario',sonidos:'aprender',tecnica:'aprender',examen:'aprender',mas:'aprender',mcer:'aprender',simulacro:'aprender',ajustes:'-',metodo:'aprender',cuenta:'ajustes',errores:'progreso',decir:'practicar',afinar:'practicar'};if(K)Object.assign(PARENT,K.PARENT);
 const V={'':A.vToday,practicar:A.vPractice,uoe:(p,i)=>i?A.vUoe(p,i):A.vUoeList(p),lectura:A.vReading,escucha:A.vListening,escribir:A.vWrite,hablar:A.vSpeak,progreso:A.vProgress,aprender:L.vLearn,mas:L.vLearn,examen:L.vTech,tecnica:L.vTech,gramatica:L.vGram,mazos:DK.vDecks,phrasal:L.vPhr,frases:VB.vDaily,irregulares:VB.vIrr,vocabulario:L.vVoc,palabras:L.vWords,diccionario:LX.vDict,sonidos:L.vSounds,mcer:L.vCefr,simulacro:L.vMockEnd,ajustes:settings,metodo:vMethod,
- repaso:(x,d)=>x==='sesion'?A.vSession(d):x==='errores'&&vArea(d)||(x==='tarjetas'?A.vMine():A.vCards()),cuenta:CL.vAccount,errores:T.vErrors,decir:SY.vSay};if(K)V.k=K.route;
+ repaso:(x,d)=>x==='sesion'?A.vSession(d):x==='errores'&&vArea(d)||(x==='tarjetas'?A.vMine():A.vCards()),cuenta:CL.vAccount,errores:T.vErrors,decir:SY.vSay,afinar:vFix};if(K)V.k=K.route;
 function render(keep){LX.closeDict();A.stopAll();L.stop();DK.stop();SY.stop();native?.quiet?.();const h=location.hash.replace(/^#\/?/,''),[r,...a]=h.split('/').map(decodeURIComponent);
  let sp='b2';if(K){if(r==='k'&&S.settings.space!=='kids')setting('space','kids');else if(r!=='k'&&r!=='ajustes'&&S.settings.space!=='b2')setting('space','b2');sp=S.settings.space}
  document.body.dataset.space=sp;const key=r==='k'&&a[0]?'k/'+a[0]:r,act=sp==='kids'&&r==='ajustes'?'ajustes':PARENT[key]??key;

@@ -273,3 +273,7 @@ form.split[data-tab=t]>.qs,form.split[data-tab=t]>.fin{display:none!important}fo
 @media(max-width:760px){#sfab{right:12px;bottom:calc(76px + env(safe-area-inset-bottom) + var(--ad,0px))}#sfab span{display:none}#sfab{padding:0;width:50px;height:50px;justify-content:center}}
 .strip .mk,.signs .ipa1{font-family:Atkinson,system-ui,sans-serif;font-size:30px;line-height:1}#snd .btn.mini{margin-left:0}
 .tl.mini .tk{top:11px;height:14px;background:var(--ink)}
+
+.bnd{margin-top:4px;max-width:62ch}.bnd summary{font-size:14.5px;cursor:pointer;color:var(--mute)}.bnd dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}.bnd dt{font-weight:700}.bnd dd{margin:0}.src td{vertical-align:top;padding:10px 12px 10px 0}.q mark{background:var(--badb);color:inherit;border-radius:4px;padding:1px 4px}
+/* El texto fijo no debe tapar el botón de corregir al llegar al final */
+@media(min-width:981px){form.split>.text{margin-bottom:80px}form.split.p6>.text{position:static;margin-bottom:0}form.split>.fin{position:relative;z-index:1}}

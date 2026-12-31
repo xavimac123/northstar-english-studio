@@ -93,5 +93,14 @@ Cada frase empieza por el oído: se escribe lo que se oye y se señala por qué 
 | `js/content-snd.js` | `SND`: cada sonido con su símbolo británico y estadounidense, palabras clave, cómo se hace, contraste con el español, grafías y con cuál se confunde. También los tiempos de `audio/ph-uk` y `ph-us` |
 | `js/sound.js` | Ventana flotante, página `#/sonidos/tabla`, búsqueda de una palabra o expresión y apertura al tocar cualquier transcripción (clase `ipa`) |
 
+## Precisión y fuentes
+| Archivo | Qué hace |
+| --- | --- |
+| `js/content-fix.js` | 48 correcciones y 8 decisiones de párrafo. Frases propias; cada regla lleva la entrada y la página que la respalda |
+| `js/fix.js` | Pantallas de `#/afinar` |
+| `js/method.js` | `SRC` (qué aporta y qué no cada libro) y `LIM` (lo que la app no puede garantizar) |
+
+Los libros son del dueño y tienen derechos: no subas sus PDF ni copies sus frases o ejercicios a este repositorio, que es público.
+
 ## Idioma de los menús
 `js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.
