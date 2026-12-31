@@ -4,6 +4,7 @@ import {$,$$,esc,btn,link,icon,norm} from './ui.js';
 import {GRAM} from './content-learn.js';
 import {G2} from './content-gram.js';
 import {IRR} from './content-verbs.js';
+import * as TN from './tense.js';
 export {G2};
 const rule=id=>GRAM.find(g=>g.id===id);
 // Qué regla y qué punto prueba cada pregunta de las partes 2 y 4 del examen. Vacío: es vocabulario o una expresión fija.
@@ -20,7 +21,7 @@ export function shape(v,base=''){const w=norm(v).replace(/\b(not|never|ever|alre
  if(a==='had')return b==='been'&&ing(l)?'past perfect continuous':b&&pp(l)?'past perfect':'';
  if(/^(am|is|are)$/.test(a))return b==='going'&&c==='to'?'be going to':ing(l)?b==='being'?'':'present continuous':b&&pp(l)?'pasiva en presente':'';
  if(/^(was|were)$/.test(a))return b&&ing(l)?'past continuous':b&&pp(l)?'pasiva en pasado':'';
- if(a==='will')return b==='have'?'future perfect':b==='be'&&ing(l)?'future continuous':b?'futuro con will':'';
+ if(a==='will')return b==='have'?c==='been'&&ing(l)?'future perfect continuous':'future perfect':b==='be'&&ing(l)?'future continuous':b?'futuro con will':'';
  if(a==='would')return b==='have'?'would have + participio':b?'would + verbo':'';
  if(/^(do|does|did)$/.test(a)&&b)return'auxiliar + verbo base';
  if(a==='to'&&b)return b==='have'?'to have + participio':'infinitivo con to';
@@ -42,12 +43,17 @@ export function form(f){if(!f.matches('.pchk'))return 0;const {g,k}=f.dataset,p=
 const steps=o=>`<ol class="dec">${o.d.map(([q,r])=>`<li><span>${esc(q)}</span><b>${esc(r)}</b></li>`).join('')}</ol>`;
 
 // ---------- Panel tras corregir
-export function panel(c){const G=new Map(),loose=[];let wrong=0;c.items.forEach((it,i)=>{const v=c.ans?.[i]??'',m=it.max||1;if((String(v).trim()===''?0:Number(it.ok(v)))>=m)return;wrong++;const p=pointOf(c,i);if(!p||!G2[p[0]]?.p[p[1]]){loose.push(i);return}const k=p.join('.');G.set(k,[...(G.get(k)||[]),[it,v,i]])});
+// En las fichas de un solo tiempo: si la forma es de otro tiempo, se envía al contraste; si no, a la tabla de formación.
+function panelT(c){const t=TN.byId(c.id.slice(2)),l=c.items.map((it,i)=>[it,c.ans?.[i]??'',i]).filter(([it,v])=>!String(v).trim()||!it.ok(v)),mix=[...new Set(l.map(([it,v])=>{const a=shape(v),b=shape(it.right.split(' / ')[0]);return a&&b&&a!==b?TN.ofShape(a):null}).filter(x=>x&&x!==t))];
+ return`<section class="card missbox"><h2>Qué te faltó</h2><ul>${l.map(([it,v,i])=>{const x=told(it,v);return`<li><b>${i+1}.</b> ${v?`<del lang="en">${esc(v)}</del> `:''}<ins lang="en">${esc(it.right.split(' / ')[0])}</ins>${x?` <span>${esc(x)}</span>`:''}</li>`}).join('')}</ul>
+ <p>${mix.length?`Usaste otro tiempo: ${mix.map(x=>x.n).join(', ')}. Antes de repetir, mira en qué se diferencian.`:'El tiempo era este. Lo que falló es cómo se forma: vuelve a la tabla y di las tres frases en voz alta antes de repetir.'}</p><div class="row">${mix.length?t.vs.map((g,i)=>link(esc(rule(g).t),'#/gramatica/'+g,i?'btn':'btn main')).join(''):btn('Volver a la tabla','gform',{c:'main'})}</div></section>`}
+const sheets=x=>{const s=new Set;for(const [it,v] of x){const a=TN.ofShape(shape(v)),b=TN.ofShape(shape(it.right.split(' / ')[0]));if(b)s.add(b);if(a&&b)s.add(a)}return s.size?`<p class="tlk"><span>Ficha de cada tiempo:</span> ${[...s].slice(0,3).map(t=>`<a href="#/gramatica/tiempos/${t.id}">${t.n}</a>`).join(', ')}</p>`:''};
+export function panel(c){if(/^t-/.test(c.id))return panelT(c);const G=new Map(),loose=[];let wrong=0;c.items.forEach((it,i)=>{const v=c.ans?.[i]??'',m=it.max||1;if((String(v).trim()===''?0:Number(it.ok(v)))>=m)return;wrong++;const p=pointOf(c,i);if(!p||!G2[p[0]]?.p[p[1]]){loose.push(i);return}const k=p.join('.');G.set(k,[...(G.get(k)||[]),[it,v,i]])});
  if(!G.size)return'';const l=[...G].sort((a,b)=>b[1].length-a[1].length),ids=[...new Set(l.map(([k])=>k.split('.')[0]))],exam=/^u-/.test(c.id),many=wrong>=(exam?3:2);
  for(const [k,x] of l){const [g,n]=k.split('.'),o=S.cando[key(g,n)];put('cando',key(g,n),{v:1,n:(o?.n||0)+x.length,date:iso()})}
  const one=([k,x],j)=>{const [g,n]=k.split('.'),r=rule(g),o=G2[g],p=o.p[n];return`<article class="miss"><header><h3>${esc(p.t)}</h3><small>${esc(r.t)}. ${x.length===1?'1 fallo':x.length+' fallos'}</small></header>
  <ul>${x.map(([it,v,i])=>{const t=told(it,v);return`<li><b>${i+1}.</b> ${v?`<del lang="en">${esc(v)}</del> `:''}<ins lang="en">${esc(it.right.split(' / ')[0])}</ins>${t?` <span>${esc(t)}</span>`:''}</li>`}).join('')}</ul>
- <p><b>Qué pudo pasar.</b> ${esc(p.m)}</p><p><b>Lo que faltó.</b> ${esc(p.b)}</p><details><summary>Cómo decidirlo la próxima vez</summary>${steps(o)}<p>${esc(o.t)}</p></details><div class="chkbox">${btn('Comprobar este punto','gcheck',{v:g+'|'+n,c:j?'':'main'})}${link('Revisar la regla completa',`#/gramatica/${g}/${n}`)}</div></article>`};
+ <p><b>Qué pudo pasar.</b> ${esc(p.m)}</p><p><b>Lo que faltó.</b> ${esc(p.b)}</p><details><summary>Cómo decidirlo la próxima vez</summary>${steps(o)}<p>${esc(o.t)}</p></details>${sheets(x)}<div class="chkbox">${btn('Comprobar este punto','gcheck',{v:g+'|'+n,c:j?'':'main'})}${link('Revisar la regla completa',`#/gramatica/${g}/${n}`)}</div></article>`};
  return`<section class="card missbox"><h2>${many?'Antes de seguir, repasa esto':'Qué te faltó'}</h2><p>${ids.length===1?`${wrong-loose.length===1?'El fallo viene':'Los fallos vienen'} de una sola regla: ${esc(rule(ids[0]).t)}.`:`Tus fallos vienen de ${ids.length} reglas. Empieza por la primera, que es la que más se repite o la que apareció antes.`}${loose.length?` ${loose.length===1?'Otro es':`Otros ${loose.length} son`} de vocabulario o de expresiones fijas: ${loose.length===1?'su tarjeta ya está':'sus tarjetas ya están'} en Repaso.`:''}</p>${l.slice(0,3).map(one).join('')}${l.length>3?`<details class="dmore"><summary>Ver ${l.length-3} más</summary>${l.slice(3).map((x,i)=>one(x,i+1)).join('')}</details>`:''}</section>`}
 
 // ---------- Ficha de la regla
@@ -55,13 +61,15 @@ const PART={1:['Use of English 1','#/uoe/1'],2:['Use of English 2','#/uoe/2'],3:
 export const examChips=id=>`<p class="exch"><span>Sirve en</span>${G2[id].ex.map(k=>`<a href="${PART[k][1]}">${PART[k][0]}</a>`).join('')}</p>`;
 export function sheet(t,k){const o=G2[t.id],sec=(h,b,open)=>`<details class="card gsec" ${open?'open':''}><summary>${h}</summary>${b}</details>`,at=k!==undefined;
  return`<section class="card guse"><p class="lead">${esc(o.u)}</p>${examChips(t.id)}<div class="row">${btn('Ir a practicar','gjump',{c:'main'})}</div></section>
+ ${TN.contrast(t.id,at)}
  ${sec('Cómo se forma',`<div class="ftab">${o.f.map(([a,b,c])=>`<div><b>${esc(a)}</b><span class="pat">${esc(b)}</span><i lang="en">${esc(c)}</i></div>`).join('')}</div>`,!at)}
  ${sec('Cómo decidir',steps(o)+`<h3>Palabras que dan la pista</h3><div class="sig">${o.s.map(([a,b])=>`<p><span lang="en">${esc(a)}</span><b>${esc(b)}</b></p>`).join('')}</div>`,!at)}
  <section class="card"><h2>Los ${o.p.length} puntos que debes dominar</h2>${o.p.map((p,i)=>{const s=state(t.id,i);return`<details class="gp" id="gp${i}" ${at&&+k===i?'open':''}><summary><span><b>${esc(p.t)}</b><small>${s===1?'Pendiente de repasar':s===2?'Recuperado':''}</small></span></summary><p>${esc(p.b)}</p><p class="mis"><b>Lo que suele confundir.</b> ${esc(p.m)}</p>${(e=>e?`<p><b>Ejemplo.</b> <span lang="en">${esc(e[0].replace('___',e[1][0]).replace(/\s*\([^)]*\)/g,''))}</span></p>`:'')(t.q[o.m.indexOf(i)])}<div class="chkbox">${btn('Comprobar este punto','gcheck',{v:t.id+'|'+i})}</div></details>`}).join('')}</section>
- ${sec('Si piensas en español',`<p>${esc(o.c)}</p>`,!at)}<section class="card tip"><h2>Truco</h2><p>${esc(o.t)}</p><h3>En el examen</h3><p>${esc(t.x)}</p></section>
+ ${TN.CON[t.id]?'':sec('Si piensas en español',`<p>${esc(o.c)}</p>`,!at)}<section class="card tip"><h2>Truco</h2><p>${esc(o.t)}</p><h3>En el examen</h3><p>${esc(t.x)}</p></section>
  ${sec('Errores típicos',t.e.map(([a,b,c])=>`<div class="err"><p lang="en"><del>${esc(a)}</del></p><p lang="en"><ins>${esc(b)}</ins></p><small>${esc(c)}</small></div>`).join(''))}
  ${sec('Leer más en fuentes oficiales',`<p>Páginas en inglés, con explicación y más ejercicios.</p><ul>${o.src.map(([w,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${w==='b'?'British Council':'Cambridge Dictionary'}: ${esc(u.split('/').pop().replaceAll('-',' '))}</a></li>`).join('')}</ul>`)}`}
 export const pendBox=()=>{const l=pending();return l.length?`<section class="card list"><h2>Puntos que fallaste</h2><p>Repasa el punto concreto y compruébalo con dos preguntas nuevas.</p>${l.slice(0,5).map(x=>`<a class="lrow" href="#/gramatica/${x.g}/${x.k}"><span><b>${esc(x.p.t)}</b><small>${esc(x.r.t)}</small></span><em>${x.n===1?'1 fallo':x.n+' fallos'}</em></a>`).join('')}</section>`:''};
 export const actions={gcheck(v,b){const [g,k]=v.split('|'),o=b.closest('.chkbox,.pchk');o.outerHTML=`<div class="chkbox">${check(g,+k)}</div>`;$(`.pchk[data-g="${g}"][data-k="${k}"] input:not(:disabled)`)?.focus()},
+ gform(){$('.ftab')?.scrollIntoView({behavior:'smooth',block:'center'})},
  gjump(){const f=$('#ex');f?.scrollIntoView({behavior:'smooth',block:'start'});$('input',f)?.focus({preventScroll:true})}};
 export function onRender(k){if(k!==undefined)$('#gp'+k)?.scrollIntoView({block:'center'})}

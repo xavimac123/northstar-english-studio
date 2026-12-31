@@ -708,6 +708,50 @@ Fuerte | Strong
 Moderado | Moderate
 Débil | Weak
 Discutido | Debated
+Los 12 tiempos, uno por uno | The 12 tenses, one by one
+Una ficha por tiempo verbal: cómo se forma, cuándo se usa con su línea de tiempo y una práctica corta. | One card per tense: how it is formed, when it is used with its timeline, and a short practice.
+Ver los 12 tiempos | See the 12 tenses
+Primero aprende cada tiempo por separado. | First learn each tense on its own.
+Después, las páginas que los comparan te enseñan a elegir. | Then the pages that compare them teach you to choose.
+Presente | Present
+Futuro | Future
+Un hecho o una costumbre | A fact or a habit
+En marcha en ese momento | In progress at that moment
+Hecho antes de ese momento | Done before that moment
+Cuánto tiempo llevaba, lleva o llevará | How long it had been, has been or will have been going on
+Cuando ya sepas formarlos, aprende a elegir | Once you can form them, learn to choose
+Afirmativa | Affirmative
+Negativa | Negative
+Pregunta | Question
+Cuándo se usa | When it is used
+Cómo suena | How it sounds
+Cómo leer las líneas | How to read the timelines
+Punto: | Dot:
+un hecho que empieza y acaba. | an event that starts and ends.
+Varios puntos: | Several dots:
+algo que se repite. | something that repeats.
+Barra: | Bar:
+una situación que dura. | a situation that lasts.
+Onda: | Wave:
+una acción en marcha. | an action in progress.
+Flecha de trazos: | Dashed arrow:
+el hecho se conecta con otro momento. | the event connects with another moment.
+AHORA | NOW
+pasado | past
+futuro | future
+Oír | Listen
+Ahora distínguelo de los demás | Now tell it apart from the others
+Aquí solo entrenas la forma. | Here you only train the form.
+Antes, cada tiempo por separado | First, each tense on its own
+Si dudas en cómo se forma alguno, empieza por su ficha. | If you are unsure how one is formed, start with its card.
+Por qué se confunden | Why they get confused
+Frente a frente | Side by side
+Qué cambia. | What changes.
+Lo que piensas en español | What you think in Spanish
+Léelo en voz alta y mira por qué va cada tiempo | Read it aloud and see why each tense is used
+Fichas de tiempos | Tense cards
+Ficha de cada tiempo: | Card for each tense:
+Volver a la tabla | Back to the table
 Preguntas | Questions
 Prueba | Test
 Sí | Yes
@@ -916,6 +960,7 @@ export const PAT=[
 [/^Pedir parte (\d)$/,m=>`Request part ${m[1]}`],
 [/^Examen (\d)$/,m=>`Test ${m[1]}`],[/^Simulacro (\d)$/,m=>`Mock test ${m[1]}`],[/^Nivel (..)$/,m=>`Level ${m[1]}`],
 [/^(Essay|Article|Email|Letter|Review|Report): (.+)$/,(m,t)=>{const x=t(m[2][0].toUpperCase()+m[2].slice(1));return x[0]===m[2][0].toUpperCase()&&x.slice(1)===m[2].slice(1)?null:`${m[1]}: ${x[0].toLowerCase()+x.slice(1)}`}],
+[/^Todas van en (.+)\.$/,m=>`They all use the ${m[1]}.`],
 [/^Tu sesión de hoy: (.+)$/,(m,t)=>`Your session today: ${t(m[1])}`],[/^Te toca ahora: (.+)$/,(m,t)=>`Next up: ${t(m[1])}`],[/^Practica (Use of English|Reading|Listening|Writing|Speaking)$/,m=>`Practise ${m[1]}`],
 [/^En el examen, unos (\d+) minutos\.$/,m=>`In the exam, about ${m[1]} minutes.`],[/^Vale (\d+) puntos\.$/,m=>`Worth ${m[1]} marks.`],
 [/^(\d+) huecos\.$/,m=>`${m[1]} gaps.`],[/^Hueco (\d+)$/,m=>`Gap ${m[1]}`],[/^Respuesta (\d+)$/,m=>`Answer ${m[1]}`],

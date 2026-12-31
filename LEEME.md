@@ -85,6 +85,7 @@ Cada frase empieza por el oído: se escribe lo que se oye y se señala por qué 
 | --- | --- |
 | `js/content-gram.js` | `G2`: por regla, forma, cómo decidir, palabras pista, puntos, contraste con el español, truco, fuentes y dos preguntas de comprobación por punto |
 | `js/gram.js` | Relaciona cada fallo con un punto de la regla (mapa `X` para Use of English), explica qué se escribió y qué hacía falta, y guarda los puntos pendientes |
+| `js/content-tense.js` y `js/tense.js` | `TENSE`: los 12 tiempos con usos, línea de tiempo y práctica de la forma. `CON`: por qué se confunden los que se comparan. Las líneas se describen con marcas (punto, repetición, barra, onda, enlace) y se dibujan solas |
 
 ## Idioma de los menús
 `js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.
