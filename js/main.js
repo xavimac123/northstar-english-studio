@@ -14,7 +14,9 @@ import * as D from './dict.js';
 import * as LX from './lexicon.js';
 import {vArea} from './errors.js';
 import * as SY from './say.js';
+import * as GM from './gram.js';
 import {TIMES} from './times.js';
+import * as I18 from './i18n.js';
 const K=EDITION.kids?await import('./kids.js'):null;
 load();
 const NAV={b2:[['','Hoy','today'],['practicar','Practicar','practice'],['aprender','Aprender','learn'],['repaso','Repaso','cards'],['progreso','Progreso','progress'],['diccionario','Diccionario','search']]};if(K)NAV.kids=K.NAV;
@@ -36,8 +38,8 @@ function settings(){const s=S.settings,vs=(window.speechSynthesis?.getVoices()||
  <div class="two"><section class="card"><h2>Copia de seguridad</h2><p>Tus datos viven en este navegador. Guarda una copia cada semana.</p><div class="row">${btn('Guardar copia','export',{c:'main'})}${btn('Copia con fotos','exportp')}</div>
  <h3>Pasar datos entre el celular y la computadora</h3><p>Guarda la copia en uno y ábrela en el otro. Los registros se combinan solos: en cada uno se conserva el cambio más reciente.</p><label class="btn">Abrir una copia<input type="file" id="imp" accept=".json,application/json" hidden></label><p class="fine">También acepta copias de la versión anterior de Northstar.</p>
  ${window.showSaveFilePicker?`<details><summary>Guardar automáticamente en una carpeta de Drive</summary><p>En la computadora, con Drive para ordenadores, elige un archivo dentro de Mi unidad. Northstar lo actualizará mientras esté abierto.</p><div class="row">${btn('Crear archivo','fnew')}${btn('Usar uno existente','fopen')}${btn('Dejar de usarlo','foff')}</div><p id="fst" class="fine">${esc(fmsg)}</p></details>`:''}</section>
- <section class="card"><h2>Apariencia</h2>${seg('theme',[['system','Sistema'],['light','Claro'],['dark','Oscuro']],localStorage.getItem('northstar-theme')||'system')}${K?K.settingsBit():''}${native?'':`<h2>Usar sin conexión</h2><p>Todo funciona sin internet, salvo los audios que aún no hayas abierto.</p><div class="row">${btn('Descargar los audios','offline')}${installEv?btn('Instalar app','install',{c:'main'}):''}</div><p id="ofl" class="fine"></p>`}${native?.adsPrivacy?`<h2>Anuncios</h2>${btn('Preferencias de privacidad','adspriv')}`:''}</section></div>${CL.legal()}`}
-const theme=t=>{localStorage.setItem('northstar-theme',t);applyTheme()},applyTheme=()=>{const t=localStorage.getItem('northstar-theme')||'system';document.documentElement.dataset.theme=t==='dark'||t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'};
+ <section class="card"><h2>Apariencia</h2><h3>Fondo</h3>${seg('theme',[['light','Blanco'],['dark','Oscuro'],['system','Como el equipo']],localStorage.getItem('northstar-theme')||'system')}<h3>Idioma de los menús</h3><div data-noi18n>${seg('ui',[['es','Español'],['en','English']],I18.lang())}</div><p class="fine">Menús, botones, instrucciones y mensajes. Las reglas y las explicaciones de tus errores siguen en español.</p>${K?K.settingsBit():''}${native?'':`<h2>Usar sin conexión</h2><p>Todo funciona sin internet, salvo los audios que aún no hayas abierto.</p><div class="row">${btn('Descargar los audios','offline')}${installEv?btn('Instalar app','install',{c:'main'}):''}</div><p id="ofl" class="fine"></p>`}${native?.adsPrivacy?`<h2>Anuncios</h2>${btn('Preferencias de privacidad','adspriv')}`:''}</section></div>${CL.legal()}`}
+const theme=t=>{localStorage.setItem('northstar-theme',t);applyTheme()},applyTheme=()=>{const t=localStorage.getItem('northstar-theme')||'system';document.documentElement.dataset.theme=t==='dark'||t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';$('meta[name=theme-color]').content=document.documentElement.dataset.theme==='dark'?'#0a0e22':'#151c44'};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',applyTheme);
 let installEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEv=e});
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});
@@ -50,7 +52,7 @@ async function fsync(ask){if(!fh)return;try{const o={mode:'readwrite'};if(await 
  const w=await fh.createWritable();await w.write(JSON.stringify(S));await w.close();fsay('Guardado en '+fh.name+' a las '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}))}catch(e){fsay('No se pudo guardar en el archivo. Tus datos siguen en este navegador.')}}
 let quiet=0;const replaceQuiet=m=>{quiet=1;replace(m);quiet=0};
 onSave(()=>{if(fh&&!quiet){clearTimeout(ft);ft=setTimeout(fsync,2500)}});
-const acts={adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.actions,...L.actions,...VB.actions,...DK.actions,...H.actions,...D.actions,...LX.actions,...SY.actions,
+const acts={idioma(){I18.set(I18.lang()==='en'?'es':'en')},tema(){const d=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(d);const r=$(`[name=theme][value=${d}]`);if(r)r.checked=true},adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.actions,...L.actions,...VB.actions,...DK.actions,...H.actions,...D.actions,...LX.actions,...SY.actions,...GM.actions,
  addw(v){A.actions.addw(v);if($('#wl'))L.paintWords()},
  testv(){speak('It was so cold that we decided to stay at home.',S.settings.voice)},
  async export(){await send(`northstar-${iso()}.json`,JSON.stringify(S))},
@@ -61,12 +63,12 @@ const acts={adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.acti
  async install(){installEv?.prompt();installEv=null},
  async offline(){const o=$('#ofl'),l=[...Object.keys(TIMES),'l2','l4','l2b','l4b','sm-1','sm-2','sm-3','sm-4',...Array.from({length:16},(_,i)=>'l1-'+(i+1)),...Array.from({length:10},(_,i)=>'l3-'+(i+1))].map(x=>`audio/${x}.mp3`);let n=0;const X=[...l,'data/words.json','data/dict.json',...await LX.allFiles().catch(()=>['data/d1/index.json'])];for(const u of X){try{const r=await fetch(u);if(!r.ok)throw 0;await r.blob();n++}catch{}o.textContent=`${n} de ${X.length} archivos`}o.textContent=n===X.length?'Listo: ya puedes usar todo sin conexión.':'Faltaron archivos. Revisa la conexión e inténtalo otra vez.'}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();if(await acts[b.dataset.a]?.(b.dataset.v,b)===1)render(1)});
-document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='ex')return A.submit(f);if(LX.forms_(f)||SY.forms(f))return;if(DK.forms(f))return;if(A.forms(f)===1||K?.forms(f)===1)render(1)});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='ex')return A.submit(f);if(LX.forms_(f)||SY.forms(f)||GM.form(f))return;if(DK.forms(f))return;if(A.forms(f)===1||K?.forms(f)===1)render(1)});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='txt')A.saveText();if(t.id==='txt2')A.saveText2(t);L.input(t);LX.input(t);A.searchMine(t);VB.input(t);DK.input(t)});
-document.addEventListener('change',e=>{const t=e.target,k=t.dataset.set;if(k)setting(k,/^(minutes|newCards)$/.test(k)?+t.value:t.value);if(t.dataset.week){const w=[...S.settings.week];w[t.dataset.week]=t.value;setting('week',w)}if(t.name==='theme')theme(t.value);if(t.id==='imp'&&t.files[0]){imp(t.files[0]);t.value=''}const z=K?.change(t);L.change(t);DK.change(t);T.change(t);H.change(t);if(SY.change(t)?.render)render(1);if(z?.op){render(1);$$('details[data-lv]').forEach(d=>d.open=z.op.includes(d.dataset.lv))}});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset.set;if(k)setting(k,/^(minutes|newCards)$/.test(k)?+t.value:t.value);if(t.dataset.week){const w=[...S.settings.week];w[t.dataset.week]=t.value;setting('week',w)}if(t.name==='theme')theme(t.value);if(t.name==='ui')I18.set(t.value);if(t.id==='imp'&&t.files[0]){imp(t.files[0]);t.value=''}const z=K?.change(t);L.change(t);DK.change(t);T.change(t);H.change(t);if(SY.change(t)?.render)render(1);if(z?.op){render(1);$$('details[data-lv]').forEach(d=>d.open=z.op.includes(d.dataset.lv))}});
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(e.target.tagName)||!location.hash.startsWith('#/repaso/sesion'))return;if(e.code==='Space'){e.preventDefault();$('[data-a=reveal]')?.click()}if('123'.includes(e.key))$(`[data-a=grade][data-v="${e.key-1}"]`)?.click()});
 document.addEventListener('play',e=>{$$('audio').forEach(a=>a!==e.target&&a.pause())},true);
-addEventListener('hashchange',()=>render());
+addEventListener('hashchange',()=>render());I18.init();
 window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if(location.hash==='#/ajustes')render(1)});
 if(K&&!location.hash&&S.settings.space==='kids')history.replaceState(0,'','#/k');
 applyTheme();H.applyText();render();

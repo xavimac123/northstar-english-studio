@@ -77,3 +77,14 @@ Si cambias los datos del diccionario, usa una carpeta nueva (`data/d2/`) y actua
 1. Crea un recurso de Azure Speech y un servidor propio (por ejemplo, una función en la nube) que guarde la clave. La clave no puede ir en esta app: el repositorio es público.
 2. El servidor recibe un POST con `audio` (WAV, 16 kHz, mono), `text` y `lang` (`en-US` o `en-GB`), llama a Pronunciation Assessment y devuelve la respuesta de Azure tal cual, o `{accuracy, fluency, completeness, prosody, words:[{word, score, error}]}`. Debe comprobar quién llama y permitir solo el origen de esta app.
 3. Escribe su dirección en `SPEECH.url`, en `js/config.js`. Aparecerá el botón «Evaluación detallada». Con la dirección vacía no se envía nada.
+
+Cada frase empieza por el oído: se escribe lo que se oye y se señala por qué se escapó cada palabra. `SAY` guarda, además de los tiempos y la melodía: `gp` (grupo), `g` (grupos de sentido), `nus` (golpe de cada grupo), `rd` (cómo se reduce cada palabra, por acento), `va` (la parte que se cambia) y `src` (obra y año, si es una cita). Las citas son de obras de dominio público en Estados Unidos y las lee la voz sintética de la app; no hay audio de las películas.
+
+## Gramática y diagnóstico
+| Archivo | Qué hace |
+| --- | --- |
+| `js/content-gram.js` | `G2`: por regla, forma, cómo decidir, palabras pista, puntos, contraste con el español, truco, fuentes y dos preguntas de comprobación por punto |
+| `js/gram.js` | Relaciona cada fallo con un punto de la regla (mapa `X` para Use of English), explica qué se escribió y qué hacía falta, y guarda los puntos pendientes |
+
+## Idioma de los menús
+`js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.
