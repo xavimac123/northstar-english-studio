@@ -7,6 +7,7 @@ import {PHV} from './content-verbs.js';
 import {TECH} from './content-tech.js';
 import {mock,pattern} from './learn.js';
 import {formOf} from './dict.js';
+import {eqRows} from './syn.js';
 import {stage,stageBody} from './results.js';
 
 // ---------- Con ayuda o como en el examen
@@ -61,7 +62,7 @@ export function openPop(label,html,r){let p=$('#pop');if(!p){p=document.createEl
  p.setAttribute('aria-label',label);p.innerHTML=html;p.hidden=false;p.scrollTop=0;py=sy();pw=innerWidth;const w=p.offsetWidth,h=p.offsetHeight,vw=document.documentElement.clientWidth,nav=innerWidth<=860?84:8,up=r.bottom+h+10>innerHeight-nav&&r.top-h-10>0;
  p.style.left=Math.max(10,Math.min(vw-w-10,r.left+r.width/2-w/2))+'px';p.style.top=Math.max(8,up?r.top-h-8:Math.min(r.bottom+8,innerHeight-nav-h))+'px'}
 async function showPop(v,b){if(b.classList.contains('on'))return hidePop();hidePop();b.classList.add('on');const d=info(v);seen.add(v);const r=b.getClientRects()[0],fo=await formOf(b);if(!b.classList.contains('on'))return;
- openPop(d.name,`<div class="poph"><b lang="en">${esc(d.name)}</b><button type="button" class="ear" data-a="pvsay" data-v="${esc(v)}" aria-label="Escuchar">${icon('sound')}</button><button type="button" class="x" data-a="pvx" aria-label="Cerrar">×</button></div><p class="ty">${d.ty}<span>${d.see}</span></p><dl><dt>Significa</dt><dd>${esc(d.es)}</dd><dt>In English</dt><dd lang="en">${esc(d.en)}</dd><dt>Aquí</dt><dd>«${esc(d.here)}»${fo?`<small>${fo}</small>`:''}</dd><dt>Uso</dt><dd>${esc(d.use)}${d.pat?` <span class="pp" lang="en">${esc(d.pat)}</span>`:''}</dd></dl>${btn(saved(d)?'Ya está en tu repaso':'Añadir a mi repaso','pvadd',{v,x:saved(d)?'disabled':''})}`,r)}
+ openPop(d.name,`<div class="poph"><b lang="en">${esc(d.name)}</b><button type="button" class="ear" data-a="pvsay" data-v="${esc(v)}" aria-label="Escuchar">${icon('sound')}</button><button type="button" class="x" data-a="pvx" aria-label="Cerrar">×</button></div><p class="ty">${d.ty}<span>${d.see}</span></p><dl><dt>Significa</dt><dd>${esc(d.es)}</dd><dt>In English</dt><dd lang="en">${esc(d.en)}</dd>${eqRows(d.name)}<dt>Aquí</dt><dd>«${esc(d.here)}»${fo?`<small>${fo}</small>`:''}</dd><dt>Uso</dt><dd>${esc(d.use)}${d.pat?` <span class="pp" lang="en">${esc(d.pat)}</span>`:''}</dd></dl>${btn(saved(d)?'Ya está en tu repaso':'Añadir a mi repaso','pvadd',{v,x:saved(d)?'disabled':''})}`,r)}
 const cid=d=>`pv${d.name}${d.f&&!d.x?d.f.x[1]:'x'}`.replace(/\W/g,''),saved=d=>S.custom[cid(d)]&&!S.custom[cid(d)].del;
 const sentence=v=>{const s=$(`.phv[data-v="${v}"]`)?.closest('p,li')?.textContent||'',w=$(`.phv[data-v="${v}"]`)?.textContent||'';return(s.match(/[^.!?]+[.!?'’]*/g)||[]).find(x=>x.includes(w))?.trim()||''};
 function save(v){const d=info(v);if(saved(d))return 0;const s=sentence(v);put('custom',cid(d),{deck:'phr',front:`${d.name.split(' ')[0]} …`,es:d.es,back:d.name,note:[s||d.here,d.en].filter(Boolean).join(' · '),...(d.f&&!d.x?{au:`pv-${d.f.g.v}|${d.f.i*3+1}`}:{}),date:iso()});return 1}

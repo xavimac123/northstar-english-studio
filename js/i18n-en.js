@@ -1257,9 +1257,58 @@ Igual que hace un mes. | Same as a month ago.
 Aún no hay datos de hace un mes para comparar. | No data from a month ago to compare yet.
 Haz un ejercicio de esta habilidad y aparecerá su línea. | Do an exercise for this skill and its line will appear.
 El círculo hueco marca dónde estabas hace un mes. | The hollow circle shows where you were a month ago.
+Sinónimos con matiz | Synonyms and shades of meaning
+75 grupos de palabras que en español se traducen casi igual. | 75 groups of words that translate almost the same into Spanish.
+Elegir bien entre ellas es lo que pide Use of English 1 y lo que sube Language en Writing. | Choosing well between them is what Use of English 1 asks for and what raises Language in Writing.
+Cuál elegir entre palabras que se traducen igual | Which one to choose among words that translate the same
+Verbos | Verbs
+Adjetivos | Adjectives
+Sustantivos | Nouns
+Adverbios | Adverbs
+Las notas y los ejemplos son propios. | The notes and examples are our own.
+Elegir la palabra exacta entre varias que se traducen igual. | Choose the exact word among several that translate the same.
+Matices de significado, registro y combinación. Es la base de Use of English 1 y del criterio Language. | Shades of meaning, register and collocation. It is the basis of Use of English 1 and of the Language criterion.
+Las opciones son del mismo grupo. Si dudas entre dos, esa duda es justo lo que hay que resolver. | The options belong to the same group. If you hesitate between two, that doubt is exactly what needs solving.
+Lee cada matiz con su ejemplo y busca qué la separa de las demás. | Read each shade of meaning with its example and find what separates it from the others.
+Contesta a partir de la definición, sin volver arriba. | Answer from the definition, without going back up.
+Usa una de ellas hoy en una frase tuya. | Use one of them today in a sentence of your own.
+Comprueba la diferencia | Check the difference
+Practicar esta diferencia | Practise this difference
+Sinónimos, contrarios y matices | Synonyms, opposites and shades of meaning
+Otras parecidas | Other similar words
+Se parecen en alguno de sus sentidos, no en todos. Mira el ejemplo de cada significado antes de cambiar una por otra. | They are similar in some senses, not in all. Check the example for each meaning before swapping one for another.
+Más de 23 000 entradas en inglés y español, con sinónimos, contrarios y matices. Funciona sin conexión. | More than 23,000 entries in English and Spanish, with synonyms, opposites and shades of meaning. Works offline.
+Matiz | Shade
+Compara con | Compare with
+Parecidas | Similar
+Contrario | Opposite
+Equivale a | Same as
+18 unidades por nivel: contratos, juicio, negociación, datos… | 18 units by level: contracts, trial, negotiation, data…
+Cada unidad tiene nueve términos con su advertencia para quien ejerce en Ecuador, y catorce preguntas. Los niveles son una propuesta de esta app, no de TOLES. | Each unit has nine terms with a warning for lawyers practising in Ecuador, and fourteen questions. The levels are this app's proposal, not TOLES's.
+Base | Foundation
+Avanzado | Advanced
+Vocabulario imprescindible. Orienta hacia TOLES Foundation. | Essential vocabulary. Points towards TOLES Foundation.
+Combinaciones, cláusulas y áreas de práctica. Orienta hacia TOLES Higher. | Collocations, clauses and practice areas. Points towards TOLES Higher.
+Precisión, estilo y audiencia. Orienta hacia TOLES Advanced. | Accuracy, style and hearings. Points towards TOLES Advanced.
+Prueba del nivel | Level test
+Prueba del nivel base | Foundation level test
+Prueba del nivel intermedio | Intermediate level test
+Prueba del nivel avanzado | Advanced level test
+Doce preguntas mezcladas de sus unidades | Twelve mixed questions from its units
+Doce preguntas mezcladas. Cambian cada día. | Twelve mixed questions. They change every day.
+Comprobar si recuerdas los términos fuera de su unidad. | Check whether you remember the terms outside their unit.
+Vocabulario, colocaciones y registro jurídicos de todo el nivel. | Legal vocabulary, collocations and register from the whole level.
+Dentro de una unidad el tema te da pistas. Mezclar las quita, y así sabes si de verdad lo aprendiste. | Inside a unit the topic gives you clues. Mixing removes them, so you know whether you really learned it.
+Contesta sin abrir las unidades. | Answer without opening the units.
+Apunta de qué unidad son tus fallos y vuelve solo a esas. | Note which units your mistakes come from and go back only to those.
+Repite la prueba otro día: las preguntas cambian. | Repeat the test another day: the questions change.
+Para seguir estudiando | Further study
+Tus libros, qué hacer con cada uno y qué límite tiene. | Your books, what to do with each one and its limits.
+Muestras gratuitas de los tres exámenes TOLES: | Free samples of the three TOLES exams:
 `;
 // Textos con números o nombres dentro. t traduce la pieza capturada.
 export const PAT=[
+[/^«(.+)»: cuál elegir$/,m=>`“${m[1]}”: which one to choose`],
 [/^(faltan (\d+) puntos|falta 1 punto)$/,m=>m[2]?`${m[2]} points to go`:'1 point to go'],[/^\+(\d+) sobre la meta$/,m=>`+${m[1]} above the goal`],[/^en la meta$/,()=>'at the goal'],
 [/^(Subiste|Bajaste) (\d+) en un mes\.$/,m=>`${m[1]==='Subiste'?'Up':'Down'} ${m[2]} in a month.`],[/^(\d+) días? con estudio en( las últimas)? doce semanas$/,m=>`${m[1]} day${m[1]==1?'':'s'} studied in twelve weeks`],
 [/^El tono más intenso es tu meta diaria de (\d+) minutos\.$/,m=>`The darkest shade is your daily goal of ${m[1]} minutes.`],[/^Media de (\d) de 5 habilidades$/,m=>`Average of ${m[1]} of 5 skills`],

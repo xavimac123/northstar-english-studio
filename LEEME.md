@@ -120,5 +120,14 @@ El texto de los libros se guarda en IndexedDB (`book-…`) y, con la sesión ini
 | `js/panel.js` | Cielo de habilidades, regla de nivel, evolución de doce semanas, intentos por parte y calendario. Las animaciones respetan «reducir movimiento» |
 | `js/content-exams.js`, `js/exams.js` | `#/examenes`: comparación de exámenes con sus fuentes. Los datos cambian: revisa la fecha del pie |
 
+## Sinónimos
+| Archivo | Qué hace |
+| --- | --- |
+| `js/content-syn.js` | `SYN`: grupos con el matiz de cada palabra, contrarios y aviso. `EQ`: equivalente y contrario de phrasal verbs y expresiones |
+| `data/s1/syn.json` | Parejas de WordNet confirmadas por al menos un diccionario de sinónimos: `{palabra:{categoría:[[sinónimos],[contrarios]]}}`. Si cambia, usa una carpeta nueva y actualiza `FILE` |
+| `js/syn.js` | `#/sinonimos`, bloque de la ficha del diccionario y filas de las ventanas al tocar una palabra |
+
+En `js/content-law.js`, `ROUTE` ordena las unidades por nivel y `BOOKS` dice qué hacer con cada libro.
+
 ## Idioma de los menús
 `js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.
