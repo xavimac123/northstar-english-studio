@@ -129,5 +129,14 @@ El texto de los libros se guarda en IndexedDB (`book-…`) y, con la sesión ini
 
 En `js/content-law.js`, `ROUTE` ordena las unidades por nivel y `BOOKS` dice qué hacer con cada libro.
 
+## Plan 2027 de las clases en casa
+| Archivo | Qué hace |
+| --- | --- |
+| `js/content-plan.js` | `WEEKS`: 36 semanas, cada una `[unidad, parte]` o `'e'` (evaluación). `U27`: por unidad, libros y páginas, materiales, guion, error típico y enlace con otra materia. `PH` y `TRACK`: escalera de sonidos de A y B. `GAMES`, `TALK`, `EV`, `RUB` |
+| `js/lamina.js` | 18 láminas originales en SVG con preguntas para A y B. Si mueves algo en el dibujo, revisa que las respuestas sigan siendo ciertas |
+| `js/plan.js` | `#/k/plan`, `#/k/semana/N`, guía impresa, juegos (`#/k/juego/unidad/tipo`), sonidos y evaluaciones. Las fechas y semanas libres van en `settings.plan27`; una clase del plan guarda `ses:'semana-clase'` |
+
+De los libros infantiles solo se cita título y página. No subas sus textos, dibujos ni audios.
+
 ## Idioma de los menús
 `js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.

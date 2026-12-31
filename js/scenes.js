@@ -1,6 +1,6 @@
 // Ilustraciones originales para Speaking Part 2.
 const SK=['#8d5a3b','#c98d63','#e8b48c','#6b4129'];
-function person(x,y,o={}){
+export function person(x,y,o={}){
  const {s=1,skin=1,hair='#2b2027',top='#3056d3',legs='#2c3354',L=[[-24,-22],[-20,0]],R=[[24,-22],[20,0]],lg=[[-8,30],[-9,60]],rg=[[8,30],[9,60]],long=0,flip=0,hat='',down=0,seat=0}=o;
  const c=SK[skin],line=(a,b,w,col)=>`<polyline points="${a.concat(b).map(p=>p.join()).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
  const lgs=seat?[[[-6,4],[seat*26,6]],[[seat*28,40]]]:null;
