@@ -1,0 +1,42 @@
+// Panel de avance: cielo de habilidades con la meta B2, evolución por habilidad, intentos por parte y calendario de estudio.
+import {S,all,iso,addDays} from './store.js';
+import {esc,fmt,icon} from './ui.js';
+import {SCALE} from './content-exam.js';
+import * as A from './adult.js';
+const KS=['r','g','w','l','s'],GO={r:'#/lectura/5',g:'#/uoe/4',w:'#/escribir',l:'#/escucha',s:'#/hablar/2'},SH={r:'Reading',g:'Use of E.',w:'Writing',l:'Listening',s:'Speaking'};
+const star=(x,y,r)=>`M${x} ${y-r}l${r*.26} ${r*.74}l${r*.74} ${r*.26}l${-r*.74} ${r*.26}l${-r*.26} ${r*.74}l${-r*.26} ${-r*.74}l${-r*.74} ${-r*.26}l${r*.74} ${-r*.26}z`;
+const gap=v=>v>=160?v===160?'en la meta':`+${v-160} sobre la meta`:v===159?'falta 1 punto':`faltan ${160-v} puntos`;
+const BG=[[20,34],[118,22],[196,44],[290,16],[388,30],[372,92],[30,74],[246,86],[158,70],[330,58],[70,60],[222,18]];
+// Cada estrella sube desde el horizonte hasta su nivel. Si hay datos de hace un mes, una marca hueca enseña de dónde vienes.
+export function sky(){const L=A.level(),old=A.level(addDays(iso(),-30)),Y=v=>212-(Math.max(118,Math.min(190,v))-118)*2.35,X=i=>76+i*76,g=Y(160),up=KS.filter(k=>L[k]?.v>=160).length;
+ const pts=KS.map((k,i)=>({k,x:X(i),d:L[k],y:Y(L[k]?L[k].v:119),i,o:old[k]&&L[k]&&Math.abs(old[k].v-L[k].v)>2?old[k].v:0}));
+ return `<svg class="sky ${up===5?'all':''}" viewBox="0 0 420 262" role="group" aria-label="Tu nivel por habilidad en la escala de Cambridge. ${KS.map(k=>SCALE[k].n+': '+(L[k]?`${L[k].v}, ${gap(L[k].v)}`:'sin datos')).join('. ')}">
+ <defs><linearGradient id="skg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffc53d" stop-opacity=".2"/><stop offset="1" stop-color="#ffc53d" stop-opacity="0"/></linearGradient></defs>
+ <rect class="zone" x="0" y="6" width="420" height="${g-6}" rx="10" fill="url(#skg)"/>
+ ${BG.map(([x,y],i)=>`<circle class="tw" style="--d:${i*.37}s" cx="${x}" cy="${y}" r="${i%3?1.1:1.7}" fill="#fff"/>`).join('')}
+ <path class="gold" pathLength="1" d="M6 ${g}H414"/><text x="6" y="${g-7}" class="t0">B2 · 160</text>
+ <path d="M6 226H414" stroke="#8fa4ff" stroke-opacity=".35"/>
+ ${pts.map(p=>p.d?`<path class="beam ${p.d.v>=160?'ok':''}" style="--d:${.2+p.i*.12}s" d="M${p.x} 226V${p.y+(p.d.v>=160?14:12)}"/>`:'').join('')}
+ <polyline class="join" pathLength="1" points="${pts.filter(p=>p.d).map(p=>p.x+','+p.y).join(' ')}"/>
+ ${pts.map(p=>{const v=p.d?.v,ok=v>=160;return`<a href="${GO[p.k]}" class="st" style="--d:${.2+p.i*.12}s;--h:${226-p.y}px" aria-label="${SCALE[p.k].n}: ${v?`${v}, ${gap(v)}`:'sin datos'}"><title>${SCALE[p.k].n}: ${v?`${v}, ${gap(v)}${p.o?`. Hace un mes, ${p.o}`:''}`:'sin datos todavía'}</title><rect x="${p.x-37}" y="8" width="74" height="250" fill="transparent"/>
+ ${p.o?`<circle class="from" cx="${p.x}" cy="${Y(p.o)}" r="4"/>`:''}<g class="rise">${ok?`<circle class="halo" cx="${p.x}" cy="${p.y}" r="19"/>`:''}<path d="${star(p.x,p.y,p.d?15:8)}" fill="${p.d?ok?'#ffc53d':'#fff':'#1b2558'}" ${p.d?'':'stroke="#8fa4ff" stroke-width="1.5"'}/>${p.d?`<text x="${p.x}" y="${p.y-20}" class="t2">${p.d.src==='muestra'?'':'≈'}${v}</text>`:''}</g><text x="${p.x}" y="246" class="t3">${SH[p.k]}</text></a>`}).join('')}</svg>`}
+// Regla de A2 a C1 con tu media. Solo aparece cuando hay datos.
+export function road(){const L=A.level(),h=KS.filter(k=>L[k]);if(!h.length)return'';const v=Math.round(h.reduce((t,k)=>t+L[k].v,0)/h.length),P=x=>Math.max(0,Math.min(100,(x-120)/70*100));
+ return `<div class="road" role="img" aria-label="Tu media es ${v} en la escala de Cambridge. B2 empieza en 160."><div class="rl"><i style="width:${P(v)}%"></i><b class="me" style="left:${P(v)}%"></b>${[[120,'A2'],[140,'B1'],[160,'B2'],[180,'C1']].map(([n,l])=>`<span class="${l==='B2'?'goal':''} ${v>=n?'in':''}" style="left:${P(n)}%"><em>${l}</em></span>`).join('')}</div>${h.length<5?`<small>Media de ${h.length} de 5 habilidades</small>`:''}</div>`}
+
+// ---------- Página de progreso
+const W=12,weeks=()=>Array.from({length:W},(_,i)=>addDays(iso(),-7*(W-1-i)));
+// Una tarjeta por habilidad: valor, distancia a 160 y su línea de doce semanas.
+function skill(k,ws,H){const cur=H.at(-1)[k],vals=H.map(h=>h[k]?.v??null),a=addDays(iso(),-30),b=A.level(a)[k],dl=cur&&b?cur.v-b.v:null,w=170,h=80,X=i=>8+i*(w-16)/(W-1),Y=v=>h-8-(Math.max(115,Math.min(190,v))-115)/75*(h-16);
+ const pt=vals.map((v,i)=>v===null?null:[X(i),Y(v),v,ws[i]]).filter(Boolean);
+ return `<a class="card sk" href="${GO[k]}" style="--k:var(--${k})"><div class="skh"><i></i><b>${SCALE[k].n}</b></div>${cur?`<p class="skv"><strong>${cur.src==='muestra'?'':'≈ '}${cur.v}</strong><span class="${cur.v>=160?'ok':''}">${cur.v>=160?icon('check'):''}${gap(cur.v)}</span></p>
+ <svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${SCALE[k].n}, últimas doce semanas: ${pt.length>1?`de ${pt[0][2]} a ${pt.at(-1)[2]}`:cur.v}"><path class="g160" d="M0 ${Y(160)}H${w}"/><text x="0" y="${Y(160)-4}" class="gl">160</text>${pt.length>1?`<path class="ln" pathLength="1" d="M${pt.map(p=>p[0]+' '+p[1]).join('L')}"/>`:''}${pt.map((p,i)=>`<g class="pt"><rect x="${p[0]-9}" y="0" width="18" height="${h}" fill="transparent"/><circle cx="${p[0]}" cy="${p[1]}" r="${i===pt.length-1?5:3}" class="${i===pt.length-1?'end':''}"/><title>${fmt(p[3],{day:'numeric',month:'short'})}: ${p[2]}</title></g>`).join('')}</svg><small>${dl===null?'Aún no hay datos de hace un mes para comparar.':dl===0?'Igual que hace un mes.':dl>0?`Subiste ${dl} en un mes.`:`Bajaste ${-dl} en un mes.`}</small>`:'<p class="skv"><span>Sin datos</span></p><small>Haz un ejercicio de esta habilidad y aparecerá su línea.</small>'}</a>`}
+const ST=p=>p===null?['Sin datos','']:p>=80?['Firme','ok']:p>=60?['En zona','zn']:['Por reforzar','low'];
+const cols=(n,l,h,c)=>{const x=l.slice(-6),r=l.slice(-3),m=r.reduce((t,a)=>t+a.max,0),p=m?Math.round(r.reduce((t,a)=>t+a.score,0)/m*100):null,[s,z]=ST(p);
+ return `<a class="ptr" href="${h}" style="--k:var(--${c})"><span class="pn">${n}</span><span class="pc" role="img" aria-label="${x.length?`Últimos intentos: ${x.map(a=>Math.round(a.score/a.max*100)+' %').join(', ')}`:'Sin intentos'}">${Array.from({length:6},(_,i)=>{const a=x[i-(6-x.length)];return a?`<i style="height:${Math.max(6,a.score/a.max*100)}%" title="${esc(fmt(a.date))}: ${a.score} de ${a.max}"></i>`:'<i class="no"></i>'}).join('')}</span><em>${p===null?'':p+' %'}</em><span class="ps ${z}">${z==='ok'?icon('check'):''}${s}</span></a>`};
+export function byPart(at){const u=l=>l.sort((a,b)=>(a.u||0)-(b.u||0)),f=t=>u(at.filter(t));
+ return `<section class="card"><h2>Aciertos por parte</h2><p class="fine">Cada columna es un intento, del más antiguo al más reciente. El número es la media de los tres últimos. La línea está en 60 %, cerca del aprobado.</p><div class="ptl">${[['Use of English',[1,2,3,4].map(p=>[`Parte ${p}`,f(a=>a.ex.startsWith('u-')&&a.ex.endsWith('-'+p)),'#/uoe/'+p]),'g'],['Reading',[5,6,7].map(p=>[`Parte ${p}`,f(a=>a.ex.startsWith('r'+p)),'#/lectura/'+p]),'r'],['Listening',[1,2,3,4].map(p=>[`Parte ${p}`,f(a=>a.ex==='l'+p||a.ex==='l'+p+'b'),'#/escucha/'+p+'/1']),'l']].map(([t,l,c])=>`<div><h3>${t}</h3>${l.map(([n,a,h])=>cols(n,a,h,c)).join('')}</div>`).join('')}</div></section>`}
+export function skills(){const ws=weeks(),H=ws.map(d=>A.level(d));return `<section><h2>Tu avance por habilidad</h2><p class="fine">Doce semanas en la escala de Cambridge. La línea de puntos es la meta, 160.</p><div class="sks">${KS.map(k=>skill(k,ws,H)).join('')}</div></section>`}
+// Calendario: un tono, más intenso cuanto más tiempo.
+export function calendar(){const wd=(new Date().getDay()+6)%7,mon=addDays(iso(),-wd-7*(W-1)),g=S.settings.minutes||30,D=Array.from({length:W*7},(_,i)=>{const d=addDays(mon,i),m=Math.round(S.days[d]?.min||0);return{d,m,f:d>iso()}}),wk=D.filter(x=>!x.f&&x.d>=addDays(iso(),-6)).reduce((t,x)=>t+x.m,0),n=D.filter(x=>x.m>0).length,q=m=>!m?0:m<g*.34?1:m<g*.67?2:m<g?3:4;
+ return `<section class="card"><h2>Constancia</h2><p class="huge">${wk} <small>minutos en los últimos siete días</small></p><div class="cal" role="img" aria-label="${n} días con estudio en las últimas doce semanas">${D.map(x=>x.f?'<i class="fu"></i>':`<i class="c${q(x.m)}" title="${fmt(x.d,{weekday:'short',day:'numeric',month:'short'})}: ${x.m} min"></i>`).join('')}</div><p class="fine calk"><span>${n} ${n===1?'día':'días'} con estudio en doce semanas</span><span>Menos ${[0,1,2,3,4].map(i=>`<i class="c${i}"></i>`).join('')} Más</span></p><p class="fine">El tono más intenso es tu meta diaria de ${g} minutos.</p></section>`}

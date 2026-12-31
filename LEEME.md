@@ -112,5 +112,13 @@ Los libros son del dueño y tienen derechos: no subas sus PDF ni copies sus fras
 
 El texto de los libros se guarda en IndexedDB (`book-…`) y, con la sesión iniciada, comprimido en la cuenta privada del dueño (`users/{uid}/m/book-…`). Sube y baja solo, después de cada sincronización. En `S.books` van título, capítulos, avance, resúmenes y la marca `nube`. No subas archivos `.epub` a este repositorio.
 
+## Objetivo de cada ejercicio, panel y tipos de examen
+| Archivo | Qué hace |
+| --- | --- |
+| `js/content-focus.js` | `AIM`: qué se evalúa y por qué se practica así, por parte. `FOCUS`: una letra por pregunta (ver `KIND`), que se muestra al corregir. Los demás ejercicios lo llevan en `TASK`, en `content-help.js` |
+| `js/content-pv.js` | Marcas de los textos. Tipos en `PVX`: `p` phrasal verb, `v` verbo con preposición, `c` colocación, `x` expresión. La marca debe aparecer tal cual en el texto |
+| `js/panel.js` | Cielo de habilidades, regla de nivel, evolución de doce semanas, intentos por parte y calendario. Las animaciones respetan «reducir movimiento» |
+| `js/content-exams.js`, `js/exams.js` | `#/examenes`: comparación de exámenes con sus fuentes. Los datos cambian: revisa la fecha del pie |
+
 ## Idioma de los menús
 `js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.

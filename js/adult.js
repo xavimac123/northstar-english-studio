@@ -15,6 +15,7 @@ import {PHASE,SPM} from './content-help.js';
 import * as T from './results.js';
 import {loadDict} from './dict.js';
 import * as E from './errors.js';
+import * as PN from './panel.js';
 
 export const SK={uoe:['Use of English','g'],reading:['Reading','r'],listening:['Listening','l'],writing:['Writing','w'],speaking:['Speaking','s'],test:['Evaluación','g'],rest:['Descanso','g']};
 const PART={1:'Multiple-choice cloze',2:'Open cloze',3:'Word formation',4:'Key word transformations'};
@@ -30,18 +31,12 @@ export const start=()=>{started=Date.now()},getCur=()=>cur,setCur=c=>{cur=c};
 export const spent=()=>{const m=Math.min(90,(Date.now()-started)/6e4);started=Date.now();return m};
 
 // Nivel estimado: última muestra oficial registrada o, si no hay, ejercicios de la app.
-export function level(){const sc=all('scores').sort((a,b)=>a.date<b.date?1:-1),at=all('attempts'),out={};
+// Con una fecha, calcula el nivel que tenías ese día.
+export function level(to){const upto=l=>to?l.filter(x=>x.date<=to):l,sc=upto(all('scores')).sort((a,b)=>a.date<b.date?1:-1),at=upto(all('attempts')),out={};
  for(const k in SCALE){const o=sc.find(x=>Number.isFinite(x[k])&&x.kind!=='Autoevaluación'&&x.kind!=='Simulacro Northstar');if(o){out[k]={v:scale(k,o[k]),src:'muestra',date:o.date};continue}
   const auto=sc.find(x=>Number.isFinite(x[k]));if(auto){out[k]={v:scale(k,auto[k]),src:'propia'};continue}
   const m=at.filter(x=>x.k===k).slice(-8),got=m.reduce((t,x)=>t+x.score,0),max=m.reduce((t,x)=>t+x.max,0);if(max>=8)out[k]={v:scale(k,got/max*SCALE[k].max),src:'app'}}
  return out}
-export function sky(){const L=level(),ks=['r','g','w','l','s'],Y=v=>196-(Math.max(118,Math.min(190,v))-118)*2.15,X=i=>84+i*80;
- const pts=ks.map((k,i)=>[X(i),Y(L[k]?L[k].v:122+[8,2,11,5,0][i]),L[k],k]),star=(x,y,r)=>`M${x} ${y-r}l${r*.26} ${r*.74}l${r*.74} ${r*.26}l${-r*.74} ${r*.26}l${-r*.26} ${r*.74}l${-r*.26} ${-r*.74}l${-r*.74} ${-r*.26}l${r*.74} ${-r*.26}z`;
- return `<svg class="sky" viewBox="0 0 440 236" role="img" aria-label="Tu nivel por habilidad en la escala de Cambridge. ${ks.map(k=>SCALE[k].n+': '+(L[k]?L[k].v:'sin datos')).join('. ')}">
- ${[[20,30],[118,22],[205,48],[300,18],[402,34],[372,88],[30,96],[250,92],[160,70]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.1:1.7}" fill="#fff" opacity=".45"/>`).join('')}
- <path d="M14 ${Y(160)}H430" stroke="#ffc53d" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/><text x="14" y="${Y(160)-8}" fill="#ffc53d" class="t2" style="text-anchor:start;fill:#ffc53d">160</text><text x="14" y="${Y(160)+17}" fill="#ffc53d" class="t1">B2</text>
- <polyline points="${pts.map(p=>p[0]+','+p[1]).join(' ')}" fill="none" stroke="#8fa4ff" stroke-width="1.5" opacity=".7"/>
- ${pts.map(([x,y,d,k])=>`<path d="${star(x,y,d?15:8)}" fill="${d?(d.v>=160?'#ffc53d':'#fff'):'#1b2558'}" stroke="${d?'none':'#8fa4ff'}" stroke-width="1.5"/>${d?`<text x="${x}" y="${y-20}" class="t2">${d.src==='muestra'?'':'≈ '}${d.v}</text>`:''}<text x="${x}" y="222" class="t3">${SCALE[k].n==='Use of English'?'Use of Eng.':SCALE[k].n}</text>`).join('')}</svg>`}
 function verdict(){const L=level(),ks=Object.keys(SCALE),have=ks.filter(k=>L[k]);if(have.length<5)return have.length?`Faltan datos de ${ks.filter(k=>!L[k]).map(k=>SCALE[k].n).join(', ')}.`:'Haz tu primer ejercicio y aparecerá tu estrella. La línea dorada es el aprobado.';
  const avg=Math.round(ks.reduce((t,k)=>t+L[k].v,0)/5),low=ks.reduce((a,b)=>L[a].v<=L[b].v?a:b);
  return avg>=165?`Media de ${avg}. Tienes margen: es momento de inscribirte.`:avg>=160?`Media de ${avg}: aprobarías justo. Sube ${SCALE[low].n} antes de inscribirte.`:`Media de ${avg}. Te faltan ${160-avg} puntos, y ${SCALE[low].n} es lo que más rinde trabajar.`}
@@ -82,7 +77,7 @@ export function vToday(){const fo=focus();const k=S.settings.week[day()],[n]=SK[
  const step=(done,t,s,min,href,lab,col)=>`<li class="step ${done?'done':''}" style="--k:var(--${col})"><span class="dot">${done?icon('check'):''}</span><div><h3>${t}</h3><p>${s}</p></div><small>${min} min</small><a class="btn ${done?'':'main'}" href="${href}">${done?'Repetir':lab}</a></li>`;
  const mon=addDays(iso(),-((day()+6)%7));
  return `${invite()}<section class="hero"><div class="herot"><h1>${fmt(iso(),{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())}</h1>
- <p>${verdict()}</p>${x&&left>=0?`<p class="count"><b>${left}</b> ${left===1?'día':'días'} para tu examen, el ${fmt(x,{day:'numeric',month:'long',year:'numeric'})}</p>`:`<a class="btn star" href="#/ajustes">Poner fecha al examen</a>`}</div>${sky()}</section>
+ <p>${verdict()}</p>${x&&left>=0?`<p class="count"><b>${left}</b> ${left===1?'día':'días'} para tu examen, el ${fmt(x,{day:'numeric',month:'long',year:'numeric'})}</p>`:`<a class="btn star" href="#/ajustes">Poner fecha al examen</a>`}${PN.road()}</div>${PN.sky()}</section>
  ${S.settings.migrated?`<div class="note">Tus registros de la versión anterior ya están aquí. Los errores y frases del diario pasaron a Repaso. ${btn('Entendido','migok')}</div>`:''}
  <section><h2>Tu sesión de hoy: ${n}</h2><ol class="steps">
  ${step(d.done[k==='test'?'uoe':k],'Practica '+n,esc(p.t),Math.round(m*.5),p.h,'Empezar',SK[k][1])}
@@ -162,8 +157,9 @@ export function submit(f){if(f.id!=='ex'||!cur||mock())return;if(cur.second)retu
 // Preguntas de un ejercicio sin abrirlo: las usa el control de errores.
 export function itemsFor(ex){const c=cur,s=started;let m;cur=null;H.quiet(1);try{(m=/^u-(.+)-(\d)$/.exec(ex))?vUoe(m[2],m[1]):(m=/^r(\d)/.exec(ex))?vReading(m[1],ex):(m=/^l(\d)(b?)$/.exec(ex))&&vListening(m[1],m[2]?2:1);return cur?.id===ex?cur:null}finally{H.quiet(0);cur=c;started=s}}
 // Muestra la solución de una pregunta y la bloquea.
+const kd=i=>{const k=H.kind(cur.id,i)||(/^u-.+-2$/.test(cur.id)?H.cat(cur.items[i].right.split(' / ')[0]):/^u-.+-3$/.test(cur.id)?H.kindOf(cur.items[i].right.split(' / ')[0]).replace(/^(un|una) /,'formar un '):'');return k?`<span class="kd">Se evaluaba: ${esc(k)}</span>`:''};
 function settle(f,i,a){const it=cur.items[i],m=it.max||1,g=a===''?0:Number(it.ok(a)),a0=cur.ans?.[i],miss=[...new Set([a0,g<m?a:a0])].filter(v=>v!==undefined&&(v===''?0:Number(it.ok(v)))<m&&it.bad).map(v=>[v===''?'':it.txt?it.txt(v):v,it.bad(v)[1]]),st=g===m?'ok':g?'half':'bad',w=$('#w'+i);
- w.hidden=false;w.className='why '+st;w.innerHTML=`<b>${i+1}. ${st==='ok'?cur.second?.has(i)?'Recuperada':'Correcto':st==='half'?'1 de 2 puntos':'Revisa'}</b> ${st==='ok'&&!it.right.includes('/')?'':`<span lang="en">${esc(it.right)}</span>`} ${st==='ok'&&it.soft?.(a)?`<span>Se entiende, así que vale, pero se escribe «${esc(it.right)}».</span>`:''}${it.note?`<span>${esc(it.note)}</span>`:''}${miss.map(([v,x])=>`<span class="wy">${v?`<b>Tu respuesta fue «<span lang="en">${esc(String(v).replace(/\.$/,''))}</span>».</b> `:''}${esc(x)}</span>`).join('')}${H.hasProof(i)?btn('Ver en el texto','proof',{v:i,c:'mini'}):''}`;
+ w.hidden=false;w.className='why '+st;w.innerHTML=`<b>${i+1}. ${st==='ok'?cur.second?.has(i)?'Recuperada':'Correcto':st==='half'?'1 de 2 puntos':'Revisa'}</b> ${st==='ok'&&!it.right.includes('/')?'':`<span lang="en">${esc(it.right)}</span>`} ${st==='ok'&&it.soft?.(a)?`<span>Se entiende, así que vale, pero se escribe «${esc(it.right)}».</span>`:''}${it.note?`<span>${esc(it.note)}</span>`:''}${kd(i)}${miss.map(([v,x])=>`<span class="wy">${v?`<b>Tu respuesta fue «<span lang="en">${esc(String(v).replace(/\.$/,''))}</span>».</b> `:''}${esc(x)}</span>`).join('')}${H.hasProof(i)?btn('Ver en el texto','proof',{v:i,c:'mini'}):''}`;
  const g1=$('#g'+i);g1?.classList.remove('try');g1?.classList.add(st);if(g1?.classList.contains('gap'))g1.textContent=it.right;
  $$(`[name="q${i}"]`,f).forEach(x=>{x.disabled=true;x.classList.remove('again');if(x.type==='radio'&&+it.ok(x.value)===m)x.parentElement.classList.add('ok');else if(x.checked)x.parentElement.classList.add('bad')});return g===m}
 function finish(f){const fd=new FormData(f),{score,max,cards,min,wrong}=cur.first;let back=0;cur.items.forEach((_,i)=>{if(cur.second.has(i)||!$('#w'+i)?.className.includes('ok')){const r=settle(f,i,String(fd.get('q'+i)??''));if(r&&cur.second.has(i))back++}H.proof(i)});
@@ -237,13 +233,12 @@ function stt(b){if(rec){rec.stop();return}const R=new webkitSpeechRecognition(),
  R.onend=()=>{clearInterval(timer);rec=null;b.textContent='Hablar y transcribir';if(!heard)return;const id=uid();put('talks',id,{part,sec:tick,date:iso(),text:heard});logTime(spent(),part===1?'talk':'speaking');$('#recout')?.insertAdjacentHTML('beforeend',rate(id,1))};R.start();b.textContent='Detener';clock(lim(),()=>rec?.stop())}
 
 // ---------- Progreso
-export function vProgress(){const at=all('attempts'),L=level(),sc=all('scores').sort((a,b)=>a.date<b.date?1:-1),days=Object.values(S.days),wk=addDays(iso(),-6),min=days.filter(d=>d.id>=wk).reduce((t,d)=>t+(d.min||0),0);
- const parts=[...[1,2,3,4].map(p=>['Use of English '+p,at.filter(a=>a.ex.startsWith('u-')&&a.ex.endsWith('-'+p)),'#/uoe/'+p,'g']),...[5,6,7].map(p=>['Reading '+p,at.filter(a=>a.ex.startsWith('r'+p)),`#/lectura/${p}/r${p}a`,'r']),...[1,2,3,4].map(p=>['Listening '+p,at.filter(a=>a.ex==='l'+p||a.ex==='l'+p+'b'),'#/escucha/'+p,'l'])];
- return head('Progreso')+`<section class="hero solo"><div class="herot"><h2>¿Estás listo?</h2><p>${verdict()}</p><p class="fine">El signo ≈ marca una estimación hecha con ejercicios y simulacros de la app, o tu autoevaluación. Solo un simulacro oficial corregido mide bien tu nivel.</p></div>${sky()}</section>
+export function vProgress(){const at=all('attempts'),sc=all('scores').sort((a,b)=>a.date<b.date?1:-1);
+ return head('Progreso')+`<section class="hero solo"><div class="herot"><h2>¿Estás listo?</h2><p>${verdict()}</p>${PN.road()}<p class="fine">El signo ≈ marca una estimación hecha con ejercicios y simulacros de la app, o tu autoevaluación. Solo un simulacro oficial corregido mide bien tu nivel. El círculo hueco marca dónde estabas hace un mes.</p></div>${PN.sky()}</section>
+ ${PN.skills()}
+ ${PN.byPart(at)}
  <section class="card list">${row('#/errores','Control de errores',T.summary())}</section>
- <div class="two"><section class="card"><h2>Aciertos por parte</h2>${parts.map(([n,a,h,c])=>{const l=a.slice(-3),m=l.reduce((t,x)=>t+x.max,0),p=m?Math.round(l.reduce((t,x)=>t+x.score,0)/m*100):0;return `<a class="prow" href="${h}" style="--k:var(--${c})"><span>${n}</span>${bar(p)}<em>${m?p+' %':'Sin datos'}</em></a>`}).join('')}<p class="fine">Media de tus tres últimos intentos. La marca vertical está en 60 %, cerca del aprobado.</p></section>
- <div><section class="card"><h2>Registrar un simulacro oficial</h2><p>Escribe tus aciertos y la app los convierte a la escala de Cambridge.</p><form id="score"><label class="f">Fecha<input type="date" name="date" value="${iso()}" max="${iso()}" required></label><div class="marks">${Object.entries(SCALE).map(([k,x])=>`<label class="f">${x.n}<span class="of"><input type="number" name="${k}" min="0" max="${x.max}" step="0.5" inputmode="decimal"> de ${x.max}</span></label>`).join('')}</div><button class="btn main">Guardar simulacro</button></form></section>
- <section class="card"><h2>Últimos siete días</h2><p class="huge">${Math.round(min)} <small>minutos de estudio</small></p></section></div></div>
+ <div class="two">${PN.calendar()}<section class="card"><h2>Registrar un simulacro oficial</h2><p>Escribe tus aciertos y la app los convierte a la escala de Cambridge.</p><form id="score"><label class="f">Fecha<input type="date" name="date" value="${iso()}" max="${iso()}" required></label><div class="marks">${Object.entries(SCALE).map(([k,x])=>`<label class="f">${x.n}<span class="of"><input type="number" name="${k}" min="0" max="${x.max}" step="0.5" inputmode="decimal"> de ${x.max}</span></label>`).join('')}</div><button class="btn main">Guardar simulacro</button></form></section></div>
  <section class="card"><h2>Simulacros y puntuaciones</h2>${sc.length?`<div class="tw"><table><thead><tr><th>Fecha</th>${Object.values(SCALE).map(x=>`<th>${x.n}</th>`).join('')}<th></th></tr></thead><tbody>${sc.map(s=>`<tr><td>${fmt(s.date,{day:'numeric',month:'short',year:'numeric'})}<small>${esc(s.kind)}</small></td>${Object.keys(SCALE).map(k=>`<td>${Number.isFinite(s[k])?`<b>${scale(k,s[k])}</b><small>${s[k]} de ${SCALE[k].max}</small>`:''}</td>`).join('')}<td><button class="x" data-a="delscore" data-v="${s.id}" aria-label="Eliminar">×</button></td></tr>`).join('')}</tbody></table></div>`:`<p>Todavía no hay simulacros. Haz una muestra oficial completa y registra aquí el resultado.</p>${link('Abrir muestras oficiales',LINKS[0][3]+'" target="_blank" rel="noopener')}`}</section>`}
 
 // ---------- Acciones

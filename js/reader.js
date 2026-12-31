@@ -7,7 +7,7 @@ import {srcE,srcP} from './content-src.js';
 import {PHV} from './content-verbs.js';
 import {FORMS} from './verbs.js';
 import {words} from './learn.js';
-import {openPop,hidePop} from './help.js';
+import {openPop,hidePop,brief} from './help.js';
 import * as LX from './lexicon.js';
 import * as A from './adult.js';
 import * as CL from './cloud.js';
@@ -81,7 +81,7 @@ const STEP=[['a','1. Prepara'],['l','2. Lee'],['p','3. Practica'],['r','4. Resum
 async function session(id,c,t){const b=S.books[id],o=$('#rd');if(!o)return;const B=b&&!b.del&&await load(id).catch(()=>null);if(!o.isConnected)return;if(!B||!B.ch[c])return lost(o,b&&!b.del?b:null);const P=parts(B.ch[c]),ps=P[t]||P[0],txt=ps.filter(x=>!x.startsWith('# '));
  let kw=[];try{kw=await keyWords(txt)}catch(e){console.warn('vocabulario',e)}if(!o.isConnected)return;const seen=new Map();for(const x of txt)for(const h of scan(x))if(!seen.has(h.i))seen.set(h.i,{...h,s:clip(sents(x).find(s=>s.includes(x.slice(h.a,h.b)))||x,x.slice(h.a,h.b)),w:x.slice(h.a,h.b)});
  cur={id,c,t,ps,kw,ex:[...seen.values()].sort((x,y)=>(RX[x.i].k==='e'?0:1)-(RX[y.i].k==='e'?0:1)),n:txt.reduce((s,x)=>s+wc(x),0),last:t>=P.length-1};step='a';t0=0;
- o.innerHTML=A.head(`<span lang="en">${esc(b.c[c][0])}</span>`,`Tramo ${t+1} de ${P.length}. ${cur.n} palabras.`,'#/leer/'+id)+`<nav class="rst" aria-label="Pasos">${STEP.map(([k,n])=>btn(n,'rstep',{v:k}))
+ o.innerHTML=A.head(`<span lang="en">${esc(b.c[c][0])}</span>`,`Tramo ${t+1} de ${P.length}. ${cur.n} palabras.`,'#/leer/'+id)+brief('novel')+`<nav class="rst" aria-label="Pasos">${STEP.map(([k,n])=>btn(n,'rstep',{v:k}))
  .join('')}</nav><div id="rb"></div>`;draw()}
 const wrow=w=>{const sv=S.custom['v'+w.l],ok=sv&&!sv.del;return`<article class="card"><div class="pvh"><h3 lang="en">${esc(w.l)}</h3>${btn('','rsay',{i:'sound',c:'ear',v:w.l,x:`aria-label="Escuchar ${esc(w.l)}"`})}${w.ipa?`<span class="ipa">/${esc(w.ipa)}/</span>`:''}${w.lv?`<span class="tag">${w.lv}</span>`:''}</div><p>${esc(w.es)}</p>${w.def?`<p lang="en">${esc(w.def)}</p>`:''}<p class="eg" lang="en"><span>${esc(w.s).replace(new RegExp(`\\b${w.w}\\b`),'<b>$&</b>')}</span></p>${btn(ok?'Ya está en tu repaso':'Añadir a mi repaso','rword',{v:w.l,x:ok?'disabled':''})}</article>`};
 const erow=x=>{const r=RX[x.i];return`<div class="pv"><p><button type="button" class="phv ${r.k}" data-a="rx" data-v="${x.i}" lang="en">${esc(r.n)}</button> ${esc(r.es)}</p><p class="eg" lang="en">${esc(x.s)}</p></div>`};

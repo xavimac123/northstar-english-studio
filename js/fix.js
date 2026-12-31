@@ -4,6 +4,7 @@ import {esc,norm,link} from './ui.js';
 import {FIX,PAR,LONGMAN} from './content-fix.js';
 import * as A from './adult.js';
 import {drill} from './results.js';
+import {brief} from './help.js';
 const best=id=>{const l=all('attempts').filter(a=>a.ex===id);return l.length?Math.round(Math.max(...l.map(a=>a.score/a.max))*100):null};
 export const progress=()=>[...FIX.map(s=>best('fx-'+s.id)),best('fx-parrafo')];
 const DESC='Aquí se trabaja lo que se puntúa en Language y en Use of English: escribir la forma exacta.';
@@ -14,7 +15,7 @@ function page(s){A.start();const i=FIX.indexOf(s),n=FIX[i+1];
   return{ok:a=>q[1].some(x=>f(x)===f(a)),right:q[1].join(' / '),note:`${q[2]} Longman, «${q[4]}», p. ${q[5]}.`,tag:'Precisión',front:good?q[0].replace(/\[(.+?)\]/,'___'):`${q[0].replace(/\[(.+?)\]/,'___')} (no: ${seg})`,back:good?seg:q[1][0],
    bad:v=>!v.trim()?['blank','']:good?[q[3],'La frase ya estaba bien. Cambiar lo correcto también resta en Writing.']:f(v)==='ok'||f(v)===f(seg)?[q[3],`La diste por buena, y «${seg}» es un error.`]:[q[3],drill(q[1].join(' / '),'')(v)[1]],
    hint:v=>good?'Piensa si de verdad hay un error.':f(v)==='ok'||f(v)===f(seg)?'Aquí sí hay un error. '+tip(q):tip(q)}})});
- return A.head(s.t,s.s,'#/afinar')+`<form id="ex" style="--k:var(--g)"><section class="card"><p>Escribe la forma correcta de lo que está marcado. Alguna frase puede estar bien: en ese caso, escribe OK.</p>${s.q.map((q,i)=>{const [,a,m,b]=/^(.*?)\[(.+?)\](.*)$/.exec(q[0]);return`<fieldset class="q tight" id="q${i}"><p lang="en">${i+1}. ${esc(a)}<mark>${esc(m)}</mark>${esc(b)}</p><input class="long" name="q${i}" aria-label="Respuesta ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">${A.why(i)}</fieldset>`}).join('')}</section>${A.tail()}`}
+ return A.head(s.t,s.s,'#/afinar')+brief('fix')+`<form id="ex" style="--k:var(--g)"><section class="card"><p>Escribe la forma correcta de lo que está marcado. Alguna frase puede estar bien: en ese caso, escribe OK.</p>${s.q.map((q,i)=>{const [,a,m,b]=/^(.*?)\[(.+?)\](.*)$/.exec(q[0]);return`<fieldset class="q tight" id="q${i}"><p lang="en">${i+1}. ${esc(a)}<mark>${esc(m)}</mark>${esc(b)}</p><input class="long" name="q${i}" aria-label="Respuesta ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">${A.why(i)}</fieldset>`}).join('')}</section>${A.tail()}`}
 const tip=q=>{const w=q[1][0].split(' ');return w.length>1?`Una respuesta válida tiene ${w.length} palabras y empieza por «${w[0]}».`:`Una respuesta válida empieza por «${w[0][0]}» y tiene ${w[0].length} letras.`};
 function par(){A.start();A.setCur({id:'fx-parrafo',k:'',kind:'rule',title:'Taller de párrafos',next:'#/escribir',items:PAR.map(q=>({ok:a=>+a===q[3],right:q[2][q[3]],note:`${q[4]} ${q[5]}.`,tag:'Taller de párrafos',nocard:1,front:[q[0],q[1]].filter(Boolean).join(' ')}))});
- return A.head('Taller de párrafos','Ocho decisiones que tomas en cada texto. Es lo que se puntúa en Organisation.','#/afinar')+`<form id="ex" style="--k:var(--w)">${PAR.map((q,i)=>`<fieldset class="q card" id="q${i}"><legend>${i+1}. ${esc(q[0])}</legend>${q[1]?`<p lang="en">${esc(q[1])}</p>`:''}${A.opts(i,q[2])}${A.why(i)}</fieldset>`).join('')}${A.tail()}`}
+ return A.head('Taller de párrafos','Ocho decisiones que tomas en cada texto. Es lo que se puntúa en Organisation.','#/afinar')+brief('par')+`<form id="ex" style="--k:var(--w)">${PAR.map((q,i)=>`<fieldset class="q card" id="q${i}"><legend>${i+1}. ${esc(q[0])}</legend>${q[1]?`<p lang="en">${esc(q[1])}</p>`:''}${A.opts(i,q[2])}${A.why(i)}</fieldset>`).join('')}${A.tail()}`}

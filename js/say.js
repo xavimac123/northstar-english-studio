@@ -8,6 +8,7 @@ import * as V from './voice.js';
 import * as SC from './scorer.js';
 import {TONE,RULES,PAT,LINKS} from './content-tone.js';
 import {lookup} from './lexicon.js';
+import {brief} from './help.js';
 const acc=()=>S.settings.acc==='uk'?'uk':'us',LANG={us:'en-US',uk:'en-GB'},NAME={us:'estadounidense',uk:'británico'};
 const accSeg=()=>`<div class="accs">${seg('acc',[['us','Estados Unidos'],['uk','Reino Unido']],acc(),'aria-label="Acento"')}</div>`;
 const last=id=>all('attempts').filter(a=>a.ex==='say-'+id).sort((a,b)=>b.u-a.u)[0];
@@ -51,7 +52,7 @@ function rhythm(p,f,u){const d=p.f[acc()][f],m=d.w[d.w.length-1][1],mx=Math.max(
 // ---------- Portada de la sección
 export function vSay(a,b){stopAu();if(a==='f'){const p=SAY.find(x=>x.id===b);if(p)return vPhrase(p)}if(a==='palabras')return vWords(b);if(a==='entonacion')return vTone();if(a==='enlaces')return vLinks();
  const A=acc(),n=SAY.filter(p=>last(p.id)?.score===1).length,fl=grp?SAY.filter(p=>p.gp===grp):SAY,nx=SAY.find(p=>!last(p.id))||SAY.find(p=>last(p.id).score<1)||SAY[Math.floor(Date.now()/864e5)%SAY.length];
- return head('Decir frases','Reconoce la frase a velocidad real, desármala y vuelve a armarla hasta decirla de un tirón.','#/practicar')+accSeg()+`<section class="card big2 nextx"><div><h2 lang="en">${esc(nx.en)}</h2><p>${esc(nx.es)}</p></div>${link('Practicar','#/decir/f/'+nx.id,'btn main big')}</section>
+ return head('Decir frases','Reconoce la frase a velocidad real, desármala y vuelve a armarla hasta decirla de un tirón.','#/practicar')+brief('say')+accSeg()+`<section class="card big2 nextx"><div><h2 lang="en">${esc(nx.en)}</h2><p>${esc(nx.es)}</p></div>${link('Practicar','#/decir/f/'+nx.id,'btn main big')}</section>
  <div class="ltiles say3"><a class="ltile" href="#/decir/palabras" style="--k:var(--w)">${icon('sound')}<b>Acento de palabra</b><small>Qué sílaba lleva el golpe, con tabla y buscador</small></a><a class="ltile" href="#/decir/entonacion" style="--k:var(--s)">${icon('progress')}<b>Reglas de entonación</b><small>Cuándo sube, cuándo baja y qué cambia</small></a><a class="ltile" href="#/decir/enlaces" style="--k:var(--l)">${icon('share')}<b>Uniones entre palabras</b><small>Los sonidos que se juntan, cambian o caen</small></a></div>
  <section class="card list slist"><div class="row between"><h2>Frases</h2><span class="fine">${n} de ${SAY.length} sueltas</span></div>${seg('sgrp',GRP,grp,'aria-label="Grupo de frases"')}<p class="fine">${GRPT[grp]}</p>${fl.map(p=>{const l=last(p.id);return`<a class="lrow" href="#/decir/f/${p.id}">${spark(p.f[A][2].c)}<span><b lang="en">${esc(p.en)}</b><small>${esc(p.src||p.es)}</small></span><em>${l?l.score===1?'Suelta':'A repasar':'Nueva'}</em></a>`}).join('')}</section>
  <details class="card"><summary>En qué se basa este método</summary>${METHOD}</details>`}

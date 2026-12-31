@@ -1041,9 +1041,230 @@ Tengo vocabulario suficiente para no repetirme. | I have enough vocabulary not t
 Mi pronunciación se entiende sin esfuerzo. | My pronunciation is easy to understand.
 Mis errores no impiden que se me entienda. | My mistakes do not stop people understanding me.
 Frases redactadas para esta app a partir de las áreas del marco. | Statements written for this app from the framework's areas.
+160 a 179 puntos en el B2 First | 160 to 179 points in B2 First
+785 de 990 en Listening and Reading | 785 out of 990 in Listening and Reading
+Algunas frases son correctas a propósito. Revisar un texto propio también consiste en saber qué no tocar. | Some sentences are correct on purpose. Checking your own text also means knowing what to leave alone.
+Alrededor de una hora, en casa y con cámara. Se adapta a tus respuestas. | About an hour, at home and on camera. It adapts to your answers.
+Aplícalo en tu próximo Writing: busca ese mismo punto en tu texto. | Use it in your next Writing task: look for the same point in your text.
+Aprender la frase entera te ahorra traducir mientras hablas. | Learning the whole sentence saves you from translating as you speak.
+Banda de 0 a 9 | Band 0 to 9
+Banda de 1 a 6 | Band 1 to 6
+Banda 4 a 4.5 | Band 4 to 4.5
+Banda 5.5 a 6.5 | Band 5.5 to 6.5
+59 a 75 puntos | 59 to 75 points
+100 a 125 de 160 | 100 to 125 out of 160
+Barato y cómodo. | Cheap and convenient.
+Cada audio es una situación nueva. Tienes que orientarte rápido, y para eso sirve leer antes la pregunta. | Each recording is a new situation. You have to get your bearings fast, so read the question first.
+Cada columna es un intento, del más antiguo al más reciente. El número es la media de los tres últimos. La línea está en 60 %, cerca del aprobado. | Each column is one attempt, from oldest to newest. The number is the average of the last three. The line is at 60%, close to a pass.
+Cada institución decide si acepta uno antiguo. Para visados y algunas universidades pueden pedir otro. | Each institution decides whether to accept an old one. Visas and some universities may require a different exam.
+Cada tarjeta vuelve más tarde cuando aciertas y pronto cuando fallas. Así dedicas el tiempo a lo que no sabes. | Each card comes back later when you get it right and soon when you miss it. You spend your time on what you don't know.
+Caduca en la práctica. No tiene Use of English: la gramática se mide dentro de tus textos y respuestas. | In practice it expires. There is no Use of English paper: grammar is assessed inside your texts and answers.
+Cambridge, IELTS, TOEFL y otros: para qué sirve cada uno | Cambridge, IELTS, TOEFL and others: what each one is for
+Cambridge. Es el que preparas aquí. | Cambridge. It is the one you are preparing here.
+Certificar el nivel B2 con tareas que combinan destrezas. | To certify B2 with tasks that combine skills.
+Certificar inglés jurídico, no general. | To certify legal English, not general English.
+Certificar que dominas un nivel concreto. Hay un examen por nivel, y apruebas o no. | To certify that you have reached a specific level. There is one exam per level, and you pass or fail.
+Cohesión y coherencia: cómo avanza un texto y a qué se refiere cada pronombre o conector. | Cohesion and coherence: how a text develops and what each pronoun or linker refers to.
+Colecciones de modelos IELTS | Collections of IELTS samples
+Completa cada frase con un término de la lista, sin repetir ninguno. | Complete each sentence with a term from the list, without repeating any.
+Conservar el sentido con otra forma demuestra que dominas la estructura y no solo una frase hecha. | Keeping the meaning in a new form shows that you control the structure, not just a set phrase.
+Consúltala con Trinity | Check with Trinity
+Control de estructuras: pasivas, condicionales, estilo indirecto, comparaciones y phrasal verbs. | Control of structures: passives, conditionals, reported speech, comparisons and phrasal verbs.
+Cuatro papeles. El B2 First dura unas tres horas y media e incluye una parte propia de gramática y vocabulario, Use of English. El Speaking es en pareja, con examinadores. | Four papers. B2 First takes about three and a half hours and has its own grammar and vocabulary part, Use of English. Speaking is done in pairs, with examiners.
+Cómo leer la nota | How to read the score
+Dar una nota rápida para admisiones universitarias. | To give a quick score for university admissions.
+De ahí sale el consejo de la parte 5: descartar cada opción porque contradice el texto o porque el texto no la menciona. | The advice in part 5 comes from here: rule out each option because it contradicts the text or because the text does not mention it.
+Descarta las otras con un motivo: o contradicen el texto, o dicen algo que el texto no menciona. | Rule out the others for a reason: they contradict the text, or they say something the text does not mention.
+Detalle, opinión, actitud, propósito, idea principal e ideas que el texto sugiere sin decir. | Detail, opinion, attitude, purpose, main idea and what the text implies without saying.
+Dila por partes y luego de un tirón. Grábate y compara. | Say it in parts, then in one go. Record yourself and compare.
+Doce semanas en la escala de Cambridge. La línea de puntos es la meta, 160. | Twelve weeks on the Cambridge scale. The dotted line is the goal, 160.
+Dos años recomendados | Two years recommended
+Dos años | Two years
+Dos módulos que puedes hacer por separado: leer y escribir, y hablar y escuchar. | Two modules you can take separately: reading and writing, and speaking and listening.
+Ejercer con documentos en inglés | Practising law with documents in English
+El ensayo es obligatorio. Planificar los tres puntos asegura Content antes de cuidar el idioma. | The essay is compulsory. Planning the three points secures Content before you work on the language.
+El más conocido, Listening and Reading, dura 2 horas y es de opción múltiple. Speaking and Writing es una prueba aparte. | The best known, Listening and Reading, takes 2 hours and is multiple choice. Speaking and Writing is a separate test.
+El que figure en la web del gobierno de ese país. Suelen exigir una versión y un centro concretos. | The one named on that country's government website. They usually require a specific version and centre.
+El que pida la empresa; si no dice nada, Cambridge o TOEIC. Cambridge demuestra las cuatro destrezas. | The one the company asks for; if it does not say, Cambridge or TOEIC. Cambridge proves all four skills.
+El que preparas aquí | The one you are preparing here
+El resultado no caduca. | The result does not expire.
+Elegir entre versiones de un mismo párrafo muestra la diferencia mejor que una regla suelta. | Choosing between versions of the same paragraph shows the difference better than an isolated rule.
+Elige la que ayuda al lector a seguir la idea. | Choose the one that helps the reader follow the idea.
+Emigrar o pedir un visado | Emigrating or applying for a visa
+En contra. | Against.
+A favor. | In favour.
+Objetivo. | Aim.
+En las preguntas, fíjate en qué efecto jurídico se describe. | In the questions, notice which legal effect is described.
+En pareja, con dos examinadores | In pairs, with two examiners
+En zona | Pass zone
+Firme | Solid
+Por reforzar | Needs work
+Constancia | Consistency
+Menos | Less
+Más | More
+Validez | Validity
+Formato | Format
+Niveles | Levels
+Resultado | Result
+Entender y decir una frase entera a velocidad normal. | Understand and say a whole sentence at normal speed.
+Equivalencia con IELTS | Comparison with IELTS
+Equivalencia validada | Validated comparison
+Equivalencia | Comparison
+Escala nueva | New scale
+Validez y escala | Validity and scale
+Es el que se relaciona con el complemento de Inglés jurídico de esta app. | It is the one related to the Legal English extra in this app.
+Es una gramática universitaria. Se usó ese criterio, no su terminología ni sus ejercicios. | It is a university grammar. The criterion was used, not its terminology or its exercises.
+Escribir la forma exacta donde un estudiante suele equivocarse. | Write the exact form where learners usually go wrong.
+Escribir para un lector concreto te obliga a elegir registro, que es lo que mide Communicative Achievement. | Writing for a specific reader makes you choose a register, which is what Communicative Achievement measures.
+Escribir sin mirar obliga a recuperar la regla de la memoria, y eso la fija mejor que releerla. | Writing without looking makes you retrieve the rule from memory, which fixes it better than rereading.
+Escucha y escribe lo que oyes, sin verla. | Listen and write what you hear, without seeing it.
+Estudiar en una universidad de habla inglesa | Studying at an English-speaking university
+Formación de palabras: prefijos, sufijos, plurales y cambios internos, además de la ortografía. | Word formation: prefixes, suffixes, plurals and internal changes, plus spelling.
+Grabado por computadora | Recorded on a computer
+Gramática y cohesión: auxiliares, artículos, relativos, pronombres, preposiciones y conectores. | Grammar and cohesion: auxiliaries, articles, relatives, pronouns, prepositions and linkers.
+Gramática y vocabulario | Grammar and vocabulary
+Guía para instituciones | Guide for institutions
+Hablas a un micrófono, no con una persona. Hay que ir a un centro. | You speak to a microphone, not to a person. You have to go to a centre.
+IELTS Academic o TOEFL iBT. Mira primero cuál pide la carrera y con qué nota en cada destreza. | IELTS Academic or TOEFL iBT. First check which one the course asks for and the score in each skill.
+IELTS y el MCER | IELTS and the CEFR
+ISE II es el examen de B2 | ISE II is the B2 exam
+Idea general, actitud, opinión, propósito y punto principal. | Gist, attitude, opinion, purpose and main point.
+Información concreta y opiniones dichas por una sola persona. | Specific information and opinions given by one speaker.
+Interacción: proponer, reaccionar, negociar y llegar a una decisión. | Interaction: suggesting, reacting, negotiating and reaching a decision.
+La de lectura no indica editorial ni origen, y la de escritura es una autoedición. Sirven para leer más, no como modelo de examen. | The reading one names no publisher or source, and the writing one is self-published. They are useful for extra reading, not as an exam model.
+La forma exacta del pasado o del participio dentro de una frase. | The exact past or participle form inside a sentence.
+La frase te da la pista del auxiliar. Una lista suelta no enseña a elegir entre las dos formas. | The sentence gives you the clue of the auxiliary. A bare list does not teach you to choose between the two forms.
+La nota de Interactive Communication depende de responder al otro, no de cuánto hables. | The Interactive Communication mark depends on responding to the other person, not on how much you speak.
+La pregunta dice con otras palabras lo que dice el texto. Entrenas a reconocer la misma idea reformulada. | The question says in other words what the text says. You practise recognising the same idea rephrased.
+La raíz ya está dada. Lo que falta es deducir por la frase qué categoría y qué sentido se piden. | The root is given. What you must work out from the sentence is the word class and the meaning.
+Las cuatro opciones existen y se parecen. Solo la palabra de al lado decide, y por eso se lee la frase entera antes de mirar las opciones. | All four options exist and look alike. Only the neighbouring word decides, so read the whole sentence before the options.
+Las equivalencias son aproximadas: cada organismo hace la suya y no coinciden del todo. Requisitos, precios y formatos cambian. Confírmalos con quien te pide el certificado antes de pagar. Revisado el 31 de diciembre de 2026. | Comparisons are approximate: each organisation makes its own and they do not fully agree. Requirements, prices and formats change. Check with whoever asks for the certificate before you pay. Reviewed on 31 December 2026.
+Las opciones falsas usan palabras del texto. Buscar la prueba antes de elegir te protege de ellas. | Wrong options reuse words from the text. Finding the evidence before choosing protects you from them.
+Las preguntas siguen el orden del audio. Ir una por delante evita perder el hilo. | Questions follow the order of the recording. Staying one ahead keeps you from getting lost.
+Las preguntas son fáciles a propósito. Lo que se mide es si amplías la respuesta sin que te empujen. | The questions are easy on purpose. What is measured is whether you extend your answer without being pushed.
+Las tres primeras repiten reglas que la app ya tiene, y dos están escritas para nativos. La última es de lingüística y queda por encima del B2. | The first three repeat rules the app already has, and two are written for native speakers. The last one is about linguistics and is above B2.
+Lee el término, su equivalente y la advertencia. | Read the term, its equivalent and the warning.
+Lee la frase entera y decide si lo marcado está bien. | Read the whole sentence and decide whether the marked part is right.
+Lee la regla, aunque hayas acertado, y comprueba que la conocías. | Read the rule even if you got it right, and check that you knew it.
+Lee la situación y piensa tu respuesta antes de mirar las opciones. | Read the situation and think of your answer before looking at the options.
+Lenguaje social: dar información sobre ti y expresar gustos y opiniones. | Social language: giving information about yourself and expressing likes and opinions.
+Lo obtienes una vez y te sirve para siempre: currículum, trabajo y estudios. Obliga a trabajar el idioma a fondo. | You get it once and it works for good: CV, jobs and studies. It makes you work on the language in depth.
+Lo que practicas aquí de lectura, escucha y escritura mejora tu inglés para cualquiera de ellos. El formato, no: si cambias de examen, haz antes muestras oficiales del nuevo. | The reading, listening and writing you practise here improves your English for any of them. The format does not carry over: if you change exam, do official samples of the new one first.
+Localizar información concreta, opiniones y detalles en varios textos. | Finding specific information, opinions and details across several texts.
+Los cinco hablan de lo mismo y repiten palabras de varias opciones. Solo cuenta la idea que defiende cada uno. | All five talk about the same thing and repeat words from several options. Only the idea each one defends counts.
+Los cuatro criterios de Writing: Content, Communicative Achievement, Organisation y Language, en un ensayo argumentado. | The four Writing criteria: Content, Communicative Achievement, Organisation and Language, in an essay.
+Los libros y simulacros anteriores a 2026 preparan un examen que ya no existe. | Books and mock tests from before 2026 prepare you for an exam that no longer exists.
+Los mismos cuatro criterios, con más peso práctico del tono: cada género tiene su lector y sus convenciones. | The same four criteria, with tone mattering more in practice: each genre has its reader and conventions.
+Los que certifican un nivel. | Those that certify a level.
+Los que miden dónde estás. | Those that measure where you are.
+Medir el inglés académico para entrar en la universidad. | To measure academic English for university entry.
+Medir el inglés del trabajo para empresas. | To measure workplace English for companies.
+Medir el nivel para estudiar o emigrar. | To measure your level for study or migration.
+Medir tu nivel en un momento dado, para estudiar, trabajar o emigrar. No se aprueba ni se suspende. | To measure your level at a given moment, for study, work or migration. There is no pass or fail.
+Menos centros y menos conocido que Cambridge o IELTS. | Fewer centres, and less well known than Cambridge or IELTS.
+Mira qué sonidos se unen o desaparecen. | See which sounds join or disappear.
+Muy aceptado en universidades y en trámites migratorios de países de habla inglesa. Academic, para la universidad y colegios profesionales; General Training, para trabajo y formación. | Widely accepted by universities and for migration to English-speaking countries. Academic is for university and professional bodies; General Training, for work and training.
+No caduca, según TOLES | Does not expire, according to TOLES
+No hay opciones ni pistas. Obliga a producir la palabra, que es lo que haces al escribir. | There are no options or clues. You have to produce the word, as you do when you write.
+No se corresponde con un nivel general | Does not match a general level
+No se puntúa. Entrenas a decir una frase completa sin pausas. | It is not marked. You practise saying a whole sentence without pauses.
+No sustituye a un B2: quien pida tu nivel de inglés querrá otro certificado. | It does not replace a B2: anyone asking for your level of English will want another certificate.
+No todas las universidades lo aceptan. No es lo mismo que la app Duolingo. | Not every university accepts it. It is not the same as the Duolingo app.
+Opción múltiple, frases que faltan y relacionar textos | Multiple choice, missing sentences and matching texts
+Opinión, actitud, detalle, idea principal e información concreta en una conversación. | Opinion, attitude, detail, main idea and specific information in a conversation.
+Otras gramáticas de tu carpeta | Other grammar books in your folder
+Oído, ritmo, acento y uniones. Apoya Pronunciation en Speaking y todo el Listening. | Listening, rhythm, stress and linking. Supports Pronunciation in Speaking and all of Listening.
+Pensado para la admisión universitaria. El informe trae el nivel MCER y, hasta enero de 2028, una nota comparable en la escala antigua de 0 a 120. | Designed for university admission. The report shows the CEFR level and, until January 2028, a comparable score on the old 0 to 120 scale.
+Por computadora. Cambió en enero de 2026: es más corto, Reading y Listening se adaptan a tu nivel, y la nota va de 1 a 6. | On a computer. It changed in January 2026: it is shorter, Reading and Listening adapt to your level, and scores run from 1 to 6.
+Por qué así | Why this way
+Precisión: preposiciones, palabras incontables, falsos amigos y formas verbales. Cuenta en Language y en Use of English. | Accuracy: prepositions, uncountable nouns, false friends and verb forms. It counts in Language and in Use of English.
+Predecir qué falta reduce lo que tienes que oír. Se escribe lo que suena, sin cambiarlo. | Predicting what is missing reduces what you have to hear. Write what you hear, without changing it.
+Propósito, opinión, actitud, función, acuerdo entre hablantes y detalle. | Purpose, opinion, attitude, function, agreement between speakers and detail.
+Que la forma salga completa y exacta, no que reconozcas la regla. | Whether you produce the form complete and exact, not whether you recognise the rule.
+Qué cambia al estudiar | What changes when you study
+Qué se evalúa | What is assessed
+Qué significa la nota | What the score means
+Resultado habitual en 48 horas. Se acepta para visados en Australia y Nueva Zelanda. | Results usually within 48 hours. Accepted for visas in Australia and New Zealand.
+Rápido y útil si una empresa lo pide. | Quick, and useful if a company asks for it.
+Se adapta a tu nivel | Adapts to your level
+Según tu objetivo | By goal
+Separa los phrasal verbs de los verbos con preposición al tocar una palabra marcada (apartado 6.4). | Separates phrasal verbs from prepositional verbs when you tap a marked word (section 6.4).
+Si está bien, escribe OK. Si no, escribe solo la corrección. | If it is right, write OK. If not, write only the correction.
+Si recuerdas la respuesta sin ayuda. | Whether you remember the answer without help.
+Si solo haces Listening and Reading, no demuestras que hablas ni que escribes. | If you only take Listening and Reading, you do not show that you can speak or write.
+Sin intentos | No attempts
+Sin parte propia | No separate part
+Son de otro examen. No se añadió ningún ejercicio con su formato. | They are for another exam. No exercise in its format was added.
+TOLES, después de un B2. Mide el vocabulario del derecho y no el nivel general. | TOLES, after a B2. It measures legal vocabulary, not general level.
+Te deja repartir el esfuerzo en dos fechas. | Lets you split the effort over two dates.
+Te presentas a un nivel concreto y lo apruebas o no. Cambridge y Trinity funcionan así. | You enter for a specific level and pass or fail. Cambridge and Trinity work like this.
+Tipos de examen | Types of exam
+Toca lo resaltado para ver qué significa: con puntos, phrasal verbs y verbos con preposición; con línea continua, colocaciones y expresiones. Si fallas, tendrás una pista y un segundo intento. | Tap what is highlighted to see its meaning: dotted for phrasal and prepositional verbs, solid line for collocations and expressions. If you get one wrong, you will have a hint and a second try.
+Todos hacen el mismo examen y reciben una nota. IELTS, TOEFL, PTE, TOEIC y Duolingo funcionan así, y su resultado suele valer dos años. | Everyone takes the same exam and gets a score. IELTS, TOEFL, PTE, TOEIC and Duolingo work like this, and results are usually valid for two years.
+Todos miden inglés, pero no sirven para lo mismo. Elige por lo que te van a pedir, no por cuál parece más fácil. | They all measure English, but they do not serve the same purpose. Choose by what you will be asked for, not by which looks easier.
+Tomar buenas decisiones al construir un párrafo. | Make good decisions when you build a paragraph.
+Tres textos largos y 40 preguntas, algunas de verdadero, falso o no se menciona | Three long texts and 40 questions, some of them true, false or not given
+Tu avance por habilidad | Your progress by skill
+Turno largo: comparar, describir, opinar y especular con orden. | Long turn: comparing, describing, giving opinions and speculating in an organised way.
+Un certificado que no caduque | A certificate that does not expire
+Un ensayo y otro texto, de 140 a 190 palabras cada uno | An essay and another text, 140 to 190 words each
+Describir datos en 150 palabras y un ensayo de 250 | Describe data in 150 words and write a 250-word essay
+Tareas cortas, nuevas desde 2026 | Short tasks, new since 2026
+Entrevista individual | One-to-one interview
+Apruebas desde 160 | You pass from 160
+Parte propia: Use of English, 28 puntos | Its own part: Use of English, 28 marks
+Tres niveles: Foundation, Higher y Advanced. | Three levels: Foundation, Higher and Advanced.
+Un minuto obliga a organizar el discurso. Comparar muestra más lengua que describir foto por foto. | One minute makes you organise what you say. Comparing shows more language than describing photo by photo.
+Un puesto en una empresa | A job in a company
+Un término legal mal elegido cambia el sentido del documento. Por eso se practica dentro de una frase y no en una lista. | A badly chosen legal term changes the meaning of a document. That is why you practise it in a sentence and not in a list.
+Una frase solo encaja si conecta por delante y por detrás. Comprobar los dos lados es el ejercicio. | A sentence only fits if it connects before and after. Checking both sides is the exercise.
+Una opinión sin razón se queda corta. Razón y ejemplo dan extensión y variedad a la respuesta. | An opinion without a reason falls short. A reason and an example give your answer length and range.
+Una palabra suena distinta dentro de una frase. Si solo la conoces suelta, no la reconoces al oírla. | A word sounds different inside a sentence. If you only know it on its own, you will not recognise it when you hear it.
+Una sesión de 2 horas por computadora, también el Speaking. La corrección es automática. | One 2-hour computer session, including Speaking. Marking is automatic.
+Unas 2 horas y 45 minutos. Listening y Speaking son iguales en las dos versiones; cambian Reading y Writing. El Speaking es una entrevista individual. | About 2 hours and 45 minutes. Listening and Speaking are the same in both versions; Reading and Writing differ. Speaking is a one-to-one interview.
+Uno por uno | One by one
+Usar cada término jurídico en la frase donde de verdad aparece. | Use each legal term in the kind of sentence where it really appears.
+Vocabulario jurídico y registro formal. No forma parte del B2 First. | Legal vocabulary and formal register. It is not part of B2 First.
+Vocabulario: colocaciones, preposiciones fijas, phrasal verbs, conectores y matices entre palabras parecidas. | Vocabulary: collocations, fixed prepositions, phrasal verbs, linkers and shades of meaning between similar words.
+minutos en los últimos siete días | minutes in the last seven days
+Dos familias | Two families
+Organisation: idea inicial, unidad, enlace entre frases, ejemplo y cierre. | Organisation: topic idea, unity, links between sentences, example and close.
+Elegir la regla correcta sin aviso, además de aplicarla. | Choosing the right rule without being told, as well as applying it.
+En el examen nadie anuncia el tema. Mezclar entrena esa decisión, aunque al principio falles más. | In the exam nobody announces the topic. Mixing trains that decision, even if you make more mistakes at first.
+El significado de la partícula y la posición del objeto. | The meaning of the particle and the position of the object.
+Partir de la idea y no del inglés es lo que ocurre cuando hablas. | Starting from the idea and not from the English is what happens when you speak.
+La palabra con su combinación y en la forma que pide la frase. | The word with its partner and in the form the sentence needs.
+Una oración tuya crea un recuerdo propio, más fácil de recuperar que una definición. | A sentence of your own creates a personal memory, easier to retrieve than a definition.
+Oír la diferencia entre dos sonidos y producirla de forma que se entienda. | Hearing the difference between two sounds and producing it clearly enough to be understood.
+Primero se oye y después se dice: si no distingues los sonidos, no puedes corregirte. | Hearing comes before speaking: if you cannot tell the sounds apart, you cannot correct yourself.
+Reconocer el significado de la palabra escrita. | Recognising the meaning of the written word.
+Intentar recordar antes de mirar enseña más que leer la respuesta. | Trying to remember before you look teaches more than reading the answer.
+Convertir lo que oyes en la palabra bien escrita. | Turning what you hear into a correctly spelled word.
+El inglés no se escribe como suena. Solo el dictado une las dos cosas. | English is not written as it sounds. Only dictation joins the two.
+Reconocer y recordar expresiones que no se deducen palabra por palabra. | Recognise and remember expressions you cannot work out word by word.
+Lee cada expresión dentro de su ejemplo y di cuándo la usarías. | Read each expression in its example and say when you would use it.
+Contesta a partir del español, sin volver arriba. | Answer from the Spanish, without going back up.
+Añade a tu repaso solo las que te imaginas diciendo. | Add to your review only the ones you can imagine saying.
+El significado de la expresión completa. En el B2 First aparecen en Use of English 1, Reading y Listening. | The meaning of the whole expression. In B2 First they appear in Use of English 1, Reading and Listening.
+Las opciones son del mismo tema. Así distingues la expresión, y no solo el asunto del que trata. | The options share a topic, so you have to tell the expression apart and not just the subject.
+Leer con fluidez y sacar de cada tramo unas pocas palabras útiles. | Read fluently and take a few useful words from each section.
+Prepara el vocabulario antes de leer. | Prepare the vocabulary before you read.
+Lee sin parar en cada palabra desconocida: toca solo lo que te impida seguir. | Read without stopping at every unknown word: tap only what keeps you from going on.
+Resume en dos frases y haz la práctica con lo que acabas de leer. | Summarise in two sentences and practise with what you have just read.
+Comprensión general y vocabulario en contexto. No tiene formato de examen. | General understanding and vocabulary in context. It is not in exam format.
+Ver una palabra antes, durante y después de leer da varias oportunidades de recordarla. | Seeing a word before, during and after reading gives you several chances to remember it.
+Igual que hace un mes. | Same as a month ago.
+Aún no hay datos de hace un mes para comparar. | No data from a month ago to compare yet.
+Haz un ejercicio de esta habilidad y aparecerá su línea. | Do an exercise for this skill and its line will appear.
+El círculo hueco marca dónde estabas hace un mes. | The hollow circle shows where you were a month ago.
 `;
 // Textos con números o nombres dentro. t traduce la pieza capturada.
 export const PAT=[
+[/^(faltan (\d+) puntos|falta 1 punto)$/,m=>m[2]?`${m[2]} points to go`:'1 point to go'],[/^\+(\d+) sobre la meta$/,m=>`+${m[1]} above the goal`],[/^en la meta$/,()=>'at the goal'],
+[/^(Subiste|Bajaste) (\d+) en un mes\.$/,m=>`${m[1]==='Subiste'?'Up':'Down'} ${m[2]} in a month.`],[/^(\d+) días? con estudio en( las últimas)? doce semanas$/,m=>`${m[1]} day${m[1]==1?'':'s'} studied in twelve weeks`],
+[/^El tono más intenso es tu meta diaria de (\d+) minutos\.$/,m=>`The darkest shade is your daily goal of ${m[1]} minutes.`],[/^Media de (\d) de 5 habilidades$/,m=>`Average of ${m[1]} of 5 skills`],
+[/^Tu media es (\d+) en la escala de Cambridge\. B2 empieza en 160\.$/,m=>`Your average is ${m[1]} on the Cambridge scale. B2 starts at 160.`],[/^Últimos intentos: (.+)$/,m=>`Latest attempts: ${m[1].replaceAll(' %','%')}`],
+[/^(Reading|Use of English|Writing|Listening|Speaking), últimas doce semanas: (?:de (\d+) a )?(\d+)$/,m=>`${m[1]}, last twelve weeks: ${m[2]?`from ${m[2]} to `:''}${m[3]}`],[/^(Reading|Use of English|Writing|Listening|Speaking): (\d+), (.+?)(?:\. Hace un mes, (\d+))?$/,(m,t)=>`${m[1]}: ${m[2]}, ${t(m[3])}${m[4]?`. A month ago, ${m[4]}`:''}`],
 [/^(\d+) de (\d+)$/,(m)=>`${m[1]} of ${m[2]}`],
 [/^(\d+) de (\d+) hechos$/,m=>`${m[1]} of ${m[2]} done`],
 [/^(\d+) de (\d+) sueltas$/,m=>`${m[1]} of ${m[2]} fluent`],
