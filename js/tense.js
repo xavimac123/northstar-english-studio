@@ -4,19 +4,24 @@ import {S} from './store.js';
 import {esc,btn,link} from './ui.js';
 export {TENSE,CON};
 export const byId=id=>TENSE.find(t=>t.id===id);
-const W=360,AX=70,CL=['tref','t1','t2'];
-const lab=(x,y,s,c)=>{const w=s.length*6.9/2+4,k=Math.max(w,Math.min(W-w,x));return`<text x="${k.toFixed(1)}" y="${y}" class="${c}">${esc(s)}</text>`};
-// Dibuja una línea. mini: sin textos, para la tabla general.
-export function line(o,mini){const z=mini?.5:1,W=360*z,X=v=>z*16+v*3.28*z,wave=(a,b)=>{let d=`M${a} ${AX}`,s=1;const n=Math.max(2,Math.round((b-a)/14)),h=(b-a)/n;for(let i=0;i<n;i++,s=-s)d+=`q${(h/2).toFixed(1)} ${-13*s} ${h.toFixed(1)} 0`;return d};const N=X(o.n);let g='',t='';
- for(const [k,...a] of o.m){if(k==='p'){const c=CL[a[2]];g+=`<circle cx="${X(a[0])}" cy="${AX}" r="8" class="${c}"/>`;t+=lab(X(a[0]),a[2]===1?46:104,a[1],c)}
-  if(k==='t')t+=lab(X(a[0]),104,a[1],'tref'),g+=`<path d="M${X(a[0])} ${AX-9}v22" class="tick"/>`;
-  if(k==='b'){const c=CL[a[3]];g+=`<path d="M${X(a[0])} ${AX}H${X(a[1])}" class="${c} seg3"/>`;t+=lab((X(a[0])+X(a[1]))/2,a[3]===1?46:104,a[2],c)}
-  if(k==='w'){const c=CL[a[3]];g+=`<path d="${wave(X(a[0]),X(a[1]))}" class="${c} wav"/>`;t+=lab((X(a[0])+X(a[1]))/2,a[3]===1?46:104,a[2],c)}
-  if(k==='r'){const c=CL[a[4]],n=a[2];for(let i=0;i<n;i++)g+=`<circle cx="${X(a[0]+(a[1]-a[0])*i/(n-1)).toFixed(1)}" cy="${AX}" r="6" class="${c}"/>`;t+=lab((X(a[0])+X(a[1]))/2,46,a[3],c)}
-  if(k==='l'){const x=X(a[0])+9,y=X(a[1])-3;g+=`<path d="M${x} ${AX-6}Q${(x+y)/2} ${AX-26} ${y} ${AX-7}m-8 -4l8 4l-3 -8" class="lnk"/>`}}
- return`<svg class="tl ${mini?'mini':''}" viewBox="0 ${mini?44:0} ${W} ${mini?44:122}" aria-hidden="true"><path d="M8 ${AX}H${W-10}m-7 -5l7 5l-7 5" class="ax"/><path d="M${N} ${mini?50:18}V${mini?86:84}" class="now"/>${g}${mini?'':`<text x="${Math.max(26,Math.min(W-26,N))}" y="13" class="nowt">AHORA</text>${t}<text x="8" y="119" class="end">pasado</text><text x="${W-8}" y="119" class="end r">futuro</text>`}</svg>`}
+// Se dibuja con elementos HTML: el texto conserva su tamaño en celular y PC. Posiciones en porcentaje.
+const P=v=>(3+v*.94).toFixed(2),K=['ref','a','b'];
+// Etiqueta centrada en su punto y siempre dentro del recuadro.
+const wide=(s,pad)=>Math.ceil(s.length*7.3/2+pad),tag=(v,s,c,pad=12)=>{const w=wide(s,pad);return`<span class="tg ${c}" style="left:clamp(${w}px,${P(v)}%,calc(100% - ${w}px))">${esc(s)}</span>`};
+const stem=(v,c)=>`<i class="st ${c}" style="left:${P(v)}%"></i>`,span=(a,b)=>`left:${P(a)}%;width:${((b-a)*.94).toFixed(2)}%`;
+const ARC='<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 20C18 -5 82 -5 100 18"/></svg><b></b>';
+// mini: sin textos, para la tabla general.
+export function line(o,mini){let g='',t='';const put=(v,s,c)=>{if(!mini&&s)t+=stem(v,c)+tag(v,s,c)};
+ for(const [k,...a] of o.m){
+  if(k==='p'){g+=`<i class="dot ${K[a[2]]}" style="left:${P(a[0])}%"></i>`;put(a[0],a[1],K[a[2]])}
+  if(k==='t'&&!mini){g+=`<i class="tk" style="left:${P(a[0])}%"></i>`;t+=tag(a[0],a[1],'ref',4)}
+  if(k==='b'||k==='w'){g+=`<i class="${k==='b'?'bar':'run'} ${K[a[3]]}" style="${span(a[0],a[1])}"></i>`;put((a[0]+a[1])/2,a[2],K[a[3]])}
+  if(k==='r'){for(let i=0;i<a[2];i++)g+=`<i class="dot sm ${K[a[4]]}" style="left:${P(a[0]+(a[1]-a[0])*i/(a[2]-1))}%"></i>`;if(!mini)g+=`<i class="brk ${K[a[4]]}" style="${span(a[0],a[1])}"></i>`;put((a[0]+a[1])/2,a[3],K[a[4]]+' up')}
+  if(k==='l')g+=`<i class="arc" style="${span(a[0],a[1])}">${ARC}</i>`+(mini&&a[1]!==o.n&&!o.m.some(z=>z[0]==='p'&&z[1]===a[1])?`<i class="tk" style="left:${P(a[1])}%"></i>`:'')}
+ return`<div class="tl ${mini?'mini':''}" aria-hidden="true"><i class="past" style="width:${P(o.n)}%"></i><i class="ax"></i><i class="now" style="left:${P(o.n)}%"></i>${g}${mini?'':`${t}<span class="nw" style="left:clamp(30px,${P(o.n)}%,calc(100% - 30px))">AHORA</span><span class="zn">pasado</span><span class="zn r">futuro</span>`}</div>`}
 const say=s=>btn('Oír','ssay',{v:(S.settings.acc==='uk'?'uk':'us')+'|'+s,i:'sound',c:'mini'});
-const legend=`<details class="tleg"><summary>Cómo leer las líneas</summary><ul><li><b>Punto:</b> un hecho que empieza y acaba.</li><li><b>Varios puntos:</b> algo que se repite.</li><li><b>Barra:</b> una situación que dura.</li><li><b>Onda:</b> una acción en marcha.</li><li><b>Flecha de trazos:</b> el hecho se conecta con otro momento.</li></ul></details>`;
+const LG=[['<i class="dot a"></i>','Punto:','un hecho que empieza y acaba.'],['<i class="dot sm a"></i><i class="dot sm a"></i><i class="dot sm a"></i>','Varios puntos:','algo que se repite.'],['<i class="bar a"></i>','Barra:','una situación que dura.'],['<i class="run a"></i>','Flechas:','una acción en marcha.'],['<i class="dot b"></i>','Círculo abierto:','el otro hecho de la frase.'],[`<i class="arc">${ARC}</i>`,'Arco:','el hecho se conecta con otro momento.']];
+const legend=`<details class="tleg"><summary>Cómo leer las líneas</summary><ul>${LG.map(([i,h,x])=>`<li><span class="lgi" aria-hidden="true">${i}</span><span><b>${h}</b> ${x}</span></li>`).join('')}</ul></details>`;
 // Ficha de un tiempo
 export const sheetT=t=>`<section class="card"><p class="lead">${esc(t.one)}</p><p class="tes">En español, sobre todo <b>«${esc(t.es)}»</b>.</p><div class="row">${btn('Ir a practicar','gjump',{c:'main'})}</div></section>
  <section class="card"><h2>Cómo se forma</h2><div class="ftab">${['Afirmativa','Negativa','Pregunta'].map((n,i)=>`<div><b>${n}</b><span class="pat">${esc(t.f[i][0])}</span><i lang="en">${esc(t.f[i][1])}</i></div>`).join('')}</div></section>

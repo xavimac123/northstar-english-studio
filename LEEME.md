@@ -85,7 +85,7 @@ Cada frase empieza por el oído: se escribe lo que se oye y se señala por qué 
 | --- | --- |
 | `js/content-gram.js` | `G2`: por regla, forma, cómo decidir, palabras pista, puntos, contraste con el español, truco, fuentes y dos preguntas de comprobación por punto |
 | `js/gram.js` | Relaciona cada fallo con un punto de la regla (mapa `X` para Use of English), explica qué se escribió y qué hacía falta, y guarda los puntos pendientes |
-| `js/content-tense.js` y `js/tense.js` | `TENSE`: los 12 tiempos con usos, línea de tiempo y práctica de la forma. `CON`: por qué se confunden los que se comparan. Las líneas se describen con marcas (punto, repetición, barra, onda, enlace) y se dibujan solas |
+| `js/content-tense.js` y `js/tense.js` | `TENSE`: los 12 tiempos con usos, línea de tiempo y práctica de la forma. `CON`: por qué se confunden los que se comparan. Las líneas se describen con marcas (punto, repetición, barra, en marcha, enlace) y se dibujan solas |
 
 ## Tabla de sonidos
 | Archivo | Qué hace |

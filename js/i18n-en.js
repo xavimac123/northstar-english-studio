@@ -764,9 +764,11 @@ Varios puntos: | Several dots:
 algo que se repite. | something that repeats.
 Barra: | Bar:
 una situación que dura. | a situation that lasts.
-Onda: | Wave:
+Flechas: | Arrows:
+Círculo abierto: | Open circle:
+el otro hecho de la frase. | the other event in the sentence.
 una acción en marcha. | an action in progress.
-Flecha de trazos: | Dashed arrow:
+Arco: | Arc:
 el hecho se conecta con otro momento. | the event connects with another moment.
 AHORA | NOW
 pasado | past
