@@ -113,7 +113,7 @@ spe|I'm not ___ sure about that.|so|no estoy tan seguro|Matizar una opinión.
 spe|It really ___ on the person.|depends|depende de|Gana tiempo y permite desarrollar.
 spe|That's a good ___. I hadn't thought of that.|point|buen argumento|Reaccionar a tu compañero.
 `;
-export const DECKS={dia:'Frases del día a día',phr:'Phrasal verbs',irr:'Verbos irregulares',err:'Mis errores',col:'Colocaciones',pre:'Preposiciones',art:'Artículos y cantidad',ver:'Formas verbales',con:'Conectores',fam:'Familias de palabras',wri:'Frases de Writing',spe:'Frases de Speaking',voc:'Mi vocabulario',dec:'Frases para decir'};
+export const DECKS={dia:'Frases del día a día',jur:'Inglés jurídico',phr:'Phrasal verbs',irr:'Verbos irregulares',err:'Mis errores',col:'Colocaciones',pre:'Preposiciones',art:'Artículos y cantidad',ver:'Formas verbales',con:'Conectores',fam:'Familias de palabras',wri:'Frases de Writing',spe:'Frases de Speaking',voc:'Mi vocabulario',dec:'Frases para decir'};
 const hash=s=>{let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
 export const CARDS=T.trim().split('\n').map(l=>{const [deck,front,back,es,note]=l.split('|');return{id:deck+hash(front),deck,front,back,es,note}});
 import {PHRASAL} from './content-ref.js';

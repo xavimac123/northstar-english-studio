@@ -61,6 +61,40 @@ Decidir en pareja | Deciding together
 Dar tu opinión | Giving your opinion
 Article, email, letter, review o report | Article, email, letter, review or report
 Herramientas | Tools
+Inglés jurídico | Legal English
+Contratos, demandas, cartas y protección de datos | Contracts, claims, letters and data protection
+Para ejercer: contratos, demandas, cartas y datos personales | For practice: contracts, claims, letters and personal data
+Para ejercer con clientes y documentos en inglés. Es un complemento profesional: no entra en el B2 First. | For working with clients and documents in English. It is a professional extra: it is not part of B2 First.
+Leer novelas | Read novels
+Tus libros .epub, con vocabulario, phrasal verbs y práctica | Your .epub books, with vocabulary, phrasal verbs and practice
+Tus libros, con el vocabulario preparado | Your books, with the vocabulary prepared
+Lee tus propios libros con el vocabulario preparado. Es un complemento: da soltura y palabras nuevas, pero no sustituye a las partes 5, 6 y 7. | Read your own books with the vocabulary prepared. It is an extra: it builds fluency and new words, but does not replace Parts 5, 6 and 7.
+Añade tus libros | Add your books
+Añadir otro libro | Add another book
+Elegir archivos .epub | Choose .epub files
+Leer | Read
+Sigue por aquí | Carry on here
+Quitar este libro | Remove this book
+1. Prepara | 1. Prepare
+2. Lee | 2. Read
+3. Practica | 3. Practise
+4. Resume | 4. Sum up
+Palabras de este tramo | Words in this section
+Expresiones y phrasal verbs que verás | Expressions and phrasal verbs you will meet
+Añadir todas a mi repaso | Add all to my review
+Empezar a leer | Start reading
+Escuchar todo | Listen to all
+Terminé de leer | I have finished reading
+Pasar al resumen | Go to the summary
+Cuéntalo con tus palabras | Tell it in your own words
+Siguiente tramo | Next section
+Expresiones e idioms | Expressions and idioms
+136 expresiones por tema, con ejemplo y práctica | 136 expressions by topic, with an example and practice
+Pensar y decidir | Thinking and deciding
+Emociones | Emotions
+Gestos y cuerpo | Gestures and body
+Situaciones | Situations
+Cómo ocurre algo | How something happens
 Precisión | Accuracy
 Precisión: errores típicos y párrafos | Accuracy: typical mistakes and paragraphs
 Encuentra el error y corrígelo. | Find the mistake and correct it.
@@ -1034,6 +1068,6 @@ export const PAT=[
 [/^Se te escapó una palabra$/,()=>'You missed one word'],[/^Se te escaparon (\d+) palabras$/,m=>`You missed ${m[1]} words`],
 [/^Se reduce a \/(.+)\/: dura muy poco y casi no se oye\.$/,m=>`It reduces to /${m[1]}/: very short and hardly heard.`],
 [/^Guardando para usar sin internet: (\d+) de (\d+) partes\.$/,m=>`Saving for offline use: ${m[1]} of ${m[2]} parts.`],
-[/^(\d+) pausas? de un segundo o más\.$/,m=>`${m[1]} pause${m[1]==1?'':'s'} of a second or more.`],[/^(?:La más larga duró ([\d,]+) s\. )?Hablaste el (\d+) % del tiempo\.$/,m=>`${m[1]?`The longest lasted ${m[1].replace(',','.')} s. `:''}You were speaking ${m[2]}% of the time.`],[/^Vuelta (\d)$/,m=>`Round ${m[1]}`],[/^(\d+) pausas?$/,m=>`${m[1]} pause${m[1]==1?'':'s'}`],
+[/^(\d+) pausas? de un segundo o más\.$/,m=>`${m[1]} pause${m[1]==1?'':'s'} of a second or more.`],[/^(?:La más larga duró ([\d,]+) s\. )?Hablaste el (\d+) % del tiempo\.$/,m=>`${m[1]?`The longest lasted ${m[1].replace(',','.')} s. `:''}You were speaking ${m[2]}% of the time.`],[/^Vuelta (\d)$/,m=>`Round ${m[1]}`],[/^(\d+) de (\d+) tramos leídos$/,m=>`${m[1]} of ${m[2]} sections read`],[/^Tramo (\d+) de (\d+)\. (\d+) palabras\.$/,m=>`Section ${m[1]} of ${m[2]}. ${m[3]} words.`],[/^(\d+) expresiones$/,m=>`${m[1]} expressions`],[/^(\d+) pausas?$/,m=>`${m[1]} pause${m[1]==1?'':'s'}`],
 [/^(\d+) fallos?$/,m=>`${m[1]} mistake${m[1]==1?'':'s'}`],[/^(.+), nivel (..)$/,(m,t)=>`${t(m[1])}, level ${m[2]}`],
 [/^(Domingo|Lunes|Martes|Miércoles|Jueves|Viernes|Sábado), (\d+) de (\w+)$/i,(m,t)=>{const M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' ').indexOf(m[3]);return M<0?null:`${t(m[1][0].toUpperCase()+m[1].slice(1))}, ${m[2]} ${'January February March April May June July August September October November December'.split(' ')[M]}`}]];

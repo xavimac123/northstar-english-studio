@@ -277,3 +277,10 @@ form.split[data-tab=t]>.qs,form.split[data-tab=t]>.fin{display:none!important}fo
 .bnd{margin-top:4px;max-width:62ch}.bnd summary{font-size:14.5px;cursor:pointer;color:var(--mute)}.bnd dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}.bnd dt{font-weight:700}.bnd dd{margin:0}.src td{vertical-align:top;padding:10px 12px 10px 0}.q mark{background:var(--badb);color:inherit;border-radius:4px;padding:1px 4px}
 /* El texto fijo no debe tapar el botón de corregir al llegar al final */
 @media(min-width:981px){form.split>.text{margin-bottom:80px}form.split.p6>.text{position:static;margin-bottom:0}form.split>.fin{position:relative;z-index:1}}
+
+/* Lectura de novelas */
+.rst{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.rst .btn.on{border-color:var(--w);background:var(--soft)}#rb>h2{margin:26px 0 8px}#rb>.row{margin-top:18px}.rst{margin-top:6px}
+.novel{font-size:19px;padding:26px 30px}.novel p{max-width:68ch}.novel .phv{font-weight:inherit}.novel .phv.e{color:var(--l)}.rau{margin:0 0 4px}
+.rch{display:flex;gap:8px 16px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:11px 0;border-top:1px solid var(--line)}.rch:first-child{border:0}.rtr{display:flex;gap:6px;flex-wrap:wrap}.rtr a{min-width:44px;min-height:44px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:10px;text-decoration:none;color:inherit}.rtr a.ok{background:var(--okb);border-color:var(--ok)}
+button.phv{background:none;border:0;padding:0;font:inherit;font-weight:700}
+@media(max-width:760px){.novel{padding:18px 16px}.rst{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.rst .btn{padding:8px 2px;font-size:14px}}

@@ -102,5 +102,15 @@ Cada frase empieza por el oído: se escribe lo que se oye y se señala por qué 
 
 Los libros son del dueño y tienen derechos: no subas sus PDF ni copies sus frases o ejercicios a este repositorio, que es público.
 
+## Complementos: novelas, expresiones e inglés jurídico
+| Archivo | Qué hace |
+| --- | --- |
+| `js/reader.js` | `#/leer`: abre un `.epub` en el equipo, lo parte en tramos, elige vocabulario, marca expresiones y arma la práctica |
+| `js/content-expr.js` | `EXPR` (expresiones e idioms, con el patrón que las encuentra) y `NARR` (phrasal verbs de narración) |
+| `js/content-law.js`, `js/law.js` | Inglés jurídico (`#/juridico`) y páginas de expresiones (`#/expresiones`) |
+| `js/content-src.js` | Unidad de los libros «in Use» donde se amplía cada expresión |
+
+El texto de los libros se guarda en IndexedDB (`book-…`) y nunca se sube. En `S.books` solo van título, capítulos, avance y resúmenes. No subas archivos `.epub` a este repositorio.
+
 ## Idioma de los menús
 `js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.

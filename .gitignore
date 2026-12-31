@@ -5,3 +5,5 @@ android/
 google-services.json
 *.keystore
 *.jks
+*.epub
+*.pdf
