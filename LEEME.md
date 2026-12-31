@@ -110,7 +110,7 @@ Los libros son del dueño y tienen derechos: no subas sus PDF ni copies sus fras
 | `js/content-law.js`, `js/law.js` | Inglés jurídico (`#/juridico`) y páginas de expresiones (`#/expresiones`) |
 | `js/content-src.js` | Unidad de los libros «in Use» donde se amplía cada expresión |
 
-El texto de los libros se guarda en IndexedDB (`book-…`) y nunca se sube. En `S.books` solo van título, capítulos, avance y resúmenes. No subas archivos `.epub` a este repositorio.
+El texto de los libros se guarda en IndexedDB (`book-…`) y, con la sesión iniciada, comprimido en la cuenta privada del dueño (`users/{uid}/m/book-…`). Sube y baja solo, después de cada sincronización. En `S.books` van título, capítulos, avance, resúmenes y la marca `nube`. No subas archivos `.epub` a este repositorio.
 
 ## Idioma de los menús
 `js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.

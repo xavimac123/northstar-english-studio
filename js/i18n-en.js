@@ -61,6 +61,9 @@ Decidir en pareja | Deciding together
 Dar tu opinión | Giving your opinion
 Article, email, letter, review o report | Article, email, letter, review or report
 Herramientas | Tools
+Guardado en tu cuenta | Saved in your account
+Solo en este dispositivo | Only on this device
+Pendiente de guardar en tu cuenta | Waiting to be saved in your account
 Inglés jurídico | Legal English
 Contratos, demandas, cartas y protección de datos | Contracts, claims, letters and data protection
 Para ejercer: contratos, demandas, cartas y datos personales | For practice: contracts, claims, letters and personal data

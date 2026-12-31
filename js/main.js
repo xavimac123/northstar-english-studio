@@ -77,7 +77,8 @@ window.speechSynthesis?.addEventListener?.('voiceschanged',()=>{if(location.hash
 if(K&&!location.hash&&S.settings.space==='kids')history.replaceState(0,'','#/k');
 applyTheme();H.applyText();render();
 // Tras sincronizar se redibuja la pantalla, salvo que haya un ejercicio o un texto a medias.
-CL.init({redraw(force){if(force||!$('#ex,textarea,.rst,.flash,.mockbar,.live,#kid')&&!/INPUT|SELECT/.test(document.activeElement?.tagName||''))render(1)}});
+RD.onCloud(()=>{if(/^#\/leer/.test(location.hash)&&!$('.rst,#ex,textarea'))render(1)});
+CL.init({synced:RD.cloud,redraw(force){if(force||!$('#ex,textarea,.rst,.flash,.mockbar,.live,#kid')&&!/INPUT|SELECT/.test(document.activeElement?.tagName||''))render(1)}});
 native?.start?.({ads:EDITION.ads,back(){const h=location.hash;if(!h||h==='#/')return false;history.back();return true}});
 media.get('file').then(h=>{if(h){fh=h;fsay('Vinculado a '+h.name);fsync()}}).catch(()=>{});
 navigator.storage?.persist?.();
