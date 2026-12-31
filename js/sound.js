@@ -19,7 +19,7 @@ export function card(id){const x=by(id);if(!x){const s=id==='ɚ'?SIGN['ɚ']:SIGN
  <div class="row" lang="en">${[0,1,2].map(i=>word(x,i)).join('')}</div><div class="row">${slow(x)}</div>
  <h3>Cómo se hace</h3><p>${esc(x[5])}</p>${x[3]==='c'||us?place(x):''}<h3>Desde el español</h3><p>${esc(x[6])}</p>${VMAP[id]?map(id)+'<p class="fine">En gris, las cinco vocales del español. Las posiciones son aproximadas.</p>':''}
  <h3>Cómo se suele escribir</h3><p class="gra" lang="en">${x[7].map(g=>`<span>${g}</span>`).join('')}</p>
- ${c?`<h3>No lo confundas</h3><div class="row"><span lang="en" class="cf">${btn(c[1],'ssay',{v:a+'|'+c[1],i:'sound'})}${btn(c[2],'ssay',{v:a+'|'+c[2],i:'sound'})}</span>${c[0]?btn(`Ver /${sym(by(c[0]))}/`,'snd',{v:c[0]}):''}</div><p class="fine">Estas dos suenan con la voz de tu dispositivo.</p>`:''}${x[9]?link('Entrenar este sonido','#/sonidos/'+x[9],'btn main'):''}</div>`}
+ ${c?`<h3>No lo confundas</h3><div class="row"><span lang="en" class="cf">${btn(c[1],'ssay',{v:a+'|'+c[1],i:'sound'})}${btn(c[2],'ssay',{v:a+'|'+c[2],i:'sound'})}</span>${c[0]?btn(`Ver /${sym(by(c[0]))}/`,'snd',{v:c[0]}):''}</div>`:''}${x[9]?link('Entrenar este sonido','#/sonidos/'+x[9],'btn main'):''}</div>`}
 const G=(h,p,l)=>`<h2>${h}</h2>${p?`<p>${p}</p>`:''}<div class="sgrid">${l.map(cell).join('')}</div>`,ids=s=>s.split(' ').map(by);
 const PAIRS='p b t d k g tʃ dʒ f v θ ð s z ʃ ʒ'.split(' ');
 export const chart=()=>`<div class="schart">${seg('sacc',[['us','Estados Unidos'],['uk','Reino Unido']],A(),'aria-label="Acento"')}

@@ -1,5 +1,6 @@
 import {S,load,save,setting,merge,decode,replace,onSave,canSave,iso,media,all} from './store.js';
-import {$,$$,esc,icon,btn,link,toast,ask,download,seg,speak} from './ui.js';
+import {$,$$,esc,icon,btn,link,toast,ask,download,seg,speak,accent} from './ui.js';
+import {load as loadVoices} from './bank.js';
 import * as A from './adult.js';
 import {EDITION} from './config.js';
 import {native} from './native.js';
@@ -39,7 +40,7 @@ function render(keep){LX.closeDict();A.stopAll();L.stop();DK.stop();SY.stop();RD
 const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 function settings(){const s=S.settings,vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return `<header class="ph"><h1>Ajustes y copias</h1></header>${CL.settingsCard()}<div class="two"><section class="card"><h2>Mi examen</h2><label class="f">Fecha del B2 First<input type="date" data-set="exam" value="${s.exam}"></label><p class="fine">¿Aún sin fecha? <a href="https://www.cambridgeenglish.org/exams-and-tests/first/exam-dates/" target="_blank" rel="noopener">Mira las fechas de 2027</a> y confirma con el centro. Una fecha real es lo que convierte el estudio en un plan.</p>
  <label class="f">Minutos por día<select data-set="minutes">${[15,30,45,60].map(n=>`<option ${n==s.minutes?'selected':''}>${n}</option>`).join('')}</select></label><label class="f">Tarjetas nuevas por día<select data-set="newCards">${[4,8,12,16].map(n=>`<option ${n==s.newCards?'selected':''}>${n}</option>`).join('')}</select></label>
- <label class="f">Voz de las tarjetas<select data-set="voice"><option value="">Automática, británica si existe</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===s.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>${btn('Probar voz','testv',{i:'sound'})}</section>
+ <fieldset class="f"><legend>Acento de palabras y frases</legend>${seg("acc",[["us","Estados Unidos"],["uk","Reino Unido"]],accent())}</fieldset><label class="f">Voz de respaldo<select data-set="voice"><option value="">Automática, según el acento</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===s.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label><p class="fine">El respaldo solo habla cuando una palabra o frase no está grabada en la app.</p>${btn('Probar voz','testv',{i:'sound'})}</section>
  <section class="card"><h2>Mi semana</h2>${[1,2,3,4,5,6,0].map(d=>`<label class="f line2">${DAYS[d]}<select data-week="${d}">${Object.entries(A.SK).map(([k,v])=>`<option value="${k}" ${s.week[d]===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>`).join('')}</section></div>
  <div class="two"><section class="card"><h2>Copia de seguridad</h2><p>Tus datos viven en este navegador. Guarda una copia cada semana.</p><div class="row">${btn('Guardar copia','export',{c:'main'})}${btn('Copia con fotos','exportp')}</div>
  <h3>Pasar datos entre el celular y la computadora</h3><p>Guarda la copia en uno y ábrela en el otro. Los registros se combinan solos: en cada uno se conserva el cambio más reciente.</p><label class="btn">Abrir una copia<input type="file" id="imp" accept=".json,application/json" hidden></label><p class="fine">También acepta copias de la versión anterior de Northstar.</p>
@@ -60,14 +61,14 @@ let quiet=0;const replaceQuiet=m=>{quiet=1;replace(m);quiet=0};
 onSave(()=>{if(fh&&!quiet){clearTimeout(ft);ft=setTimeout(fsync,2500)}});
 const acts={idioma(){I18.set(I18.lang()==='en'?'es':'en')},tema(){const d=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(d);const r=$(`[name=theme][value=${d}]`);if(r)r.checked=true},adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.actions,...L.actions,...VB.actions,...DK.actions,...H.actions,...D.actions,...LX.actions,...SY.actions,...GM.actions,...SN.actions,...RD.actions,...LW.actions,
  addw(v){A.actions.addw(v);if($('#wl'))L.paintWords()},
- testv(){speak('It was so cold that we decided to stay at home.',S.settings.voice)},
+ testv(){speak('What I like most about it is the peace and quiet.',S.settings.voice)},
  async export(){await send(`northstar-${iso()}.json`,JSON.stringify(S))},
  async exportp(){const p={};for(const c of all('classes'))for(const k of c.photos||[]){const b=await media.get(k).catch(()=>0);if(b)p[k]=await b64(b)}await send(`northstar-fotos-${iso()}.json`,JSON.stringify({...S,photos:p}))},
  async fnew(){try{fh=await showSaveFilePicker({suggestedName:'northstar.json',types:[{accept:{'application/json':['.json']}}]});await media.set('file',fh);fsync(1)}catch{}},
  async fopen(){try{[fh]=await showOpenFilePicker({types:[{accept:{'application/json':['.json']}}]});await media.set('file',fh);await fsync(1);render(1)}catch{}},
  async foff(){fh=null;await media.del('file');fsay('Sin archivo vinculado.')},
  async install(){installEv?.prompt();installEv=null},
- async offline(){const o=$('#ofl'),l=[...Object.keys(TIMES),'l2','l4','l2b','l4b','sm-1','sm-2','sm-3','sm-4',...Array.from({length:16},(_,i)=>'l1-'+(i+1)),...Array.from({length:10},(_,i)=>'l3-'+(i+1))].map(x=>`audio/${x}.mp3`);let n=0;const X=[...l,'data/words.json','data/dict.json',...await LX.allFiles().catch(()=>['data/d1/index.json'])];for(const u of X){try{const r=await fetch(u);if(!r.ok)throw 0;await r.blob();n++}catch{}o.textContent=`${n} de ${X.length} archivos`}o.textContent=n===X.length?'Listo: ya puedes usar todo sin conexión.':'Faltaron archivos. Revisa la conexión e inténtalo otra vez.'}};
+ async offline(){const o=$('#ofl'),l=[...Object.keys(TIMES),'l2','l4','l2b','l4b','sm-1','sm-2','sm-3','sm-4',...Array.from({length:16},(_,i)=>'l1-'+(i+1)),...Array.from({length:10},(_,i)=>'l3-'+(i+1))].map(x=>`audio/${x}.mp3`);let n=0;const X=[...l,'data/words.json','data/dict.json',...await LX.allFiles().catch(()=>['data/d1/index.json'])];for(const u of X){try{const r=await fetch(u);if(!r.ok)throw 0;await r.blob();n++}catch{}o.textContent=`${n} de ${X.length} archivos`}o.textContent=n===X.length?'Listo: ya puedes usar todo sin conexión. Las palabras sueltas se guardan la primera vez que las oyes.':'Faltaron archivos. Revisa la conexión e inténtalo otra vez.'}};
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();if(await acts[b.dataset.a]?.(b.dataset.v,b)===1)render(1)});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id==='ex')return A.submit(f);if(SN.forms(f)||LX.forms_(f)||SY.forms(f)||GM.form(f))return;if(DK.forms(f))return;if(A.forms(f)===1||K?.forms(f)===1)render(1)});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='txt')A.saveText();if(t.id==='txt2')A.saveText2(t);L.input(t);RD.input(t);LX.input(t);A.searchMine(t);VB.input(t);DK.input(t)});
@@ -90,3 +91,4 @@ if(!native&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
  // Una versión nueva se aplica sola: en cuanto cambies de pantalla, sin cortar un ejercicio a medias.
  const sw=navigator.serviceWorker;let had=!!sw.controller,stale=0;sw.addEventListener('controllerchange',()=>{if(had)stale=1;had=true});addEventListener('hashchange',()=>{if(stale){stale=0;location.reload()}});
  sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
+setTimeout(loadVoices,1500);

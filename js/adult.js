@@ -16,6 +16,9 @@ import * as T from './results.js';
 import {loadDict} from './dict.js';
 import * as E from './errors.js';
 import * as PN from './panel.js';
+import * as SY from './say.js';
+import {MODEL} from './content-model.js';
+import {hush} from './bank.js';
 
 export const SK={uoe:['Use of English','g'],reading:['Reading','r'],listening:['Listening','l'],writing:['Writing','w'],speaking:['Speaking','s'],test:['Evaluación','g'],rest:['Descanso','g']};
 const PART={1:'Multiple-choice cloze',2:'Open cloze',3:'Word formation',4:'Key word transformations'};
@@ -197,6 +200,7 @@ export function vWrite(id){const t=WRITING.find(x=>x.id===id);if(!t)return vWrit
  <section class="card"><h2>Segunda versión</h2><p>Reescribe el texto entero con la corrección delante, sin copiarla.</p><ul class="checks">${checks().map(x=>`<li><label class="ck"><input type="checkbox"><span>${x}</span></label></li>`).join('')}</ul><textarea id="txt2" data-task="${id}" rows="${w.text2||w.done?14:5}" spellcheck="false" lang="en" aria-label="Segunda versión" placeholder="Second draft…">${esc(w.text2||'')}</textarea></section></div>
  <div class="side"><section class="card"><h2>Plan</h2><ol>${g.plan.map(x=>`<li>${x}</li>`).join('')}</ol><p><b>Registro.</b> ${g.reg}</p></section><section class="card"><h2>Frases útiles</h2><p>Toca una para insertarla.</p><div class="phr" lang="en">${g.lang.map(x=>`<button class="chip" data-a="ins" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></section>
  <details class="card"><summary>Ver un texto modelo</summary><p class="hint">Léelo después de escribir el tuyo. El tema puede ser otro.</p><div class="model" lang="en">${paras(g.model.replace(/\n\n/g,'\n'),H.marker('w-'+t.type))}</div></details></div></div>`}
+const ear2=(t,l='Escuchar')=>`<span class="ears"><button type="button" class="ear sm" data-a="say" data-v="${esc(t)}" aria-label="${l}: ${esc(t)}">${icon('sound')}</button><button type="button" class="slow" data-a="sayslow" data-v="${esc(t)}" lang="es">Lento</button></span>`,hearq=t=>ear2(t,'Escucha la pregunta');
 const checks=()=>{const e=all('custom').filter(c=>c.deck==='err'&&c.back).sort((a,b)=>b.u-a.u).slice(0,4).map(c=>`<span lang="en">${esc(c.back)}</span>${c.note?`. ${esc(c.note)}`:''}`);return[...e.length?['Revisé si repetí alguno de mis últimos errores: '+e.map(x=>`<br>${x}`).join('')]:[],'Contesté todos los puntos de la tarea, incluida mi idea propia.','Cada verbo tiene el tiempo correcto y la <i>s</i> de tercera persona.','Cambié tres palabras simples por otras más precisas.','Cada párrafo tiene una sola idea y conecta con el anterior.']};
 export function saveText2(t){const o=all('writings').find(x=>x.task===t.dataset.task);put('writings',o?.id||uid(),{task:t.dataset.task,text2:t.value,date:iso()})}
 export function wcount(){const t=$('#txt');if(!t)return;const n=(t.value.trim().match(/\S+/g)||[]).length,ok=n>=140&&n<=190;$('#wc').innerHTML=`${bar(n/190*100,ok?'ok':n>190?'over':'')}<span><b>${n}</b> palabras${n<140?`, faltan ${140-n}`:ok?', extensión correcta':`, sobran ${n-190}`}</span>`}
@@ -206,14 +210,14 @@ export function saveText(){const t=$('#txt');if(!t)return;const o=all('writings'
 let rec=null,sp={part:1,i:0};
 const secs={1:30,2:60,3:180,4:60},LAPS=[120,90,60],lim=()=>sp.lap>=0&&sp.part===4?LAPS[sp.lap]:secs[sp.part];
 export function vSpeak(p){p=+p||1;if(sp.part!==p)sp={part:p,i:0};started=Date.now();const D=SPEAKING;let task,n;
- if(p===1){n=D.p1.length;if(sp.i===0&&!sp.moved)sp.i=Math.floor(Date.now()/864e5)%n;task=`<p class="ask">${esc(D.p1[sp.i%n])}</p>`}
- if(p===2){n=D.p2.length;const x=D.p2[sp.i%n];task=`<p>${esc(x.t)}</p><p class="ask">${esc(x.q)}</p><div class="pics">${SCENES[x.a]()}${SCENES[x.b]()}</div><p><b>Pregunta breve para tu compañero:</b> ${esc(x.f)}</p>`}
- if(p===3){n=D.p3.length;const x=D.p3[sp.i%n];task=`<p>${esc(x.t)}</p><div class="mind"><p class="ask">${esc(x.q)}</p>${x.i.map(y=>`<span>${esc(y)}</span>`).join('')}</div><p>Discutan todas las ideas durante dos minutos. Después: <b>${esc(x.d)}</b></p>`}
- if(p===4){const l=D.p4.flat();n=l.length;task=`<p class="ask">${esc(l[sp.i%n])}</p>`}
+ if(p===1){n=D.p1.length;if(sp.i===0&&!sp.moved)sp.i=Math.floor(Date.now()/864e5)%n;task=`<p class="ask">${esc(D.p1[sp.i%n])}</p>${hearq(D.p1[sp.i%n])}`}
+ if(p===2){n=D.p2.length;const x=D.p2[sp.i%n];task=`<p>${esc(x.t)}</p><p class="ask">${esc(x.q)}</p>${hearq(x.q)}<div class="pics">${SCENES[x.a]()}${SCENES[x.b]()}</div><p><b>Pregunta breve para tu compañero:</b> ${esc(x.f)}</p>`}
+ if(p===3){n=D.p3.length;const x=D.p3[sp.i%n];task=`<p>${esc(x.t)}</p><div class="mind"><p class="ask">${esc(x.q)}</p>${hearq(x.q)}${x.i.map(y=>`<span>${esc(y)}</span>`).join('')}</div><p>Discutan todas las ideas durante dos minutos. Después: <b>${esc(x.d)}</b></p>`}
+ if(p===4){const l=D.p4.flat();n=l.length;task=`<p class="ask">${esc(l[sp.i%n])}</p>${hearq(l[sp.i%n])}`}
  sp.n=n;const key=`${p}-${sp.i%n}`,ts=all('talks').filter(t=>t.part===p).sort((a,b)=>b.u-a.u);
  return head(`Speaking, parte ${p}`,{1:'Responde con dos o tres frases y una razón.',2:'Habla un minuto sin parar: compara las fotos y responde la pregunta. No las describas una por una.',3:'Practícala con otra persona o haz las dos voces. Lo que se evalúa es la interacción.',4:'Da tu opinión, justifícala y añade un ejemplo.'}[p],'#/practicar')+H.tools('s'+p,'',{mode:0})+`<div class="split" style="--k:var(--s)"><div><section class="card" lang="en">${task}</section>
  <section class="card rec"><div class="clock" id="clock">${mmss(lim())}</div><ol class="phases">${PHASE[p].map(([s,t])=>`<li data-at="${Math.round(s*lim()/secs[p])}"><small>${mmss(Math.round(s*lim()/secs[p]))}</small> ${esc(t)}</li>`).join('')}</ol><div class="row">${btn('Grabar','rec',{c:'main big',i:'s',v:key})}${('webkitSpeechRecognition' in window)?btn('Hablar y transcribir','stt',{v:key}):''}${btn('Otra pregunta','nextq')}</div>${p===4?`<div class="laps">${sp.lap>=0?`<p><b>Vuelta ${sp.lap+1} de 3: ${LAPS[sp.lap]} segundos.</b> ${['Di todo lo que se te ocurra, con ejemplos.','Las mismas ideas, con menos pausas.','Solo lo esencial, sin correr.'][sp.lap]}</p>${btn('Dejar las vueltas','lapoff')}`:`<p><b>Tres vueltas.</b> Responde lo mismo en 120, 90 y 60 segundos. Después, una pregunta nueva para comprobar si la soltura se mantiene.</p>${btn('Hacer tres vueltas','lapon')}`}</div>`:''}<div id="recout" aria-live="polite"></div></section></div>
- <div class="side"><section class="card"><h2>Frases que suman</h2>${D.lang[p].map(([h,l])=>`<h3>${h}</h3><ul lang="en">${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</section>
+ <div class="side"><section class="card"><h2>Frases que suman</h2><p>Oye cada comienzo dentro de una frase completa y repítela. Después, termínala con tu idea.</p>${SY.accSeg()}${D.lang[p].map(([h,l])=>`<h3>${h}</h3><ul class="addl" lang="en">${l.map(x=>{const m=MODEL[x];return `<li><b>${esc(x)}</b>${m?`<span>${m===x?'':esc(m)}</span>${ear2(m)}`:''}</li>`}).join('')}</ul>`).join('')}</section>
  ${model(p)}<section class="card"><h2>Tus grabaciones</h2>${ts.length?ts.slice(0,8).map(t=>`<div class="talk"><b>${fmt(t.date)}</b><small>${t.sec} s${t.avg!=null?`, ${t.avg} de 5`:''}</small><div class="row">${t.audio?btn('Oír','playt',{v:t.id}):''}<button class="x" data-a="delt" data-v="${t.id}" aria-label="Eliminar grabación">×</button></div></div>`).join(''):'<p>Graba hoy y compárate dentro de un mes. Se guardan solo en este dispositivo.</p>'}</section></div></div>`}
 const mmss=s=>`${Math.floor(Math.abs(s)/60)}:${String(Math.abs(s)%60).padStart(2,'0')}`;
 function clock(from,end){clearInterval(timer);let t=0;const c=$('#clock');timer=setInterval(()=>{t++;if(!c.isConnected){clearInterval(timer);rec?.stop?.();return}c.textContent=t<=from?mmss(from-t):'+'+mmss(t-from);c.classList.toggle('over',t>=from);tick=t;phase(t);if(t===from)toast('Tiempo cumplido. Termina la idea.');if(t>=from*2)end()},1000);tick=0;phase(0)}
@@ -252,7 +256,7 @@ export const actions={
  reveal(){sess.open=1;$('#main').innerHTML=cardView();const a=sess.q[0]?.au?.split('|');if(a)playSeg(a[0],+a[1])},
  mpage(v){mp=Math.max(0,mp+ +v);$('#ml').innerHTML=mineList()},
  grade(v){const c=sess.q.shift();if(!sess.free||+v===0)grade(c.id,+v);sess.n++;sess.seen.add(c.id);if(+v===0){const k=E.isErr(c)?E.diag(c).a:c.deck;sess.bad[k]=(sess.bad[k]||0)+1}sess.open=0;if(+v===0)sess.q.splice(Math.min(4,sess.q.length),0,c);$('#main').innerHTML=cardView()},
- say(v){speak(v,S.settings.voice)},
+ say(v){speak(v,S.settings.voice)},sayslow(v){speak(v,S.settings.voice,.55)},
  async delcard(v){if(await ask('¿Eliminar esta tarjeta?')){drop('custom',v);return 1}},
  anki(){download('northstar-anki.txt',all('custom').map(c=>[c.front,c.back+(c.note?'<br>'+c.note:'')].map(x=>x.replace(/[\t\n]/g,' ')).join('\t')).join('\n'),'text/plain')},
  ins(v){const t=$('#txt');t.setRangeText(v.replace('…','')+' ',t.selectionStart,t.selectionEnd,'end');t.focus();saveText()},
@@ -279,4 +283,4 @@ export function forms(f){const d=new FormData(f);
   if(f.id==='wscore'){const o=all('writings').find(x=>x.task===f.dataset.task);if(!o?.text){toast('Escribe tu texto primero');return}put('writings',o.id,{m:n,done:1});put('scores','w'+o.id,{date:iso(),kind:'Autoevaluación',w:sum*2});logTime(spent(),'writing')}
   else{put('talks',f.dataset.id,{m:n,avg:Math.round((sum*2+n[4]*2)/12*10)/10});put('scores','t'+f.dataset.id,{date:iso(),kind:'Autoevaluación',s:sum*2+n[4]*2})}toast('Puntuación guardada');return 1}
  if(f.id==='score'){const o={date:d.get('date'),kind:'Simulacro'};let n=0;for(const k in SCALE){const v=d.get(k);if(v!==''){o[k]=Number(v);n++}}if(!n){toast('Escribe al menos una puntuación');return}put('scores',uid(),o);toast('Simulacro guardado');return 1}}
-export const stopAll=()=>{rec?.stop?.();clearInterval(timer);window.speechSynthesis?.cancel()};
+export const stopAll=()=>{hush();rec?.stop?.();clearInterval(timer);window.speechSynthesis?.cancel()};

@@ -175,8 +175,23 @@ Mira las fechas de 2027 | See the 2027 dates
 y confirma con el centro. Una fecha real es lo que convierte el estudio en un plan. | and confirm with your centre. A real date turns study into a plan.
 Minutos por día | Minutes a day
 Tarjetas nuevas por día | New cards a day
-Voz de las tarjetas | Card voice
-Automática, británica si existe | Automatic, British if available
+Voz de respaldo | Backup voice
+Acento de palabras y frases | Accent for words and phrases
+El respaldo solo habla cuando una palabra o frase no está grabada en la app. | The backup only speaks when a word or phrase is not recorded in the app.
+Voces de personas | Real people
+De Wikimedia Commons. Al abrir la ficha, la palabra se consulta en Wikcionario. | From Wikimedia Commons. When you open an entry, the word is looked up in Wiktionary.
+No se pudo cargar esta grabación | This recording could not be loaded
+Buscando grabaciones de personas… | Looking for recordings by real people…
+No hay grabaciones de personas para esta entrada. | There are no recordings by real people for this entry.
+Sin conexión no se pueden buscar grabaciones de personas. | Recordings by real people need a connection.
+Voluntario | Volunteer
+Canadá | Canada
+Irlanda | Ireland
+Nueva Zelanda | New Zealand
+Sudáfrica | South Africa
+Escucha la pregunta | Listen to the question
+Oye cada comienzo dentro de una frase completa y repítela. Después, termínala con tu idea. | Listen to each opening inside a full sentence and repeat it. Then finish it with your own idea.
+Automática, según el acento | Automatic, following the accent
 Probar voz | Test voice
 Mi semana | My week
 Copia de seguridad | Backup
@@ -282,7 +297,7 @@ Repite cada tramo tres veces antes de pasar al siguiente. | Repeat each chunk th
 Con audífonos te oirás mejor. | You will hear yourself better with headphones.
 Cambia una parte y después dila sin mirar, dentro de una situación. | Change one part, then say it without looking, in a situation.
 Cambia una parte | Change one part
-Dilas seguidas y añade una tuya. Aquí suena la voz de tu dispositivo. | Say them one after another and add your own. This is your device's voice.
+Dilas seguidas y añade una tuya. | Say them one after another and add your own.
 En una situación | In a situation
 ¿Cómo te salió? | How did it go?
 Me trabé | I got stuck
@@ -795,7 +810,6 @@ Lento y alargado | Slow and stretched
 Desde el español | Coming from Spanish
 Cómo se suele escribir | Usual spellings
 No lo confundas | Do not confuse it
-Estas dos suenan con la voz de tu dispositivo. | These two use your device's voice.
 Entrenar este sonido | Train this sound
 Toca el sonido que no tengas claro. | Tap the sound you are unsure about.
 Ver toda la tabla | See the whole chart

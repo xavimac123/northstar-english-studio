@@ -1,5 +1,7 @@
 import {TIMES} from './times.js';
 import {native} from './native.js';
+import {S} from './store.js';
+import {bank,hush} from './bank.js';
 export const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 export const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const fmt=(s,o={day:'numeric',month:'long'})=>new Date(s+'T12:00').toLocaleDateString('es',o);
@@ -19,5 +21,8 @@ export const norm=s=>String(s).toLowerCase().trim().replace(/[’‘`]/g,"'").re
 export const shuffle=(a,seed)=>{a=[...a];let s=seed||Math.random()*1e9|0;for(let i=a.length-1;i>0;i--){s=(s*1103515245+12345)&0x7fffffff;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 // Fragmentos de un mismo archivo de audio
 let pl=null;
-export function playSeg(f,i,j,rate=1,retry=0){let t=TIMES[f]?.[i];if(t&&j)t=[t[0],TIMES[f][j][1]];if(!t){toast('Este audio aún no está disponible');return}if(!pl||pl.f!==f){pl?.pause();pl=new Audio(`audio/${f}.mp3`);pl.f=f}const a=pl;clearTimeout(a.t);a.pause();a.currentTime=t[0];a.playbackRate=rate;a.play().then(()=>{a.t=setTimeout(()=>a.pause(),(t[1]-t[0])*1000/rate+140)}).catch(e=>{if(e.name!=='AbortError'){if(pl===a)pl=null;if(!retry&&navigator.onLine!==false&&e.name!=='NotAllowedError')return playSeg(f,i,j,rate,1);toast(navigator.onLine===false?'Sin conexión: este audio aún no está descargado':'No se pudo cargar el audio. Cierra la app y ábrela otra vez')}})}
-export function speak(t,pref,rate=.92){if(native?.speak)return native.speak(t.replace(/_+/g,'…'),rate);const s=window.speechSynthesis;if(!s){toast('Este navegador no tiene voz en inglés');return}s.cancel();const vs=s.getVoices().filter(v=>/^en/i.test(v.lang)),u=new SpeechSynthesisUtterance(t.replace(/_+/g,'…'));u.voice=vs.find(v=>v.voiceURI===pref)||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs[0]||null;u.lang=u.voice?.lang||'en-GB';u.rate=rate;s.speak(u)}
+export function playSeg(f,i,j,rate=1,retry=0){hush();let t=TIMES[f]?.[i];if(t&&j)t=[t[0],TIMES[f][j][1]];if(!t){toast('Este audio aún no está disponible');return}if(!pl||pl.f!==f){pl?.pause();pl=new Audio(`audio/${f}.mp3`);pl.f=f}const a=pl;clearTimeout(a.t);a.pause();a.currentTime=t[0];a.playbackRate=rate;a.play().then(()=>{a.t=setTimeout(()=>a.pause(),(t[1]-t[0])*1000/rate+140)}).catch(e=>{if(e.name!=='AbortError'){if(pl===a)pl=null;if(!retry&&navigator.onLine!==false&&e.name!=='NotAllowedError')return playSeg(f,i,j,rate,1);toast(navigator.onLine===false?'Sin conexión: este audio aún no está descargado':'No se pudo cargar el audio. Cierra la app y ábrela otra vez')}})}
+export const accent=()=>S.settings.acc==='uk'?'uk':'us';
+// Primero la voz grabada de la app; si esa frase no está, la del dispositivo.
+export async function speak(t,pref,rate=.92,acc=accent()){window.speechSynthesis?.cancel();if(await bank(t,acc,rate<.75))return;device(t,pref,rate,acc)}
+function device(t,pref,rate,acc){if(native?.speak)return native.speak(t.replace(/_+/g,'…'),rate);const s=window.speechSynthesis;if(!s){toast('Este navegador no tiene voz en inglés');return}s.cancel();const vs=s.getVoices().filter(v=>/^en/i.test(v.lang)),u=new SpeechSynthesisUtterance(t.replace(/_+/g,'…'));u.voice=vs.find(v=>v.voiceURI===pref)||vs.find(v=>(acc==='uk'?/en[-_]GB/i:/en[-_]US/i).test(v.lang))||vs[0]||null;u.lang=u.voice?.lang||'en-GB';u.rate=rate;s.speak(u)}

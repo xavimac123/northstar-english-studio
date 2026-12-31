@@ -138,5 +138,14 @@ En `js/content-law.js`, `ROUTE` ordena las unidades por nivel y `BOOKS` dice qu�
 
 De los libros infantiles solo se cita título y página. No subas sus textos, dibujos ni audios.
 
+## Voces de palabras y frases sueltas
+| Archivo | Qué hace |
+| --- | --- |
+| `audio/v1/us`, `audio/v1/uk`, `audio/v1/index.json` | Palabras frecuentes del diccionario, formas irregulares, vocabulario y frases de Speaking. Voz neuronal Kokoro-82M (Apache 2.0), generada con `tools/voces.py` |
+| `js/bank.js` | Busca el audio por el texto (`fid`), y pide a Wikcionario las grabaciones de personas de Wikimedia Commons. Estas no se copian al repositorio: se enlazan con autor y licencia |
+| `js/content-model.js` | Una frase completa por cada comienzo de «Frases que suman» |
+
+Orden al pulsar un altavoz: voz grabada de la app, persona real con ese acento (solo en el diccionario) y voz del dispositivo. El acento sale de `settings.acc`.
+
 ## Idioma de los menús
 `js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.
