@@ -13,6 +13,7 @@ import {cardFor} from './errors.js';
 import {brief} from './help.js';
 import * as GM from './gram.js';
 import * as TN from './tense.js';
+import * as SN from './sound.js';
 const B={b:'#/aprender'};
 const TYPE={S:['Separable','El objeto puede ir en medio. Si es un pronombre, va obligatoriamente en medio: turn it off.'],N:['Inseparable','El objeto va siempre detrás: look after him.'],I:['Sin objeto','No lleva objeto directo.'],T:['Tres partes','Las tres palabras van juntas y el objeto, detrás: put up with it.']};
 const bestOf=ex=>all('attempts').filter(a=>a.ex===ex).reduce((m,a)=>Math.max(m,a.score/a.max),-1);
@@ -100,7 +101,7 @@ export async function paintWords(ch){Object.assign(wf,ch||{});const o=$('#wl');i
  ${ps>1?`<div class="row between">${btn('Anterior','wpage',{v:-1})}<span>Página ${wf.p+1} de ${ps}</span>${btn('Siguiente','wpage',{v:1})}</div>`:''}`;o.pg=pg}
 // ---------- Pronunciación
 let earT=null;
-export function vSounds(id){const u=PRON.find(x=>x.id===id);if(u)return soundPage(u);return head('Pronunciación','Los sonidos que más confunden a un hispanohablante, y el ritmo del inglés. Voz británica sintética.',B.b)+`<section class="card list" style="--k:var(--l)">${PRON.map(u=>row('#/sonidos/'+u.id,u.t,u.ipa,pc('s-'+u.id))).join('')}</section>`}
+export function vSounds(id){if(id==='tabla')return SN.page(head);const u=PRON.find(x=>x.id===id);if(u)return soundPage(u);return head('Pronunciación','Los sonidos que más confunden a un hispanohablante, y el ritmo del inglés. Voz británica sintética.',B.b)+`<section class="card big2"><div><h2>Tabla de sonidos</h2><p>Todas las vocales y consonantes, en inglés británico y de Estados Unidos.</p></div>${link('Abrir la tabla','#/sonidos/tabla','btn main')}</section><section class="card list" style="--k:var(--l)">${PRON.map(u=>row('#/sonidos/'+u.id,u.t,u.ipa,pc('s-'+u.id))).join('')}</section>`}
 function soundPage(u){A.start();const f='s-'+u.id,np=u.p.length*2;earT=null;const i=PRON.indexOf(u);
  return head(u.t,u.ipa,'#/sonidos')+brief('sound')+`<section class="card"><h2>Cómo se hace</h2><p>${esc(u.how)}</p></section>${u.p.length?`<section class="card"><h2>Escucha la diferencia</h2><div class="pairs">${u.p.map((p,j)=>`<div>${p.map((w,k)=>`<button type="button" data-a="seg" data-v="${f}|${j*2+k}"><b lang="en">${w}</b><small class="ipa">/${IPA[w]}/</small></button>`).join('')}</div>`).join('')}</div></section><section class="card" id="ear"><h2>Entrena el oído</h2><p>Oirás una de las dos palabras. Diez rondas.</p>${btn('Empezar','earstart',{v:u.id,c:'main',i:'sound'})}</section>`:''}
  <section class="card"><h2>${u.p.length?'Más palabras':'Escucha y repite'}</h2><div class="pairs one">${u.w.map((w,j)=>`<button type="button" data-a="seg" data-v="${f}|${np+j}"><b lang="en">${esc(w)}</b><small class="ipa">/${IPA[w]}/</small></button>`).join('')}</div></section>

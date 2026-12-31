@@ -708,6 +708,38 @@ Fuerte | Strong
 Moderado | Moderate
 Débil | Weak
 Discutido | Debated
+Tabla de sonidos | Sound chart
+La /ɒ/ británica de «hot» suena aquí como la /ɑ/ de «father». | British /ɒ/ in "hot" sounds here like the /ɑ/ in "father".
+Todas las vocales y consonantes, en inglés británico y de Estados Unidos. | All the vowels and consonants, in British and American English.
+Abrir la tabla | Open the chart
+Abrir la tabla de sonidos | Open the sound chart
+Sonidos | Sounds
+Las vocales y consonantes del inglés, con su palabra clave. | English vowels and consonants, each with a key word.
+Toca un sonido para oírlo y ver cómo se hace. | Tap a sound to hear it and see how it is made.
+Escribe una palabra o expresión y te muestro sus sonidos | Type a word or expression to see its sounds
+Ver sonidos | Show sounds
+Vocales | Vowels
+Cada punto es la posición de la lengua. | Each dot is a tongue position.
+En gris, las del español. | Spanish vowels are in grey.
+Vocales cortas | Short vowels
+Vocales largas | Long vowels
+Vocales que se mueven | Gliding vowels
+Las tres últimas llevan r en Estados Unidos. | The last three take an r in the United States.
+Consonantes en pareja | Consonant pairs
+Misma posición de la boca. | Same mouth position.
+A la izquierda, solo aire; a la derecha, con voz. | Left: air only. Right: with voice.
+Otras consonantes | Other consonants
+Signos | Marks
+Lento y alargado | Slow and stretched
+Desde el español | Coming from Spanish
+Cómo se suele escribir | Usual spellings
+No lo confundas | Do not confuse it
+Estas dos suenan con la voz de tu dispositivo. | These two use your device's voice.
+Entrenar este sonido | Train this sound
+Toca el sonido que no tengas claro. | Tap the sound you are unsure about.
+Ver toda la tabla | See the whole chart
+Toda la tabla | Whole chart
+Ver sus sonidos | See its sounds
 Los 12 tiempos, uno por uno | The 12 tenses, one by one
 Una ficha por tiempo verbal: cómo se forma, cuándo se usa con su línea de tiempo y una práctica corta. | One card per tense: how it is formed, when it is used with its timeline, and a short practice.
 Ver los 12 tiempos | See the 12 tenses

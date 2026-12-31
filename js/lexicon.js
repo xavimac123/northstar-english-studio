@@ -2,7 +2,7 @@
 // Ficha: [IPA británica, IPA americana, nivel, español, formas, [categoría, sentidos][], familia, incontable, traducciones por sentido, expresiones, definición sencilla]
 // Sentido: [definición, español, ejemplo, sinónimos, antónimos, uso]
 import {S,put,iso} from './store.js';
-import {$,$$,esc,icon,btn,toast,copy,speak} from './ui.js';
+import {$,$$,esc,icon,btn,toast,copy,speak,usIpa} from './ui.js';
 import {hidePop} from './help.js';
 import {head} from './adult.js';
 import {native} from './native.js';
@@ -38,7 +38,7 @@ const sense=(s,w,F)=>`<li><p lang="en">${esc(s[0])}</p>${s[1]?`<p class="des">${
 function body(w,e){const [uk,us,lv,es,F,P,fam,unc,T,ex,easy]=e,c=card(w),pv=[];if(!w.includes(' ')){let i=X.at.get(w)+1;for(;i<X.w.length&&X.w[i].startsWith(w);i++)if(X.w[i].startsWith(w+' '))pv.push(X.w[i])}
  const sec=(p,L)=>{const n=L.length>4?3:4;return`<ol class="dsen">${L.slice(0,n).map(s=>sense(s,w,F)).join('')}</ol>${L.length>n?`<details class="dmore"><summary>Ver ${L.length-n} significados más</summary><ol class="dsen" start="${n+1}">${L.slice(n).map(s=>sense(s,w,F)).join('')}</ol></details>`:''}`};
  return`<div class="dsum"><p class="dmain">${es?esc(es):'Sin traducción disponible'}</p>${easy?`<p lang="en">${esc(easy)}</p>`:''}<p class="dtags">${lv?`<span class="tag">${lv}</span>`:''}${unc?'<span class="tag">Incontable: no lleva plural ni a</span>':''}</p></div>
- ${uk||us?`<section><h2>Pronunciación</h2>${uk?`<p>${say(w,'GB')} <span class="ipa">/${esc(uk)}/</span> británica</p>`:''}${us?`<p>${say(w,'US')} <span class="ipa">/${esc(us)}/</span> americana</p>`:''}</section>`:''}
+ ${uk||us?`<section><h2>Pronunciación</h2>${uk?`<p>${say(w,'GB')} <span class="ipa">/${esc(uk)}/</span> británica</p>`:''}${us?`<p>${say(w,'US')} <span class="ipa">/${esc(usIpa(us))}/</span> americana</p>`:''}</section>`:''}
  ${c?.mine?`<section class="dnote"><h2>Tu nota</h2><p>${esc(c.mine)}</p></section>`:''}
  ${P.map(([p,L])=>{const g=new Map();for(const [h,x] of T.find(x=>x[0]===p)?.[1]||[])g.set(x,[...(g.get(x)||[]),h].filter(Boolean));const t=[...g].map(([x,h])=>[h.join('; '),x]);return`<section><h2>${PN[p]||''}</h2>${F[p]?forms(p,F[p]):''}${t.length?`<div class="dtr">${t.slice(0,4).map(x=>`<p><b>${esc(x[1])}</b>${x[0]?` <span lang="en">${esc(x[0])}</span>`:''}</p>`).join('')}${t.length>4?`<details class="dmore"><summary>Más traducciones</summary>${t.slice(4).map(x=>`<p><b>${esc(x[1])}</b>${x[0]?` <span lang="en">${esc(x[0])}</span>`:''}</p>`).join('')}</details>`:''}</div>`:''}${L.length?sec(p,L):''}</section>`}).join('')}
  ${pv.length?`<section><h2>Phrasal verbs con ${esc(w)}</h2><ul class="dlist">${pv.slice(0,30).map(x=>`<li>${go(x)} <span>${esc(X.e[X.at.get(x)])}</span></li>`).join('')}</ul></section>`:''}

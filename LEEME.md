@@ -87,5 +87,11 @@ Cada frase empieza por el oído: se escribe lo que se oye y se señala por qué 
 | `js/gram.js` | Relaciona cada fallo con un punto de la regla (mapa `X` para Use of English), explica qué se escribió y qué hacía falta, y guarda los puntos pendientes |
 | `js/content-tense.js` y `js/tense.js` | `TENSE`: los 12 tiempos con usos, línea de tiempo y práctica de la forma. `CON`: por qué se confunden los que se comparan. Las líneas se describen con marcas (punto, repetición, barra, onda, enlace) y se dibujan solas |
 
+## Tabla de sonidos
+| Archivo | Qué hace |
+| --- | --- |
+| `js/content-snd.js` | `SND`: cada sonido con su símbolo británico y estadounidense, palabras clave, cómo se hace, contraste con el español, grafías y con cuál se confunde. También los tiempos de `audio/ph-uk` y `ph-us` |
+| `js/sound.js` | Ventana flotante, página `#/sonidos/tabla`, búsqueda de una palabra o expresión y apertura al tocar cualquier transcripción (clase `ipa`) |
+
 ## Idioma de los menús
 `js/i18n.js` traduce al inglés lo que la app ya pintó en español, con las parejas de `js/i18n-en.js` (`español | inglés`). Si cambias un texto en español, cambia también su pareja; si falta, ese texto se queda en español. Las reglas, las explicaciones de los errores y el espacio de clases no se traducen.
