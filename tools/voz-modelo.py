@@ -32,5 +32,5 @@ w,d=ort.InferenceSession('/tmp/gpu.onnx').run(None,{'tokens':np.array([[0,*t,0]]
 man['ref']={'p':p,'n':int(w.size),'d':int(d.sum()),'e':[round(float(np.sqrt((x**2).mean())),4) for x in np.array_split(w,40)]}
 json.dump(man,open('data/voz1/m.json','w'),ensure_ascii=False,separators=(',',':'))
 O=NPM+'/onnxruntime-web/dist/'
-for f in('ort.webgpu.min.mjs','ort.wasm.min.mjs','ort-wasm-simd-threaded.asyncify.mjs','ort-wasm-simd-threaded.asyncify.wasm','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm'):shutil.copy(O+f,'data/voz1/'+f)
+for f in('ort.webgpu.min.mjs','ort.wasm.min.mjs','ort-wasm-simd-threaded.asyncify.mjs','ort-wasm-simd-threaded.asyncify.wasm','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm'):shutil.copy(O+f,'data/voz1/'+f.replace('.mjs','.js'))
 shutil.copy(NPM+'/phonemizer/dist/phonemizer.js','data/voz1/phonemizer.js')

@@ -1,2 +1,2 @@
 // Única línea que se cambia al publicar. La leen la página y sw.js.
-self.NORTHSTAR='5.25.0';
+self.NORTHSTAR='5.25.1';
