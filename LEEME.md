@@ -124,6 +124,8 @@ El texto de los libros se guarda en IndexedDB (`book-…`) y, con la sesión ini
 | Archivo | Qué hace |
 | --- | --- |
 | `data/b1/*.json` | Textos de dominio público: Proverbios, Salmos y Romanos (King James), Isaac Watts y John Bunyan. Los genera `tools/biblia.py` a partir de los .epub. Si cambian, usa otra carpeta: el navegador los guarda |
+| `data/b2` | Proverbios, Salmos y Romanos en la Berean Standard Bible (dominio público) y `tiempos.json`: segundo en que empieza cada versículo en cada grabación, del proyecto Bible Widget (Unlicense) |
+| `js/vozbib.js` | Reproductor: las grabaciones se oyen desde openbible.com y archive.org, no se copian. La ESV no se incluye: sus condiciones no permiten guardar libros enteros |
 | `js/content-biblia.js` | Libros, claves, palabras antiguas, cambios de significado, vocabulario y expresiones. `tools/citas.mjs` comprueba que cada cita bíblica sea literal |
 | `js/antiguo.js` | Reconoce thou, hath, walketh… y da la forma actual |
 | `js/biblia.js` | `#/biblia`. La lectura usa `js/reader.js`, con `APP` para los libros incluidos; en la cuenta solo se guarda el avance |

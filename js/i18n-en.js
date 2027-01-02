@@ -1534,6 +1534,30 @@ Son las más peligrosas: las conoces, pero aquí dicen otra cosa. | They are the
 Compruébalo | Check yourself
 Leer inglés clásico sin perderte y quedarte con lo que aún se usa. | Read classic English without getting lost and keep what is still used.
 Entender y usar las palabras con las que se habla de la fe en inglés. | Understand and use the words people use to talk about faith in English.
+Inglés de hoy | Modern English
+Versión | Version
+Pausar | Pause
+Repetir | Repeat
+Versículo anterior | Previous verse
+Versículo siguiente | Next verse
+Repetir el versículo | Repeat the verse
+Velocidad | Speed
+Lenta | Slow
+Pausada | Measured
+Rápida | Fast
+Narrador | Narrator
+Narrador: Michael Armenta | Narrator: Michael Armenta
+Toca un número para oír desde ahí. | Tap a number to listen from there.
+Cargando la grabación… | Loading the recording…
+Fin del tramo. | End of this part.
+La grabación no está disponible ahora. Habla la voz de tu equipo. | The recording isn’t available now. Your device’s voice is speaking.
+Sin conexión. Habla la voz de tu equipo. | Offline. Your device’s voice is speaking.
+Comparar con la King James | Compare with the King James
+Comparar con el inglés de hoy | Compare with modern English
+Ocultar la otra versión | Hide the other version
+Leer este capítulo en la ESV, en esv.org | Read this chapter in the ESV, at esv.org
+Lee con el vocabulario preparado y, en la Biblia, con la voz de un narrador. Los textos están en la app: aparecen en todos tus equipos. | Read with the vocabulary prepared and, in the Bible, with a narrator’s voice. The texts are in the app, so they appear on all your devices.
+Entender un texto profundo en inglés actual, leyéndolo y oyéndolo a la vez. | Understand a deep text in present-day English by reading and hearing it at the same time.
 `;
 // Textos con números o nombres dentro. t traduce la pieza capturada.
 export const PAT=[
@@ -1546,6 +1570,7 @@ export const PAT=[
 [/^Tienes la versión (.+)\.$/,m=>`You have version ${m[1]}.`],[/^Actualizada a la versión (.+)$/,m=>`Updated to version ${m[1]}`],[/^(\d+ %)\. Estás aquí$/,m=>`${m[1]}. You are here`],[/^(.+)\. Estás aquí$/,(m,t)=>`${t(m[1])||m[1]}. You are here`],[/^Tu etapa: (.+)$/,(m,t)=>`Your stage: ${t(m[1])||m[1]}`],[/^Siguiente paso en (.+):$/,(m,t)=>`Next step in ${(t(m[1][0].toUpperCase()+m[1].slice(1))||m[1]).toLowerCase()}:`],[/^(Seguir con|Abrir) (.+)$/,(m,t)=>{const x=t(m[2][0].toUpperCase()+m[2].slice(1));return x?`${m[1]==='Abrir'?'Open':'Continue with'} ${x}`:null}],[/^Prueba de gramática: (\d+) %$/,m=>`Grammar test: ${m[1]}%`],[/^Lecciones gratuitas del British Council \((\d+) de (\d+)\)$/,m=>`Free British Council lessons (${m[1]} of ${m[2]})`],[/^(\d+) palabras\. Objetivo: de (\d+) a (\d+)\.$/,m=>`${m[1]} words. Goal: ${m[2]} to ${m[3]}.`],
 [/^(\d+) de (\d+) ejercicios$/,m=>`${m[1]} of ${m[2]} exercises`],[/^(\d+) de 4 partes$/,m=>`${m[1]} of 4 parts`],
 [/^(\d+) de (\d+) tramos leídos$/,m=>`${m[1]} of ${m[2]} parts read`],[/^Libro ([IV]+): salmos (\d+) a (\d+)$/,m=>`Book ${m[1]}: Psalms ${m[2]} to ${m[3]}`],[/^Comparar con el salmo (\d+) en (la King James|verso, de Isaac Watts)$/,m=>`Compare with Psalm ${m[1]} in ${m[2][0]==='l'?'the King James':'verse, by Isaac Watts'}`],
+[/^Lee (Barry Hays|Bob Souer|Michael Armenta)\.$/,m=>`Read by ${m[1]}.`],
 [/^Frase (\d+) de (\d+)$/,m=>`Sentence ${m[1]} of ${m[2]}`],[/^Párrafo (\d)$/,m=>`Paragraph ${m[1]}`],[/^B2: tu nivel objetivo \((\d+) de (\d+)\)$/,m=>`B2: your target level (${m[1]} of ${m[2]})`],[/^C1: para cuando las de B2 te resulten cómodas \((\d+) de (\d+)\)$/,m=>`C1: for when B2 feels comfortable (${m[1]} of ${m[2]})`],[/^(\d+) casi bien\. $/,m=>`${m[1]} almost right. `],[/^«(.+)» en inglés$/,m=>`“${m[1]}” in English`],
 [/^(\d+) de (\d+)$/,(m)=>`${m[1]} of ${m[2]}`],
 [/^(\d+) de (\d+) hechos$/,m=>`${m[1]} of ${m[2]} done`],
