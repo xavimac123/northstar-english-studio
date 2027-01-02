@@ -5,7 +5,7 @@ const D=new URL('../data/voz1/',import.meta.url).href,SR=24000,FR=600;
 const BASE={af_heart:.93,bf_emma:.88,am_michael:1.02,bm_george:.95};
 let ort,ses,M,modo='',dic={},est={},esp=null,nom={};
 const J=async u=>{const r=await fetch(D+u);if(!r.ok)throw Error('falta '+u);return r.json()};
-async function init({man,buf,gpu}){M=man;modo=gpu?'gpu':'cpu';ort=await import(D+(gpu?'ort.webgpu.min.js':'ort.wasm.min.js'));ort.env.logLevel='error';ort.env.wasm.numThreads=1;const Z=D+'ort-wasm-simd-threaded'+(gpu?'.asyncify':'');ort.env.wasm.wasmPaths={mjs:Z+'.js',wasm:Z+'.wasm'};
+async function init({man,buf,bin,gpu}){M=man;modo=gpu?'gpu':'cpu';ort=await import(D+(gpu?'ort.webgpu.min.js':'ort.wasm.min.js'));ort.env.logLevel='error';ort.env.wasm.numThreads=1;const Z=D+'ort-wasm-simd-threaded'+(gpu?'.asyncify':'');ort.env.wasm.wasmPaths={mjs:Z+'.js'};ort.env.wasm.wasmBinary=bin;
  ses=await ort.InferenceSession.create(buf,{executionProviders:[gpu?'webgpu':'wasm'],logSeverityLevel:3});
  // Prueba corta. Si la tarjeta gráfica calcula mal, el equipo usa el procesador.
  const t=performance.now(),r=await infer([...M.ref.p].map(c=>M.vocab[c]),'af_heart',1),env=Array.from({length:40},(_,i)=>{const a=Math.floor(i*r.w.length/40),b=Math.floor((i+1)*r.w.length/40);let s=0;for(let k=a;k<b;k++)s+=r.w[k]**2;return Math.sqrt(s/(b-a))}),c=corr(env,M.ref.e);

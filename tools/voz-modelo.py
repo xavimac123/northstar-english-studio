@@ -30,7 +30,11 @@ for f,a in(('us','us'),('gb','uk')):
 p='ðə nˈAbəɹz wɜɹ ɹˈidɪŋ baɪ ðə wˈɪndO.'.replace('aɪ','I');t=[V[c] for c in p];st=vo['af_heart'][len(t)].astype(np.float32).reshape(1,256)
 w,d=ort.InferenceSession('/tmp/gpu.onnx').run(None,{'tokens':np.array([[0,*t,0]],dtype=np.int64),'style':st,'speed':np.array([1],dtype=np.float32)});w=w.ravel()
 man['ref']={'p':p,'n':int(w.size),'d':int(d.sum()),'e':[round(float(np.sqrt((x**2).mean())),4) for x in np.array_split(w,40)]}
-json.dump(man,open('data/voz1/m.json','w'),ensure_ascii=False,separators=(',',':'))
 O=NPM+'/onnxruntime-web/dist/'
-for f in('ort.webgpu.min.mjs','ort.wasm.min.mjs','ort-wasm-simd-threaded.asyncify.mjs','ort-wasm-simd-threaded.asyncify.wasm','ort-wasm-simd-threaded.mjs','ort-wasm-simd-threaded.wasm'):shutil.copy(O+f,'data/voz1/'+f.replace('.mjs','.js'))
+for f in('ort.webgpu.min.mjs','ort.wasm.min.mjs','ort-wasm-simd-threaded.asyncify.mjs','ort-wasm-simd-threaded.mjs'):shutil.copy(O+f,'data/voz1/'+f.replace('.mjs','.js'))
 shutil.copy(NPM+'/phonemizer/dist/phonemizer.js','data/voz1/phonemizer.js')
+# El motor va en partes .bin: algunos navegadores y redes no dejan pasar los archivos .wasm.
+for k,f in(('mcpu','ort-wasm-simd-threaded.wasm'),('mgpu','ort-wasm-simd-threaded.asyncify.wasm')):
+    b=open(O+f,'rb').read();P=[b[i:i+MB] for i in range(0,len(b),MB)];man[k]=[len(x) for x in P]
+    for i,x in enumerate(P):open(f'voz1/{k}-{i}.bin','wb').write(x)
+json.dump(man,open('data/voz1/m2.json','w'),ensure_ascii=False,separators=(',',':'))
