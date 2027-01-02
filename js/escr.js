@@ -7,7 +7,7 @@ import {brief} from './help.js';
 import {bcBox,LVN,best as bst} from './lect.js';
 const best=id=>bst('ew-'+id),mine=id=>all('writings').find(w=>w.task==='es-'+id);
 export function vEscr(id){const x=ESCR.find(y=>y.id===id);if(x)return one(x);
- return A.head('Escritura guiada','Lees un modelo, ves cómo está hecho y haces tres tareas antes de escribir el tuyo. Ordenada por nivel.','#/aprender')+['B1','B2','C1'].map(l=>`<section class="card list" style="--k:var(--w)"><h2>${LVN[l]}</h2>${ESCR.filter(y=>y.lv===l).map(y=>A.row('#/escritura/'+y.id,`${y.k}: ${y.t}`,y.es,best(y.id))).join('')}${bcBox('writing',l)}</section>`).join('')}
+ return A.head('Escritura guiada','Lees un modelo, ves cómo está hecho y haces tres tareas antes de escribir el tuyo. Ordenada por nivel.','#/aprender','esc')+['B1','B2','C1'].map(l=>`<section class="card list" style="--k:var(--w)"><h2>${LVN[l]}</h2>${ESCR.filter(y=>y.lv===l).map(y=>A.row('#/escritura/'+y.id,`${y.k}: ${y.t}`,y.es,best(y.id))).join('')}${bcBox('writing',l)}</section>`).join('')}
 const words=t=>(t.trim().match(/\S+/g)||[]).length,cnt=(x,n)=>`${n} palabras. Objetivo: de ${x.n[0]} a ${x.n[1]}.`;
 function one(x){A.start();const nx=ESCR[ESCR.indexOf(x)+1],w=mine(x.id);let n=0;const Q=[];
  // Con opciones propias se baraja el orden, siempre igual para la misma pregunta.

@@ -123,6 +123,8 @@ El texto de los libros se guarda en IndexedDB (`book-…`) y, con la sesión ini
 ## Aprender por niveles
 `js/ruta.js` dibuja `#/aprender`: cuatro etapas (`STAGES`) y sus áreas (`areas`). El avance sale de los resultados guardados: un bloque cuenta con 80 %, o 60 % en los ejercicios de examen, y todas las áreas pesan igual. Al añadir contenido, ponle `lv` (B1, B2 o C1) y aparecerá en su etapa. `#/aprender/prueba/base` y `/b2` son pruebas de gramática que dan por superada esa área.
 
+La misma página tiene otras dos vistas: `#/aprender/cambridge` (lo que evalúa el examen) y `#/aprender/complementos`. Se recuerda la última. `js/art.js` guarda las ilustraciones, todas propias; las animaciones se apagan si el equipo pide reducir el movimiento.
+
 ## Dilo en inglés y lecturas guiadas
 | Archivo | Qué hace |
 | --- | --- |

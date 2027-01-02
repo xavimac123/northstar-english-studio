@@ -1467,6 +1467,38 @@ Di qué significa cada expresión y después ábrela para comprobarlo. | Say wha
 En qué fijarte | What to notice
 6. Escribe el tuyo | 6. Write your own
 Ahora una tarea del mismo tipo con formato de examen: cronómetro, plan, frases útiles y puntuación. | Now a task of the same type in exam format: timer, plan, useful phrases and scoring.
+Por niveles | By level
+Examen Cambridge | Cambridge exam
+Cómo ver las herramientas | How to view the tools
+Todo lo que se evalúa en el B2 First: las cinco puntuaciones, lo que necesitas saber y cómo medirte. | Everything B2 First assesses: the five scores, what you need to know and how to measure yourself.
+Las cinco habilidades del examen | The five exam skills
+Con formato real. Cada parte abre sus ejercicios. | In the real format. Each part opens its exercises.
+Gramática y vocabulario dentro de un texto | Grammar and vocabulary in a text
+Detalle, organización y búsqueda de información | Detail, organisation and finding information
+Conversaciones, monólogos y entrevistas | Conversations, monologues and interviews
+Un essay y otro texto a elegir, en 80 minutos | An essay and another text of your choice, in 80 minutes
+Entrevista, fotos, tarea en pareja y debate | Interview, photos, pair task and discussion
+Lo que necesitas saber | What you need to know
+Gramática, vocabulario y pronunciación que puntúan en esas habilidades. | Grammar, vocabulary and pronunciation that count in those skills.
+Técnica y medición | Technique and measurement
+Para saber cómo se hace y cuánto te falta. | To know how it is done and how far you have to go.
+Errores típicos y párrafos | Typical mistakes and paragraphs
+Qué fallas, por qué y qué superaste | What you miss, why, and what you have overcome
+No se examinan directamente. Dan soltura, oído, vocabulario y usos propios de tu profesión. | Not examined directly. They build fluency, listening, vocabulary and the English of your profession.
+Ganar soltura | Build fluency
+Hablar, leer y escribir con guía. | Guided speaking, reading and writing.
+Un modelo y tres tareas antes de escribir el tuyo | A model and three tasks before writing your own
+Tus intereses | Your interests
+Inglés para tu profesión y para disfrutar. | English for your profession and for pleasure.
+Consultar y memorizar | Look up and memorise
+Para buscar una palabra o no olvidarla. | To look up a word or not forget it.
+Parte 1 | Part 1
+Parte 2 | Part 2
+Parte 3 | Part 3
+Parte 4 | Part 4
+Parte 5 | Part 5
+Parte 6 | Part 6
+Parte 7 | Part 7
 `;
 // Textos con números o nombres dentro. t traduce la pieza capturada.
 export const PAT=[
@@ -1477,6 +1509,7 @@ export const PAT=[
 [/^Tu media es (\d+) en la escala de Cambridge\. B2 empieza en 160\.$/,m=>`Your average is ${m[1]} on the Cambridge scale. B2 starts at 160.`],[/^Últimos intentos: (.+)$/,m=>`Latest attempts: ${m[1].replaceAll(' %','%')}`],
 [/^(Reading|Use of English|Writing|Listening|Speaking), últimas doce semanas: (?:de (\d+) a )?(\d+)$/,m=>`${m[1]}, last twelve weeks: ${m[2]?`from ${m[2]} to `:''}${m[3]}`],[/^(Reading|Use of English|Writing|Listening|Speaking): (\d+), (.+?)(?:\. Hace un mes, (\d+))?$/,(m,t)=>`${m[1]}: ${m[2]}, ${t(m[3])}${m[4]?`. A month ago, ${m[4]}`:''}`],
 [/^Tienes la versión (.+)\.$/,m=>`You have version ${m[1]}.`],[/^Actualizada a la versión (.+)$/,m=>`Updated to version ${m[1]}`],[/^(\d+ %)\. Estás aquí$/,m=>`${m[1]}. You are here`],[/^(.+)\. Estás aquí$/,(m,t)=>`${t(m[1])||m[1]}. You are here`],[/^Tu etapa: (.+)$/,(m,t)=>`Your stage: ${t(m[1])||m[1]}`],[/^Siguiente paso en (.+):$/,(m,t)=>`Next step in ${(t(m[1][0].toUpperCase()+m[1].slice(1))||m[1]).toLowerCase()}:`],[/^(Seguir con|Abrir) (.+)$/,(m,t)=>{const x=t(m[2][0].toUpperCase()+m[2].slice(1));return x?`${m[1]==='Abrir'?'Open':'Continue with'} ${x}`:null}],[/^Prueba de gramática: (\d+) %$/,m=>`Grammar test: ${m[1]}%`],[/^Lecciones gratuitas del British Council \((\d+) de (\d+)\)$/,m=>`Free British Council lessons (${m[1]} of ${m[2]})`],[/^(\d+) palabras\. Objetivo: de (\d+) a (\d+)\.$/,m=>`${m[1]} words. Goal: ${m[2]} to ${m[3]}.`],
+[/^(\d+) de (\d+) ejercicios$/,m=>`${m[1]} of ${m[2]} exercises`],[/^(\d+) de 4 partes$/,m=>`${m[1]} of 4 parts`],
 [/^Frase (\d+) de (\d+)$/,m=>`Sentence ${m[1]} of ${m[2]}`],[/^Párrafo (\d)$/,m=>`Paragraph ${m[1]}`],[/^B2: tu nivel objetivo \((\d+) de (\d+)\)$/,m=>`B2: your target level (${m[1]} of ${m[2]})`],[/^C1: para cuando las de B2 te resulten cómodas \((\d+) de (\d+)\)$/,m=>`C1: for when B2 feels comfortable (${m[1]} of ${m[2]})`],[/^(\d+) casi bien\. $/,m=>`${m[1]} almost right. `],[/^«(.+)» en inglés$/,m=>`“${m[1]}” in English`],
 [/^(\d+) de (\d+)$/,(m)=>`${m[1]} of ${m[2]}`],
 [/^(\d+) de (\d+) hechos$/,m=>`${m[1]} of ${m[2]} done`],
