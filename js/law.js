@@ -8,7 +8,6 @@ import {addExpr} from './reader.js';
 import {brief} from './help.js';
 import * as A from './adult.js';
 const best=id=>{const l=all('attempts').filter(a=>a.ex===id);return l.length?Math.round(Math.max(...l.map(a=>a.score/a.max))*100):null},ear=w=>btn('','rsay',{i:'sound',c:'ear',v:w,x:`aria-label="Escuchar ${esc(w)}"`}),plain=s=>s.replace(/[[\]]/g,'');
-export const lawDone=()=>[LAW.filter(u=>best('law-'+u.id)>=80).length,LAW.length],exprDone=()=>[Object.keys(GROUPS).filter(g=>best('ei-'+g)>=80).length,Object.keys(GROUPS).length];
 const inp=(i,cls='mid')=>`<input class="${cls}" name="q${i}" aria-label="Respuesta ${i+1}" autocomplete="off" autocapitalize="off" spellcheck="false">`;
 export function vLaw(id){if(/^n[012]$/.test(id||''))return lvl(+id[1]);const u=LAW.find(x=>x.id===id);if(u)return unit(u);
  return A.head('Inglés jurídico','Para ejercer con clientes y documentos en inglés. Es un complemento profesional: no entra en el B2 First.','#/aprender')+`<p class="fine">Cada unidad tiene nueve términos con su advertencia para quien ejerce en Ecuador, y catorce preguntas. Los niveles son una propuesta de esta app, no de TOLES.</p>${ROUTE.map(([n,d,l],i)=>`<section class="card list" style="--k:var(--ink)"><h2>${n}</h2><p>${d}</p>${l.map(id=>LAW.find(u=>u.id===id)).map(u=>A.row('#/juridico/'+u.id,u.t,u.s,best('law-'+u.id))).join('')}${A.row('#/juridico/n'+i,'Prueba del nivel','Doce preguntas mezcladas de sus unidades',best('law-n'+i))}</section>`).join('')}

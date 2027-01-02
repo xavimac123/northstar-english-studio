@@ -1,7 +1,7 @@
 // Dilo en inglés: historias propias para construir frases en voz alta a partir del español.
 // Cada línea: [español, inglés, otras formas correctas, por qué se dice así].
 export const DILO=[
-{id:'domingo',t:'Un domingo accidentado',g:'Pasado: lo que ocurría y lo que pasó',r:'narrative',k:['cooking','lights went out','candles','burnt','pizza'],l:[
+{id:'domingo',lv:'B1',t:'Un domingo accidentado',g:'Pasado: lo que ocurría y lo que pasó',r:'narrative',k:['cooking','lights went out','candles','burnt','pizza'],l:[
 ['Ayer estaba cocinando cuando se fue la luz.','I was cooking yesterday when the lights went out.','…when the power went out.','Lo que estaba en marcha va en was + -ing; lo que interrumpe, en pasado simple.'],
 ['Mi esposa estaba leyendo y los niños jugaban en el patio.','My wife was reading and the kids were playing outside.','…in the yard.','«Jugaban» aquí es were playing, no played: estaba en marcha.'],
 ['Busqué unas velas, pero no encontré ninguna.','I looked for some candles, but I couldn’t find any.','…but I didn’t find any.','Couldn’t find suena más natural que didn’t find. En negativo, any.'],
@@ -10,7 +10,7 @@ export const DILO=[
 ['Así que decidimos pedir una pizza.','So we decided to order a pizza.','','Decide + to + verbo.'],
 ['Estábamos comiendo cuando volvió la luz.','We were eating when the lights came back on.','…when the power came back.','Volver la luz: come back on.'],
 ['Al final fue el mejor domingo del mes.','In the end, it was the best Sunday of the month.','','In the end, no «at the end», para el desenlace.']]},
-{id:'tiempo',t:'Cuánto tiempo llevo',g:'Present perfect: lo que empezó antes y sigue',r:'perfect',k:['ten years','three jobs','since March','never','already'],l:[
+{id:'tiempo',lv:'B1',t:'Cuánto tiempo llevo',g:'Present perfect: lo que empezó antes y sigue',r:'perfect',k:['ten years','three jobs','since March','never','already'],l:[
 ['Vivo aquí desde hace diez años.','I’ve lived here for ten years.','I’ve been living here for ten years.','«Vivo… desde hace» no va en presente: have + participio + for.'],
 ['Trabajo en esta oficina desde marzo.','I’ve worked in this office since March.','I’ve been working in this office since March.','Since con el momento en que empezó; for con la duración.'],
 ['He cambiado de trabajo tres veces.','I’ve changed jobs three times.','','Change jobs, en plural y sin of.'],
@@ -19,7 +19,7 @@ export const DILO=[
 ['Desde entonces he aprendido mucho.','Since then, I’ve learnt a lot.','I’ve learned a lot since then.','Since then vuelve a pedir have.'],
 ['Todavía no he terminado el curso de inglés.','I haven’t finished the English course yet.','I still haven’t finished the English course.','Yet va al final; still, delante de haven’t.'],
 ['Pero ya he hecho lo más difícil.','But I’ve already done the hardest part.','','«Lo más difícil» necesita un nombre: the hardest part.']]},
-{id:'llave',t:'La llave equivocada',g:'Past perfect: lo que había pasado antes',r:'narrative',k:['left my keys','locked','neighbour','spare key','wrong door'],l:[
+{id:'llave',lv:'B1',t:'La llave equivocada',g:'Past perfect: lo que había pasado antes',r:'narrative',k:['left my keys','locked','neighbour','spare key','wrong door'],l:[
 ['Cuando llegué a casa, me di cuenta de que había perdido las llaves.','When I got home, I realised I had lost my keys.','…I’d lost my keys.','Primero las perdí, después llegué: el paso anterior lleva had.'],
 ['Mi familia ya se había acostado.','My family had already gone to bed.','','Already entre had y el participio.'],
 ['No quería despertarlos, así que llamé a mi vecino.','I didn’t want to wake them up, so I called my neighbour.','','Wake them up: el pronombre va en medio.'],
@@ -28,7 +28,7 @@ export const DILO=[
 ['Lo intenté durante diez minutos.','I tried for ten minutes.','','For para la duración, nunca during.'],
 ['Entonces vi que había estado en la puerta equivocada.','Then I saw that I had been at the wrong door.','','At the wrong door: un punto, no un espacio.'],
 ['Nunca se lo he contado a mi esposa.','I’ve never told my wife.','I’ve never told my wife about it.','Aquí vuelve al presente: I’ve, no I had.']]},
-{id:'cuenca',t:'Un viaje a Cuenca',g:'Futuro: planes, citas y predicciones',r:'future',k:['next Friday','bus leaves','staying with','probably rain','as soon as'],l:[
+{id:'cuenca',lv:'B1',t:'Un viaje a Cuenca',g:'Futuro: planes, citas y predicciones',r:'future',k:['next Friday','bus leaves','staying with','probably rain','as soon as'],l:[
 ['El próximo viernes vamos a viajar a Cuenca.','We’re going to travel to Cuenca next Friday.','We’re travelling to Cuenca next Friday.','Plan decidido: going to o presente continuo. Sin on delante de next.'],
 ['El bus sale a las seis de la mañana.','The bus leaves at six in the morning.','','Los horarios van en presente simple.'],
 ['Nos vamos a quedar con unos amigos.','We’re staying with some friends.','We’re going to stay with some friends.','Ya está acordado: presente continuo.'],
@@ -37,7 +37,7 @@ export const DILO=[
 ['Si tenemos tiempo, visitaremos el museo.','If we have time, we’ll visit the museum.','','If + presente, resultado con will.'],
 ['El domingo a esta hora estaremos volviendo a casa.','This time on Sunday, we’ll be driving home.','…we’ll be coming home.','Acción en marcha en un momento futuro: will be + -ing.'],
 ['¿Quieres venir con nosotros?','Do you want to come with us?','Would you like to come with us?','Come, no go: el movimiento es hacia quien habla.']]},
-{id:'oferta',t:'Una oferta de trabajo',g:'Condicionales: lo posible y lo imaginado',r:'cond12',k:['offer','salary','if I accepted','move','unless'],l:[
+{id:'oferta',lv:'B1',t:'Una oferta de trabajo',g:'Condicionales: lo posible y lo imaginado',r:'cond12',k:['offer','salary','if I accepted','move','unless'],l:[
 ['Me han ofrecido un trabajo en otra ciudad.','I’ve been offered a job in another city.','They’ve offered me a job in another city.','La pasiva con la persona delante es muy común en inglés.'],
 ['Si lo aceptara, ganaría más dinero.','If I accepted it, I’d earn more money.','If I took it, I’d make more money.','Imaginado: if + pasado, would en la otra mitad.'],
 ['Pero tendríamos que mudarnos.','But we’d have to move.','','Would have to: «tendríamos que».'],
@@ -46,7 +46,7 @@ export const DILO=[
 ['Si no me gusta, siempre puedo volver.','If I don’t like it, I can always come back.','','Posible de verdad: if + presente.'],
 ['¿Qué harías tú en mi lugar?','What would you do if you were me?','What would you do in my place?','Dos formas; la primera es la más usada.'],
 ['Necesito decidirlo antes del lunes.','I need to decide by Monday.','I have to decide before Monday.','By es el límite: el lunes como tarde.']]},
-{id:'tren',t:'El tren que perdí',g:'Arrepentirse: third conditional y wish',r:'cond3',k:['alarm','missed','interview','should have','next time'],l:[
+{id:'tren',lv:'B2',t:'El tren que perdí',g:'Arrepentirse: third conditional y wish',r:'cond3',k:['alarm','missed','interview','should have','next time'],l:[
 ['No oí la alarma y perdí el tren.','I didn’t hear the alarm and I missed the train.','','Perder un transporte es miss, no lose.'],
 ['Si me hubiera acostado antes, lo habría tomado.','If I’d gone to bed earlier, I’d have caught it.','If I had gone to bed earlier, I would have caught it.','If + had + participio; would have + participio.'],
 ['Ojalá hubiera puesto dos alarmas.','I wish I’d set two alarms.','','Wish + past perfect: pena por algo pasado.'],
@@ -55,7 +55,7 @@ export const DILO=[
 ['Si los hubiera llamado, me habrían esperado.','If I’d called them, they would have waited for me.','','Wait for alguien.'],
 ['Por suerte, me dieron otra oportunidad.','Luckily, they gave me another chance.','','«Oportunidad» aquí es chance.'],
 ['La próxima vez me levantaré a las cinco.','Next time I’ll get up at five.','','Get up es salir de la cama; wake up, despertarse.']]},
-{id:'obras',t:'La casa en obras',g:'Pasiva y mandar hacer: have something done',r:'passive2',k:['built','repaired','painted','was told','delivered'],l:[
+{id:'obras',lv:'B2',t:'La casa en obras',g:'Pasiva y mandar hacer: have something done',r:'passive2',k:['built','repaired','painted','was told','delivered'],l:[
 ['Nuestra casa fue construida en los años setenta.','Our house was built in the seventies.','','Be en pasado + participio.'],
 ['El mes pasado mandamos a arreglar el techo.','We had the roof repaired last month.','We had the roof fixed last month.','Have + cosa + participio: lo hizo otra persona.'],
 ['Ahora están pintando la cocina.','The kitchen is being painted now.','They’re painting the kitchen now.','Pasiva en marcha: is being + participio.'],
@@ -64,7 +64,7 @@ export const DILO=[
 ['Se dice que esta empresa es la mejor.','This company is said to be the best.','People say this company is the best.','Is said to + verbo: muy útil en Use of English 4.'],
 ['Hay que limpiar todo antes del fin de semana.','Everything has to be cleaned before the weekend.','Everything must be cleaned before the weekend.','Has to be + participio.'],
 ['La próxima vez lo haré yo mismo.','Next time I’ll do it myself.','','Myself al final da énfasis.']]},
-{id:'llamada',t:'Lo que me dijo mi jefa',g:'Contar lo que otro dijo',r:'reported',k:['said','asked me if','told me not to','apologised','offered'],l:[
+{id:'llamada',lv:'B1',t:'Lo que me dijo mi jefa',g:'Contar lo que otro dijo',r:'reported',k:['said','asked me if','told me not to','apologised','offered'],l:[
 ['Mi jefa me llamó y me preguntó si estaba ocupado.','My boss called and asked me if I was busy.','…asked me whether I was busy.','Pregunta indirecta: if + orden normal, sin was I.'],
 ['Le dije que estaba terminando un informe.','I told her I was finishing a report.','I said I was finishing a report.','Tell her; say sin persona.'],
 ['Me pidió que se lo enviara esa misma tarde.','She asked me to send it to her that afternoon.','','Ask me to + verbo. «Esta tarde» pasa a that afternoon.'],
@@ -73,7 +73,7 @@ export const DILO=[
 ['Me disculpé por el retraso.','I apologised for the delay.','','Apologise for + cosa. Sin «me».'],
 ['Se ofreció a ayudarme.','She offered to help me.','','Offer to + verbo, sin «se».'],
 ['Le agradecí que fuera tan paciente.','I thanked her for being so patient.','','Thank alguien for + -ing.']]},
-{id:'vecino',t:'El vecino misterioso',g:'Deducir: must, might, can’t',r:'deduction',k:['must be','can’t be','might','must have','may have'],l:[
+{id:'vecino',lv:'B1',t:'El vecino misterioso',g:'Deducir: must, might, can’t',r:'deduction',k:['must be','can’t be','might','must have','may have'],l:[
 ['Las luces del vecino están encendidas a las tres de la mañana.','My neighbour’s lights are on at three in the morning.','','Encendidas: on.'],
 ['Debe de trabajar de noche.','He must work at night.','','Must para lo que das por seguro. Aquí no es obligación.'],
 ['No puede ser médico: nunca lleva uniforme.','He can’t be a doctor: he never wears a uniform.','','Lo contrario de must al deducir es can’t, no mustn’t.'],
@@ -82,7 +82,7 @@ export const DILO=[
 ['Se le debe de haber caído algo.','He must have dropped something.','','Must have + participio: deducción sobre el pasado. Drop no lleva «se».'],
 ['No puede haber sido el gato, porque no tiene.','It can’t have been the cat, because he doesn’t have one.','','Can’t have + participio. One sustituye a a cat.'],
 ['Quizá debería invitarlo a un café y preguntarle.','Maybe I should invite him for a coffee and ask him.','Perhaps I should invite him for a coffee and ask him.','Invite for; ask him sin to.']]},
-{id:'correr',t:'Volver a correr',g:'Used to, gerundio e infinitivo',r:'usedto',k:['used to run','gave up','looking forward to','stopped','get used to'],l:[
+{id:'correr',lv:'B1',t:'Volver a correr',g:'Used to, gerundio e infinitivo',r:'usedto',k:['used to run','gave up','looking forward to','stopped','get used to'],l:[
 ['Antes corría todos los días.','I used to run every day.','','Used to + verbo: hábito que ya no existe.'],
 ['Lo dejé cuando nació mi hija.','I gave it up when my daughter was born.','I stopped when my daughter was born.','Give it up: el pronombre en medio. Nacer: be born.'],
 ['Echo de menos levantarme temprano.','I miss getting up early.','','Miss + -ing.'],

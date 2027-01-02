@@ -1,13 +1,9 @@
-import {diloDone} from './dilo.js';
-import {lectDone} from './lect.js';
 import {S,all,put,drop,iso,uid,media,logTime,addError,scale} from './store.js';
 import {$,$$,esc,fmt,icon,btn,link,bar,seg,toast,ask,copy,norm,shuffle,speak,playSeg} from './ui.js';
 import {VOCAB,GRAM,PRON,IPA} from './content-learn.js';
 import {PHV} from './content-verbs.js';
 import {FORMS} from './verbs.js';
 import {srcP} from './content-src.js';
-import {lawDone,exprDone} from './law.js';
-import {synDone} from './syn.js';
 import {TECH,DAY,LEVELS_INFO,CANDO} from './content-tech.js';
 import {SCALE,LINKS} from './content-exam.js';
 import {MOCKS} from './exam-index.js';
@@ -26,13 +22,6 @@ const pc=ex=>{const b=bestOf(ex);return b<0?null:Math.round(b*100)};
 const ear=(f,i,t='Escuchar')=>`<button type="button" class="ear" data-a="seg" data-v="${f}|${i}" aria-label="${esc(t)}">${icon('sound')}</button>`;
 const quiz=(id,title,items,next,kind)=>A.setCur({id,k:'',kind,title,items,next});
 
-// ---------- Portada
-export function vLearn(){const g=GRAM.filter(t=>bestOf('g-'+t.id)>=.8).length,p=PHV.filter(t=>bestOf('p-'+t.v)>=.8).length,v=VOCAB.filter((t,i)=>bestOf('v-'+(i+1))>=.8).length,s=PRON.filter(u=>bestOf('s-'+u.id)>=.8).length,cd=Object.values(CANDO).flat().length,cn=all('cando').filter(c=>c.id.startsWith('b2')&&c.v===2).length;
- const T=(h,i,c,t,d,n,m)=>`<a class="ltile" href="${h}" style="--k:var(--${c})">${icon(i)}<b>${t}</b><small>${d}</small>${m?`${bar(n/m*100)}<em>${n} de ${m}</em>`:''}</a>`;
- const G=(t,l)=>`<section>${t?`<h2>${t}</h2>`:''}<div class="ltiles">${l.join('')}</div></section>`;
- return head('Aprender','Consulta una regla cuando la necesites y practícala en el momento. Un bloque cuenta como dominado a partir del 80 %. <a href="#/metodo">Por qué está hecho así</a>')+
- `<div class="sech"><h2>Para el examen</h2><p>Lo que se evalúa en Use of English, Writing y Speaking.</p></div>`+G('',[T('#/gramatica','r','g','Gramática','Cada regla con su estructura, cómo decidir y qué confunde',g,GRAM.length),T('#/vocabulario','lessons','r','Vocabulario B2','Por tema, en contexto y con tus oraciones',v,VOCAB.length),T('#/phrasal','cards','w','Phrasal verbs','Por verbo: estructura, uso y diálogos',p,PHV.length),T('#/expresiones','lessons','w','Expresiones e idioms','136 expresiones por tema, con ejemplo y práctica',...exprDone()),T('#/sinonimos','lessons','r','Sinónimos con matiz','Cuál elegir entre palabras que se traducen igual',...synDone()),T('#/irregulares','cards','g','Verbos irregulares','95 verbos por patrón, en todos los tiempos'),T('#/tecnica','today','g','Cómo se hace el examen','Técnica por parte y simulacro cronometrado'),T('#/examenes','search','r','Tipos de examen','Cambridge, IELTS, TOEFL y otros: para qué sirve cada uno'),T('#/mcer','progress','l','Mi nivel según el MCER','Qué debes poder hacer en B2',cn,cd)])+
- `<div class="sech"><h2>Complementos</h2><p>No se examinan directamente. Dan soltura, oído y más vocabulario.</p></div>`+G('',[T('#/juridico','w','g','Inglés jurídico','18 unidades por nivel: contratos, juicio, negociación, datos…',...lawDone()),T('#/leer','r','r','Leer novelas','Tus libros .epub, con vocabulario, phrasal verbs y práctica'),T('#/dilo','s','s','Dilo en inglés','Historias cortas: de la frase en español a decirla en inglés',...diloDone()),T('#/lecturas','r','r','Lecturas guiadas','Preparar, leer y dos tareas. Con lecciones del British Council',...lectDone()),T('#/decir','s','s','Decir frases','Oído, uniones, acento y entonación'),T('#/sonidos','sound','l','Pronunciación','Sonidos difíciles para hispanohablantes',s,PRON.length),T('#/frases','lessons','s','Frases del día a día','Phrasal verbs en 80 frases con audio'),T('#/mazos','cards','r','Flashcards','Tus mazos de Anki y los que crees: tarjetas y dictado'),T('#/palabras','practice','s','Listas por nivel','7000 palabras de A1 a C2 por frecuencia'),T('#/diccionario','search','g','Diccionario','23 000 entradas en inglés y español, sin conexión')])}
 // ---------- Gramática
 let gl='';
 export function ruleOfDay(){const e=all('custom').filter(c=>c.deck==='err'&&GRAM.some(t=>c.tag===t.id)).sort((a,b)=>b.u-a.u)[0],un=GRAM.filter(t=>bestOf('g-'+t.id)<.8);

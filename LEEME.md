@@ -120,14 +120,18 @@ El texto de los libros se guarda en IndexedDB (`book-…`) y, con la sesión ini
 | `js/panel.js` | Cielo de habilidades, regla de nivel, evolución de doce semanas, intentos por parte y calendario. Las animaciones respetan «reducir movimiento» |
 | `js/content-exams.js`, `js/exams.js` | `#/examenes`: comparación de exámenes con sus fuentes. Los datos cambian: revisa la fecha del pie |
 
+## Aprender por niveles
+`js/ruta.js` dibuja `#/aprender`: cuatro etapas (`STAGES`) y sus áreas (`areas`). El avance sale de los resultados guardados: un bloque cuenta con 80 %, o 60 % en los ejercicios de examen, y todas las áreas pesan igual. Al añadir contenido, ponle `lv` (B1, B2 o C1) y aparecerá en su etapa. `#/aprender/prueba/base` y `/b2` son pruebas de gramática que dan por superada esa área.
+
 ## Dilo en inglés y lecturas guiadas
 | Archivo | Qué hace |
 | --- | --- |
 | `js/content-dilo.js` | `DILO`: 10 historias de 8 frases `[español, inglés, otras formas, motivo]`, cada una con su regla (`r`). `VARIAS`: 8 palabras del español con varias en inglés, que se ven en `#/sinonimos/es-…` |
 | `js/dilo.js` | `#/dilo`: tiempo por frase, respuesta con voz, autoevaluación y tarjetas de lo fallado |
-| `js/content-lect.js` | `LECT`: 6 lecturas propias con preparación, verdadero/falso/no se dice y una tarea de destreza. `BC`: enlaces a las lecciones gratuitas del British Council; sus condiciones no permiten copiarlas ni adaptarlas, así que aquí solo se enlazan |
-| `js/lect.js` | `#/lecturas` |
-| `audio/v2` | Voces de estas frases. `js/bank.js` suma los índices de todas las carpetas de `DIRS` |
+| `js/content-lect.js` | `LECT`: 10 lecturas propias con preparación, verdadero/falso/no se dice y una tarea de destreza. `BC`: enlaces a las lecciones gratuitas del British Council; sus condiciones no permiten copiarlas ni adaptarlas, así que aquí solo se enlazan |
+| `js/lect.js` | `#/lecturas` y la caja de lecciones del British Council |
+| `js/content-escr.js`, `js/escr.js` | `#/escritura`: 9 modelos propios con tres tareas y, en `BCW`, los enlaces de Writing |
+| `audio/v2`, `audio/v3` | Voces de estas frases. `js/bank.js` suma los índices de todas las carpetas de `DIRS` |
 
 ## Sinónimos
 | Archivo | Qué hace |

@@ -1406,6 +1406,67 @@ No se pudo comprobar. Revisa la conexión. | Couldn’t check. Check your connec
 Las versiones nuevas llegan solas. Tu avance se conserva y se sincroniza. | New versions arrive by themselves. Your progress is kept and synced.
 Ocultar aviso | Hide notice
 Perderás las respuestas de este ejercicio que aún no corregiste. ¿Actualizar ahora? | You will lose the answers in this exercise that you haven’t checked yet. Update now?
+Aprender por niveles | Learn by level
+Cuatro etapas ordenadas por nivel. Cada una tiene un objetivo y mide tu avance con tus resultados. | Four stages ordered by level. Each one has a goal and measures your progress with your results.
+Etapas | Stages
+A2 y B1 | A2 and B1
+Meta B2 | B2 goal
+Examen | Exam
+Más allá | Beyond
+C1 y profesión | C1 and work
+Base: A2 y B1 | Foundation: A2 and B1
+Examen: B2 First | Exam: B2 First
+Más allá: C1 y profesión | Beyond: C1 and work
+Entender y contar lo cotidiano sin bloquearte. Es el suelo sobre el que se apoya el B2. | Understand and talk about everyday things without getting stuck. B2 is built on this.
+Opinar, comparar y matizar con soltura. Es el nivel que certifica el B2 First. | Give opinions, compare and add nuance with ease. This is the level B2 First certifies.
+Demostrar ese nivel con el formato, el tiempo y los criterios de Cambridge. | Show that level with Cambridge’s format, timing and criteria.
+Seguir creciendo después del examen o usar el inglés en tu trabajo. No hace falta para aprobar. | Keep growing after the exam or use English at work. Not needed to pass.
+Siguiente paso: | Next step:
+Prueba de gramática | Grammar test
+Simulacro cronometrado | Timed mock exam
+Un bloque cuenta a partir del 80 %. Todas las áreas pesan igual. Ninguna etapa está bloqueada. Si superas la prueba, la gramática de la etapa queda completa sin repetirla. | A block counts from 80%. All areas weigh the same. No stage is locked. If you pass the test, the grammar in this stage is complete without repeating it.
+Un bloque cuenta a partir del 80 %. Todas las áreas pesan igual. Ninguna etapa está bloqueada. | A block counts from 80%. All areas weigh the same. No stage is locked.
+Un ejercicio cuenta a partir del 60 %, el valor que la app usa como zona de aprobado. En Speaking cuentan tres grabaciones por parte. Todas las áreas pesan igual. Ninguna etapa está bloqueada. | An exercise counts from 60%, the figure the app uses as the pass zone. In Speaking, three recordings per part count. All areas weigh the same. No stage is locked.
+Etapa completa. | Stage complete.
+Superada con la prueba | Passed with the test
+Vocabulario por tema | Vocabulary by topic
+Sinónimos y matices | Synonyms and nuances
+Expresiones | Expressions
+Escritura | Writing
+Inglés jurídico: base | Legal English: foundation
+Inglés jurídico: intermedio | Legal English: intermediate
+Inglés jurídico: avanzado | Legal English: advanced
+Además, | In addition,
+Herramientas para cualquier nivel | Tools for any level
+Para consultar, repasar y ganar soltura. No cuentan en las etapas. | To look things up, review and gain fluency. They don’t count towards the stages.
+Consultar | Look up
+Practicar con soltura | Practise fluency
+Ver todas las etapas | See all stages
+Avance por etapas | Progress by stage
+Mide lo que has superado en la app. Tu nivel estimado está arriba, en la escala de Cambridge. | It measures what you have passed in the app. Your estimated level is above, on the Cambridge scale.
+Las partes del examen, con su formato real. Para estudiar por niveles, ve a | The parts of the exam in their real format. To study by level, go to
+Antes de practicar | Before you practise
+No tienen formato de examen. Preparan la habilidad que vas a usar. | They are not in exam format. They prepare the skill you are going to use.
+Diez textos por nivel, con preparación y dos tareas | Ten texts by level, with preparation and two tasks
+Escritura guiada | Guided writing
+Nueve modelos por nivel, con tres tareas antes de escribir | Nine models by level, with three tasks before you write
+Lees un modelo, ves cómo está hecho y haces tres tareas antes de escribir el tuyo. Ordenada por nivel. | Read a model, see how it is built and do three tasks before writing your own. Ordered by level.
+Preparas el vocabulario, lees y haces dos tareas: una de comprensión y otra de destreza. Ordenadas por nivel. | You prepare the vocabulary, read and do two tasks: one on comprehension and one on a reading skill. Ordered by level.
+B1: base | B1: foundation
+B2: tu objetivo | B2: your goal
+C1: más allá del examen | C1: beyond the exam
+Se abren en LearnEnglish. Haz una por semana y márcala al volver. Son del British Council y aquí solo se enlazan. | They open on LearnEnglish. Do one a week and tick it off when you return. They belong to the British Council and are only linked here.
+Ver cómo se construye un texto antes de escribir el tuyo. | See how a text is built before writing your own.
+Organisation, Communicative Achievement y Language: tres de los cuatro criterios de Writing. | Organisation, Communicative Achievement and Language: three of the four Writing criteria.
+Analizar un modelo da recursos que puedes reutilizar. Escribir justo después los fija. | Analysing a model gives you resources to reuse. Writing straight afterwards makes them stick.
+Comprueba el vocabulario y lee el modelo entero. | Check the vocabulary and read the whole model.
+Haz las tres tareas: función de cada parte, registro y conectores. | Do the three tasks: purpose of each part, register and linkers.
+Escribe tu texto sin copiar el modelo y pide la corrección. | Write your text without copying the model and ask for a correction.
+Di qué significa cada expresión y después ábrela para comprobarlo. | Say what each expression means, then open it to check.
+2. Lee el modelo | 2. Read the model
+En qué fijarte | What to notice
+6. Escribe el tuyo | 6. Write your own
+Ahora una tarea del mismo tipo con formato de examen: cronómetro, plan, frases útiles y puntuación. | Now a task of the same type in exam format: timer, plan, useful phrases and scoring.
 `;
 // Textos con números o nombres dentro. t traduce la pieza capturada.
 export const PAT=[
@@ -1415,7 +1476,8 @@ export const PAT=[
 [/^El tono más intenso es tu meta diaria de (\d+) minutos\.$/,m=>`The darkest shade is your daily goal of ${m[1]} minutes.`],[/^Media de (\d) de 5 habilidades$/,m=>`Average of ${m[1]} of 5 skills`],
 [/^Tu media es (\d+) en la escala de Cambridge\. B2 empieza en 160\.$/,m=>`Your average is ${m[1]} on the Cambridge scale. B2 starts at 160.`],[/^Últimos intentos: (.+)$/,m=>`Latest attempts: ${m[1].replaceAll(' %','%')}`],
 [/^(Reading|Use of English|Writing|Listening|Speaking), últimas doce semanas: (?:de (\d+) a )?(\d+)$/,m=>`${m[1]}, last twelve weeks: ${m[2]?`from ${m[2]} to `:''}${m[3]}`],[/^(Reading|Use of English|Writing|Listening|Speaking): (\d+), (.+?)(?:\. Hace un mes, (\d+))?$/,(m,t)=>`${m[1]}: ${m[2]}, ${t(m[3])}${m[4]?`. A month ago, ${m[4]}`:''}`],
-[/^Tienes la versión (.+)\.$/,m=>`You have version ${m[1]}.`],[/^Actualizada a la versión (.+)$/,m=>`Updated to version ${m[1]}`],[/^Frase (\d+) de (\d+)$/,m=>`Sentence ${m[1]} of ${m[2]}`],[/^Párrafo (\d)$/,m=>`Paragraph ${m[1]}`],[/^B2: tu nivel objetivo \((\d+) de (\d+)\)$/,m=>`B2: your target level (${m[1]} of ${m[2]})`],[/^C1: para cuando las de B2 te resulten cómodas \((\d+) de (\d+)\)$/,m=>`C1: for when B2 feels comfortable (${m[1]} of ${m[2]})`],[/^(\d+) casi bien\. $/,m=>`${m[1]} almost right. `],[/^«(.+)» en inglés$/,m=>`“${m[1]}” in English`],
+[/^Tienes la versión (.+)\.$/,m=>`You have version ${m[1]}.`],[/^Actualizada a la versión (.+)$/,m=>`Updated to version ${m[1]}`],[/^(\d+ %)\. Estás aquí$/,m=>`${m[1]}. You are here`],[/^(.+)\. Estás aquí$/,(m,t)=>`${t(m[1])||m[1]}. You are here`],[/^Tu etapa: (.+)$/,(m,t)=>`Your stage: ${t(m[1])||m[1]}`],[/^Siguiente paso en (.+):$/,(m,t)=>`Next step in ${(t(m[1][0].toUpperCase()+m[1].slice(1))||m[1]).toLowerCase()}:`],[/^(Seguir con|Abrir) (.+)$/,(m,t)=>{const x=t(m[2][0].toUpperCase()+m[2].slice(1));return x?`${m[1]==='Abrir'?'Open':'Continue with'} ${x}`:null}],[/^Prueba de gramática: (\d+) %$/,m=>`Grammar test: ${m[1]}%`],[/^Lecciones gratuitas del British Council \((\d+) de (\d+)\)$/,m=>`Free British Council lessons (${m[1]} of ${m[2]})`],[/^(\d+) palabras\. Objetivo: de (\d+) a (\d+)\.$/,m=>`${m[1]} words. Goal: ${m[2]} to ${m[3]}.`],
+[/^Frase (\d+) de (\d+)$/,m=>`Sentence ${m[1]} of ${m[2]}`],[/^Párrafo (\d)$/,m=>`Paragraph ${m[1]}`],[/^B2: tu nivel objetivo \((\d+) de (\d+)\)$/,m=>`B2: your target level (${m[1]} of ${m[2]})`],[/^C1: para cuando las de B2 te resulten cómodas \((\d+) de (\d+)\)$/,m=>`C1: for when B2 feels comfortable (${m[1]} of ${m[2]})`],[/^(\d+) casi bien\. $/,m=>`${m[1]} almost right. `],[/^«(.+)» en inglés$/,m=>`“${m[1]}” in English`],
 [/^(\d+) de (\d+)$/,(m)=>`${m[1]} of ${m[2]}`],
 [/^(\d+) de (\d+) hechos$/,m=>`${m[1]} of ${m[2]} done`],
 [/^(\d+) de (\d+) sueltas$/,m=>`${m[1]} of ${m[2]} fluent`],

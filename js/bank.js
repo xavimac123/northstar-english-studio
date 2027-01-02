@@ -1,7 +1,7 @@
 // Voces de la app para palabras y frases sueltas.
-// 1) audio/v1 y audio/v2: grabadas con una voz neuronal, en dos acentos y sin conexión una vez oídas. 2) Personas: Wikimedia Commons, por internet.
+// 1) audio/v1, v2 y v3: grabadas con una voz neuronal, en dos acentos y sin conexión una vez oídas. 2) Personas: Wikimedia Commons, por internet.
 // El navegador guarda cada índice: para añadir voces se crea otra carpeta y se suma aquí.
-const DIRS=['audio/v1/','audio/v2/'];let ids=null,wait=null,cur=null,late=0;
+const DIRS=['audio/v1/','audio/v2/','audio/v3/'];let ids=null,wait=null,cur=null,late=0;
 export const norm=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'');
 // El nombre del archivo sale del texto. Debe dar lo mismo que tools/voces.py.
 export function fid(t){const n=norm(t);if(n.length<33&&/^[a-z' -]+$/.test(n))return n.replace(/ /g,'_').replace(/'/g,'.');let h=5381;for(let i=0;i<n.length;i++){const c=n.charCodeAt(i);h=((h*33)^(c&255))>>>0;h=((h*33)^(c>>8))>>>0}return'x'+h.toString(16).padStart(8,'0')}
