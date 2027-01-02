@@ -163,6 +163,17 @@ En `js/content-law.js`, `ROUTE` ordena las unidades por nivel y `BOOKS` dice qu�
 
 De los libros infantiles solo se cita título y página. No subas sus textos, dibujos ni audios.
 
+## Lector con voz natural
+| Archivo | Qué hace |
+| --- | --- |
+| `js/vozn.js` | Reproductor de los libros: resalta la frase y la palabra que suenan, repite, cambia la velocidad, guarda cada tramo y prepara capítulos. Las lecturas pasan a los otros equipos por la cuenta (`voz-libro-capítulo-tramo`, como mucho 80) |
+| `js/vozw.js` | Crea el sonido en un proceso aparte. Con tarjeta gráfica (WebGPU) usa `voz1/gpu-*`; si no hay o falla la frase de control, `voz1/cpu-*`, con varios procesos a la vez. Ajusta ritmo, pausas y volumen |
+| `js/fonemas.js` | De texto a sonidos: números, siglas, homógrafos («read», «live», «wound»), habla popular y nombres propios (`NOM`, para corregir uno que suene mal). `frases` corta sin romper «Mr.» ni «…», said» |
+| `js/ogg.js` | Comprime a Opus |
+| `voz1/`, `data/voz1/` | Modelo, voces, diccionarios y motor. Los prepara `tools/voz-modelo.py`. El navegador los guarda: si cambian, usa `voz2` |
+
+Nunca subas al repositorio lecturas de libros con derechos: cada una se crea y se queda en los equipos y la cuenta del dueño.
+
 ## Voces de palabras y frases sueltas
 | Archivo | Qué hace |
 | --- | --- |

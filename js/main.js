@@ -29,6 +29,7 @@ import * as LC from './lect.js';
 import * as ES from './escr.js';
 import * as RT from './ruta.js';
 import {vBib} from './biblia.js';
+import * as VN from './vozn.js';
 import * as UP from './update.js';
 const K=EDITION.kids?await import('./kids.js'):null;
 load();
@@ -44,7 +45,7 @@ function render(keep){LX.closeDict();A.stopAll();L.stop();DK.stop();SY.stop();RD
  $('#main').innerHTML=(canSave?'':'<div class="note bad">Este navegador no permite guardar. Descarga una copia en Ajustes antes de salir.</div>')+(V[r]||A.vToday)(...a);
  $('#main').classList.toggle('in',!keep);if(!keep){scrollTo(0,0);document.title=($('#main h1')?.textContent||'Hoy')+' | Northstar'}A.wcount();native?.screen?.(r);H.onRender();SY.onRender();SN.onRender();D.unmark();if($('#ex'))D.loadDict().catch(()=>{});if(sp==='b2'){L.mockUI();H.count()}}
 const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-function settings(){const s=S.settings,vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return `<header class="ph"><h1>Ajustes y copias</h1></header>${CL.settingsCard()}${UP.card()}<div class="two"><section class="card"><h2>Mi examen</h2><label class="f">Fecha del B2 First<input type="date" data-set="exam" value="${s.exam}"></label><p class="fine">¿Aún sin fecha? <a href="https://www.cambridgeenglish.org/exams-and-tests/first/exam-dates/" target="_blank" rel="noopener">Mira las fechas de 2027</a> y confirma con el centro. Una fecha real es lo que convierte el estudio en un plan.</p>
+function settings(){const s=S.settings,vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return `<header class="ph"><h1>Ajustes y copias</h1></header>${CL.settingsCard()}${UP.card()}${VN.card()}<div class="two"><section class="card"><h2>Mi examen</h2><label class="f">Fecha del B2 First<input type="date" data-set="exam" value="${s.exam}"></label><p class="fine">¿Aún sin fecha? <a href="https://www.cambridgeenglish.org/exams-and-tests/first/exam-dates/" target="_blank" rel="noopener">Mira las fechas de 2027</a> y confirma con el centro. Una fecha real es lo que convierte el estudio en un plan.</p>
  <label class="f">Minutos por día<select data-set="minutes">${[15,30,45,60].map(n=>`<option ${n==s.minutes?'selected':''}>${n}</option>`).join('')}</select></label><label class="f">Tarjetas nuevas por día<select data-set="newCards">${[4,8,12,16].map(n=>`<option ${n==s.newCards?'selected':''}>${n}</option>`).join('')}</select></label>
  <fieldset class="f"><legend>Acento de palabras y frases</legend>${seg("acc",[["us","Estados Unidos"],["uk","Reino Unido"]],accent())}</fieldset><label class="f">Voz de respaldo<select data-set="voice"><option value="">Automática, según el acento</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===s.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label><p class="fine">El respaldo solo habla cuando una palabra o frase no está grabada en la app.</p>${btn('Probar voz','testv',{i:'sound'})}</section>
  <section class="card"><h2>Mi semana</h2>${[1,2,3,4,5,6,0].map(d=>`<label class="f line2">${DAYS[d]}<select data-week="${d}">${Object.entries(A.SK).map(([k,v])=>`<option value="${k}" ${s.week[d]===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>`).join('')}</section></div>

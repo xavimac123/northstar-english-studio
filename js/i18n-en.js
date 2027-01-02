@@ -1546,6 +1546,48 @@ Lenta | Slow
 Pausada | Measured
 Rápida | Fast
 Narrador | Narrator
+Frase anterior | Previous sentence
+Frase siguiente | Next sentence
+Repetir la frase | Repeat the sentence
+La frase que suena se resalta. | The sentence being read is highlighted.
+Lectura lista. La frase que suena se resalta. | Reading ready. The sentence being read is highlighted.
+Voz | Voice
+Heart, mujer, Estados Unidos | Heart, female, American
+Emma, mujer, Reino Unido | Emma, female, British
+Michael, hombre, Estados Unidos | Michael, male, American
+George, hombre, Reino Unido | George, male, British
+La voz del equipo | Device voice
+Al tocar el texto | When you tap the text
+Ver significado | See meaning
+Oír desde ahí | Listen from there
+Preparar todo el capítulo | Prepare the whole chapter
+Detener la preparación | Stop preparing
+Crea de una vez las lecturas del capítulo. Con tu cuenta, también quedan listas en tu celular. | Creates all the readings for the chapter at once. With your account, they are also ready on your phone.
+Los capítulos que prepares en tu computadora se oyen aquí con la misma voz, si entraste con tu cuenta. | Chapters you prepare on your computer play here with the same voice, if you are signed in.
+Voz natural. | Natural voice.
+En el celular puede tardar en empezar. Es más rápido preparar el capítulo en tu computadora: aparecerá aquí solo. | On a phone it may take a while to start. It is faster to prepare the chapter on your computer: it will appear here by itself.
+En el celular puede tardar en empezar. Es más rápido preparar el capítulo en tu computadora, con tu cuenta iniciada en los dos equipos. | On a phone it may take a while to start. It is faster to prepare the chapter on your computer, signed in on both devices.
+Descargar la voz | Download the voice
+Usar la voz del equipo | Use the device voice
+Iniciando la voz… | Starting the voice…
+Preparando la voz… | Preparing the voice…
+Cambiando de método… | Switching method…
+En pausa. | Paused.
+Descargando la lectura que preparaste… | Downloading the reading you prepared…
+Lee la voz de tu equipo. | Read by your device’s voice.
+Tu tarjeta gráfica no es compatible. Se usará el procesador. | Your graphics card is not supported. The processor will be used.
+Se detiene al acabar este tramo. | It will stop after this part.
+Capítulo listo en este equipo. | Chapter ready on this device.
+Capítulo listo. También lo verás en tus otros equipos. | Chapter ready. You will also see it on your other devices.
+Elige una voz natural en Ajustes | Choose a natural voice in Settings
+No se pudo descargar la voz. Revisa la conexión e inténtalo otra vez. | The voice could not be downloaded. Check your connection and try again.
+No queda espacio para la voz en este equipo. | There is no space left for the voice on this device.
+La voz natural no funciona en este equipo. Usa la voz del equipo en Ajustes. | The natural voice does not work on this device. Use the device voice in Settings.
+No se pudo reproducir. Pulsa Escuchar otra vez. | Could not play. Press Listen again.
+Voz natural del lector | Natural reading voice
+Está descargada en este equipo y funciona sin internet. | It is downloaded on this device and works offline.
+Quitar la voz de este equipo | Remove the voice from this device
+La voz se volverá a descargar cuando la uses. Tus lecturas preparadas se conservan. | The voice will download again when you use it. Your prepared readings are kept.
 Narrador: Michael Armenta | Narrator: Michael Armenta
 Toca un número para oír desde ahí. | Tap a number to listen from there.
 Cargando la grabación… | Loading the recording…
@@ -1561,6 +1603,7 @@ Entender un texto profundo en inglés actual, leyéndolo y oyéndolo a la vez. |
 `;
 // Textos con números o nombres dentro. t traduce la pieza capturada.
 export const PAT=[
+[/^Descargando la voz… (\d+) %$/,m=>`Downloading the voice… ${m[1]}%`],[/^Preparando la voz… empieza en unos (\d+) segundos\.$/,m=>`Preparing the voice… starts in about ${m[1]} seconds.`],[/^Preparando el capítulo: tramo (\d+) de (\d+), (\d+) %$/,m=>`Preparing the chapter: part ${m[1]} of ${m[2]}, ${m[3]}%`],[/^(\d+) de (\d+) tramos listos\.$/,m=>`${m[1]} of ${m[2]} parts ready.`],[/^Lee (Heart|Emma|Michael|George)\.$/,m=>`Read by ${m[1]}.`],[/^Se descarga una sola vez \(unos (\d+) MB, mejor con wifi\) y luego funciona sin internet\. Tus libros no se envían a ningún servicio de voz\.$/,m=>`It downloads once (about ${m[1]} MB, better on Wi-Fi) and then works offline. Your books are not sent to any voice service.`],
 [/^«(.+)»: cuál elegir$/,m=>`“${m[1]}”: which one to choose`],
 [/^(faltan (\d+) puntos|falta 1 punto)$/,m=>m[2]?`${m[2]} points to go`:'1 point to go'],[/^\+(\d+) sobre la meta$/,m=>`+${m[1]} above the goal`],[/^en la meta$/,()=>'at the goal'],
 [/^(Subiste|Bajaste) (\d+) en un mes\.$/,m=>`${m[1]==='Subiste'?'Up':'Down'} ${m[2]} in a month.`],[/^(\d+) días? con estudio en( las últimas)? doce semanas$/,m=>`${m[1]} day${m[1]==1?'':'s'} studied in twelve weeks`],

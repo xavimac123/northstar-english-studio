@@ -20,7 +20,7 @@ export function setting(k,v){S.settings={...S.settings,[k]:v,u:Date.now()};save(
 // Combina dos copias: en cada registro gana el cambio más reciente.
 export function merge(a,b){const out=fresh();out.settings=(b.settings?.u||0)>(a.settings?.u||0)?{...out.settings,...b.settings}:{...out.settings,...a.settings};
  for(const c of COLL){out[c]={...obj(a[c])};for(const [k,v] of Object.entries(obj(b[c]))){if(['__proto__','constructor','prototype'].includes(k)||!v||typeof v!=='object')continue;const w=out[c][k];
-  if(c==='days'&&w)out[c][k]={...w,...v,min:Math.max(w.min||0,v.min||0),done:{...w.done,...v.done}};else if(c==='books'&&w&&!w.del&&!v.del){const [x,y]=(v.u||0)>(w.u||0)?[w,v]:[v,w];out[c][k]={...x,...y,d:{...x.d,...y.d},r:{...x.r,...y.r},nube:y.nube||x.nube||0}}else if(!w||(v.u||0)>(w.u||0))out[c][k]=v}}
+  if(c==='days'&&w)out[c][k]={...w,...v,min:Math.max(w.min||0,v.min||0),done:{...w.done,...v.done}};else if(c==='books'&&w&&!w.del&&!v.del){const [x,y]=(v.u||0)>(w.u||0)?[w,v]:[v,w];out[c][k]={...x,...y,d:{...x.d,...y.d},r:{...x.r,...y.r},...(x.v||y.v?{v:{...x.v,...y.v}}:{}),nube:y.nube||x.nube||0}}else if(!w||(v.u||0)>(w.u||0))out[c][k]=v}}
  return out}
 const SKILLMAP={'Reading and Use of English':null,Listening:'l',Writing:'w',Speaking:'s'};
 // Lee registros de la versión anterior (copia JSON, archivo de Drive o navegador).

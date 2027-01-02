@@ -1,0 +1,85 @@
+// De texto inglés a los sonidos que usa la voz natural. Adaptado de misaki (hexgrad, Apache 2.0): mismo diccionario y mismas reglas de acento, con una lectura del contexto más sencilla.
+// Cada palabra conserva su posición en el texto original, para poder resaltarla mientras suena.
+const P1='ˈ',P2='ˌ',VOW=new Set('AIOQWYaiuæɑɒɔəɛɜɪʊʌᵻɐ'),CON=new Set('bdfhjklmnpstvwzðŋɡɹɾʃʒʤʧθ'),TAU=new Set('AIOWYiuæɑəɛɪɹʊʌ'),DIPH=new Set('AIOQWYʤʧ');
+export function stress(ps,s){if(s==null||!ps)return ps;const h1=ps.includes(P1),h2=ps.includes(P2),re=(m)=>{const i=[...ps].findIndex(c=>VOW.has(c));return i<0?ps:ps.slice(0,i)+m+ps.slice(i)};
+ if(s<-1)return ps.replace(/[ˈˌ]/g,'');if(s===-1||(s===0||s===-.5)&&h1)return ps.replace(/ˌ/g,'').replace(/ˈ/g,P2);if((s===0||s===.5||s===1)&&!h1&&!h2)return re(P2);if(s>=1&&!h1&&h2)return ps.replace(/ˌ/g,P1);if(s>1&&!h1&&!h2)return re(P1);return ps}
+// ---------- Números
+const U='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),TN='  twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+export function num(n){if(n<20)return U[n];if(n<100)return TN[n/10|0]+(n%10?' '+U[n%10]:'');if(n<1000)return U[n/100|0]+' hundred'+(n%100?' and '+num(n%100):'');for(const [v,w] of [[1e9,'billion'],[1e6,'million'],[1e3,'thousand']])if(n>=v)return num(Math.floor(n/v))+' '+w+(n%v?(n%v<100?' and ':' ')+num(n%v):'');return String(n)}
+const ORD={one:'first',two:'second',three:'third',five:'fifth',eight:'eighth',nine:'ninth',twelve:'twelfth'},ord=n=>num(n).replace(/\w+$/,w=>ORD[w]||(/y$/.test(w)?w.slice(0,-1)+'ieth':w+'th')),year=n=>n%1000<10||n<1100||n>2099?num(n):num(n/100|0)+' '+(n%100===0?'hundred':n%100<10?'oh '+U[n%100]:num(n%100));
+export function numWords(w){let m;if(m=/^(\d{1,2}):(\d\d)$/.exec(w))return num(+m[1])+(m[2]==='00'?" o'clock":+m[2]<10?' oh '+U[+m[2]]:' '+num(+m[2]));if(m=/^([$£€])([\d,]+)(?:\.(\d\d))?$/.exec(w)){const n=+m[2].replace(/,/g,''),[a,b]={$:['dollar','cents'],'£':['pound','pence'],'€':['euro','cents']}[m[1]];return num(n)+' '+a+(n===1?'':'s')+(+m[3]?' and '+num(+m[3])+' '+b:'')}
+ if(m=/^([\d,]+)(st|nd|rd|th)$/i.exec(w))return ord(+m[1].replace(/,/g,''));if(m=/^(\d{4})s$/.exec(w))return year(+m[1]).replace(/\w+$/,x=>/y$/.test(x)?x.slice(0,-1)+'ies':x+'s');if(m=/^(\d+)\.(\d+)$/.exec(w))return num(+m[1])+' point '+[...m[2]].map(x=>U[x]).join(' ');if(/^\d{4}$/.test(w)&&+w>=1100&&+w<2100)return year(+w);if(/^0\d+$/.test(w)||/^\d{10,}$/.test(w))return[...w].map(x=>U[x]).join(' ');const n=+w.replace(/,/g,'');return Number.isFinite(n)?num(n):''}
+// ---------- Contexto: la misma palabra suena distinto según su función
+const W=s=>new Set(s.split(' ')),DET=W("the a an this that these those my your his her its our their some any no each every another one's whose which"),MOD=W("to will would can could shall should may might must do does did don't didn't doesn't won't can't cannot couldn't wouldn't shouldn't mustn't let's let please i'll you'll he'll she'll we'll they'll it'll i'd you'd he'd she'd we'd they'd"),PRO=W('i you he she it we they who'),HAV=W("have has had having i've you've we've they've hadn't haven't hasn't"),BE=W("is are was were be been being am i'm he's she's it's you're we're they're isn't wasn't weren't aren't get got getting gets"),PRE=W('of in on at with from by for into onto about without under over through between behind after before'),NAM=/^[A-Z][a-z]/;
+function tag(w,i,T){const at=k=>{const x=T[k];return x&&x.w!==undefined&&!x.brk?x.w.toLowerCase():''},raw=T[i-1]?.w||'',p=at(i-1),q=at(i-2),n=at(i+1),n2=at(i+2),adv=/ly$|^(not|never|always|just|also|only|still|even|ever)$/.test(p),pp=adv?q:p,verb=MOD.has(pp)||PRO.has(pp);
+ switch(w){case'read':case'reread':if(MOD.has(pp))return'VB';if(HAV.has(pp)||BE.has(pp))return'VBN';if(DET.has(p))return'NOUN';return pp?'VBD':'VB';
+  case'wound':return/^(up|round|around|its|his|her|their|through|down|the|a|off|back)$/.test(n)&&!DET.has(p)?'VBD':'NN';
+  case'used':return n==='to'&&(!BE.has(pp)||/^(get|got|getting|gets)$/.test(pp)||/ing$/.test(n2)||DET.has(n2)||/^(it|him|them|me|us|you|being|seeing|such)$/.test(n2))?'VBD':'VBN';
+  case'that':return PRE.has(p)||/^(like|all|than|do|did|know|knew|about|why)$/.test(p)&&!n||!n||/^(one|way|time|day|night|moment|morning|evening|very|same|sort|kind|much|far|point)$/.test(n)||T[i-1]?.pun!==','&&!p&&/^(is|was|were|would|will|could|can|did|does|had|has|might|must|night|one|'s)$/.test(n)||!T[i-1]||/[.!?“]/.test(T[i-1].pun||'')?'DT':'IN';
+  case'live':return DET.has(p)||BE.has(p)&&!/^(in|on|at|with|here|there|by|near|for|and)$/.test(n)&&n!==''?'ADJ':'VERB';
+  case'lives':return(PRO.has(p)||NAM.test(raw)&&!DET.has(p)||p==='that')&&!/^(of|were|are|and|depend)/.test(n)||/^(in|here|there|alone|next|at|with)$/.test(n)&&!DET.has(p)&&!/ed$|ir$/.test(p)?'VERB':'NOUN';
+  case'close':return verb&&!BE.has(pp)||DET.has(n)&&!BE.has(pp)||/^(your|my|his|her|their|its|ranks|behind)$/.test(n)?'VERB':'ADJ';
+  case'minute':return/^(very|so|most|too|tiny|with|in)$/.test(p)?'ADJ':'NOUN';case'bow':return verb||/^(low|deeply|down|to|before)$/.test(n)&&!DET.has(p)?'VERB':'NOUN';case'learned':return DET.has(p)||p==='very'?'ADJ':'VERB';
+  case'overall':case'underground':case'uphill':return DET.has(p)?'ADJ':'ADV'}
+ if(DET.has(p)||PRE.has(p)||PRE.has(q)&&/(ed|ing|ous|ful|al|ive|y)$/.test(p)||DET.has(q)&&!verb)return'NOUN';if(verb)return'VERB';if(/^(the|a|an|him|them|me|us|itself|himself|herself|her|his)$/.test(n)&&p&&!BE.has(p)&&!NAM.test(raw))return'VERB';return''}
+// ---------- Diccionario
+const ABR={'mr.':'Mister','mrs.':'Mrs','ms.':'Miz','dr.':'Doctor','prof.':'Professor','st.':'Saint','vs.':'versus','etc.':'etcetera','jr.':'Junior','sr.':'Senior','capt.':'Captain','no.':'number','mr':'Mister','dr':'Doctor','ms':'Miz',"int'l":'international'};
+// Habla popular escrita tal como suena, frecuente en novelas.
+const HABLA={us:{"an'":'ən',"o'":'ə',"ol'":'ˈOl',"'em":'əm',"'ere":'ˈɪɹ',"yeh":'jə',"yeh'll":'jəl',"yeh're":'jəɹ',"yehr":'jəɹ',"ter":'tə',"fer":'fəɹ',"jus'":'ʤˈʌst',"'tis":'tˈɪz',"'twas":'twˈʌz',"shh":'ʃː',"hmm":'hmː',"mmm":'mː',"er":'ˈɜɹ',"erm":'ˈɜɹm',"dunno":'dənˈO',"gonna":'ɡˈʌnə',"tsk":'tˈɪsk',"ha":'hˈɑ',"oi":'ˈY',"ow":'ˈW'},uk:{"an'":'ən',"o'":'ə',"ol'":'ˈQl',"'em":'əm',"'ere":'ˈɪə',"yeh":'jə',"yeh'll":'jəl',"yeh're":'jə',"yehr":'jə',"ter":'tə',"fer":'fə',"jus'":'ʤˈʌst',"'tis":'tˈɪz',"'twas":'twˈɒz',"shh":'ʃː',"hmm":'hmː',"mmm":'mː',"er":'ˈɜː',"erm":'ˈɜːm',"dunno":'dənˈQ',"gonna":'ɡˈʌnə',"tsk":'tˈɪsk',"ha":'hˈɑː',"oi":'ˈY',"ow":'ˈW'}};
+// Nombres y voces que el respaldo lee mal. Van en los dos acentos: estadounidense | británico.
+const NOM=Object.fromEntries(`mcgonagall məɡˈɑnəɡᵊl məɡˈɒnəɡᵊl;hufflepuff hˈʌfᵊlpˌʌf hˈʌfᵊlpˌʌf;ravenclaw ɹˈAvənklˌɔ ɹˈAvənklˌɔː;slytherin slˈɪðəɹɪn slˈɪðəɹɪn;malfoy mˈælfˌY mˈalfˌY;etcetera ɛtsˈɛTəɹə ɛtsˈɛtɹə;countrymen kˈʌntɹimən kˈʌntɹimən;ferryman fˈɛɹimən fˈɛɹimən;miz mɪz mɪz;okay ˌOkˈA ˌQkˈA;accio ˈæksiˌO ˈaksiˌQ;expelliarmus ɛkspˌɛliˈɑɹməs ɛkspˌɛliˈɑːməs;alohomora əlˌOhəmˈɔɹə əlˌQhəmˈɔːɹə;padawan pˈædəwˌɑn pˈadəwˌɒn;priya pɹˈiə pɹˈiːə`.split(';').map(x=>x.split(' ')).map(([w,a,b])=>[w,[a,b]]));
+export const PUN=/^[;:,.!?—…"“”]$/;
+export class Fonemas{
+ // d: {g:{},s:{}} gold y silver de misaki. espeak: función de respaldo para nombres propios y palabras inventadas.
+ constructor(d,acc,espeak){this.g=d.g;this.s=d.s;this.uk=acc==='uk';this.h=HABLA[this.uk?'uk':'us'];this.es=espeak;this.memo=new Map}
+ raw(D,k){if(Object.hasOwn(D,k))return D[k];if(k.length<2)return;const l=k.toLowerCase();if(k!==l&&k===l[0].toUpperCase()+l.slice(1)&&Object.hasOwn(D,l))return D[l];if(k===l){const c=l[0].toUpperCase()+l.slice(1);if(Object.hasOwn(D,c))return D[c]}}
+ has(w){return this.raw(this.g,w)!==undefined||this.raw(this.s,w)!==undefined}
+ pick(w,t,s,fv){let p=this.raw(this.g,w)??this.raw(this.s,w);if(p===undefined)return null;if(typeof p==='object'){if(fv===null&&p.None)p=p.None;else p=p[t]??p[/^VB/.test(t)?'VERB':/^NN/.test(t)?'NOUN':t]??p.DEFAULT}return stress(p,s)}
+ spell(w){const a=[...w].map(c=>this.g[c.toUpperCase()]);if(a.some(x=>typeof x!=='string'))return null;const p=stress(a.join(''),0),i=p.lastIndexOf(P2);return i<0?p:p.slice(0,i)+P1+p.slice(i+1)}
+ stem(w,t,s,fv){const k=x=>this.has(x),I=this.uk?'ɪ':'ᵻ',at=x=>this.pick(x,t,s,fv);let b,p;
+  if(w.length>2&&/s$/.test(w)){b=!/ss$/.test(w)&&k(w.slice(0,-1))?w.slice(0,-1):(/'s$/.test(w)||w.length>4&&/es$/.test(w)&&!/ies$/.test(w))&&k(w.slice(0,-2))?w.slice(0,-2):w.length>4&&/ies$/.test(w)&&k(w.slice(0,-3)+'y')?w.slice(0,-3)+'y':'';if(b&&(p=at(b)))return this.S(p)}
+  if(w.length>3&&/d$/.test(w)){b=!/dd$/.test(w)&&k(w.slice(0,-1))?w.slice(0,-1):w.length>4&&/ed$/.test(w)&&!/eed$/.test(w)?k(w.slice(0,-2))?w.slice(0,-2):/([bcdgklmnprstvxz])\1ed$/.test(w)&&k(w.slice(0,-3))?w.slice(0,-3):'':'';if(b&&(p=at(b))){const z=p.at(-1);return/[pkfθʃsʧ]/.test(z)?p+'t':z==='d'?p+I+'d':z!=='t'?p+'d':this.uk||p.length<2?p+'ɪd':TAU.has(p.at(-2))?p.slice(0,-1)+'ɾᵻd':p+'ᵻd'}}
+  if(w.length>4&&/ing$/.test(w)){b=w.length>5&&k(w.slice(0,-3))?w.slice(0,-3):k(w.slice(0,-3)+'e')?w.slice(0,-3)+'e':/([bcdgklmnprstvxz])\1ing$|cking$/.test(w)&&k(w.slice(0,-4))?w.slice(0,-4):'';if(b&&(p=this.pick(b,t,s??.5,fv))){if(this.uk)return/[əː]$/.test(p)?p+'ɹɪŋ':p+'ɪŋ';return p.at(-1)==='t'&&TAU.has(p.at(-2))?p.slice(0,-1)+'ɾɪŋ':p+'ɪŋ'}}
+  if(/in'$/.test(w)){p=this.stem(w.slice(0,-1)+'g',t,s,fv)||at(w.slice(0,-1)+'g');if(p)return p.replace(/ŋ$/,'n')}return null}
+ S(p){const z=p.at(-1);return/[ptkfθ]/.test(z)?p+'s':/[szʃʒʧʤ]/.test(z)?p+(this.uk?'ɪ':'ᵻ')+'z':p+'z'}
+ back(w){const z=Object.hasOwn(NOM,w.toLowerCase())&&NOM[w.toLowerCase()];if(z)return z[this.uk?1:0];if(this.memo.has(w))return this.memo.get(w);let p='';try{p=this.es?.(w)||''}catch{}this.memo.set(w,p);return p}
+ word(w,i,T,fv){const l=w.toLowerCase(),up=w===w.toUpperCase()&&w!==l,t=tag(l,i,T);if(Object.hasOwn(this.h,l)&&(l!=='ha'||!up))return this.h[l];
+  if(l==='a')return w==='A'&&fv===null?'ˈA':'ɐ';if(l==='an')return'ɐn';if(w==='I')return'ˌI';if(l==='am'&&fv!==null&&!up)return'ɐm';if(l==='the')return up?fv===true?'ðˈi':'ðˈʌ':fv===true?'ði':'ðə';if(l==='to'&&!up)return fv===null?this.pick('to','','',null):fv?'tʊ':'tə';if(l==='in'&&!up)return fv===null?'ˈɪn':'ɪn';if(l==='used')return this.g.used[t==='VBD'?'VBD':'DEFAULT'];
+  if(up&&w.length>1&&!this.has(w)&&!this.has(l)&&!this.stem(l,t,null,fv)){const v=/[AEIOUY]/.test(w);if(!v||w.length<4)return this.spell(w)}
+  const s=w===l?null:up&&w.length>1?2:.5;let p=null;if(up&&w.length>1)p=this.pick(l,t,s,fv);p??=this.pick(w,t,s,fv);if(p==null&&w!==l&&this.has(l))p=this.pick(l,t,s,fv);if(p!=null)return p;
+  if(/s'$/.test(w)&&this.has(l.slice(0,-2)))return this.S(this.pick(l.slice(0,-2),t,s,fv));if(/s'$/.test(w)&&this.has(l.slice(0,-1)))return this.pick(l.slice(0,-1),t,s,fv);p=this.stem(up?l:w,t,s,fv)||this.stem(l,t,s,fv);if(p)return p;
+  let m=/^(.+)'s$/i.exec(w);if(m){p=this.back(m[1]);return p&&this.S(p)}if(m=/^(.+)'$/.exec(w))return this.word(m[1],i,T,fv);if(m=/^(.+)'(ll|re|ve|d)$/i.exec(w)){p=this.word(m[1],i,T,fv);return p&&p+{ll:'ᵊl',re:this.uk?'ə':'əɹ',ve:'əv',d:/[td]$/.test(p)?'ᵻd':'d'}[m[2].toLowerCase()].replace('ᵻ',this.uk?'ɪ':'ᵻ')}
+  if(m=/^([A-Za-z])\1{2,}$/.exec(w))return this.back(m[1]+m[1]+m[1]);return this.back(up&&w.length>3?l:w)}
+ // Devuelve [{a,b,p}] : a y b son posiciones en el texto; p son los sonidos, con su espacio o su signo.
+ run(t){const T=tokens(t),o=[];let fv=null;for(let i=T.length-1;i>=0;i--){const x=T[i];if(x.pun){o.push({a:x.a,b:x.b,p:x.pun+(x.sp?' ':'')});if(!/["“”]/.test(x.pun))fv=null;continue}
+   let p;if(x.parts){const L=x.parts.map((w,k)=>({w,p:this.word(w,i,T,k===x.parts.length-1?fv:false)||''}));if(x.tarta){const on=/^[^AIOQWYaiuæɑɒɔəɛɜɪʊʌᵻɐ]*/.exec(L.at(-1).p.replace(/[ˈˌ]/g,''))[0];L.slice(0,-1).forEach(y=>{y.p=on?on+'ə':[...L.at(-1).p].find(c=>VOW.has(c))||''})}const ln=x.tarta?[]:L.filter(y=>y.p);if(ln.length===2&&ln[0].w.length===1)ln[1].p=ln[1].p;else if(ln.length>1&&ln.filter(y=>y.p.includes(P1)).length>(ln.length+1)/2){const r=[...ln].sort((m,n)=>wt(m.p)-wt(n.p)).slice(0,ln.length>>1);r.forEach(y=>{y.p=stress(y.p,-.5)})}p=L.map(y=>y.p).join(x.sep||'')}
+   else if(x.say)p=x.say.split(' ').map((w,k,A)=>this.word(w,k,A.map(w=>({w})),k===A.length-1?fv:false)||'').join(' ');else{p=(x.ini?this.spell(x.w):this.word(x.w,i,T,fv))||'';if(x.pl&&p)p=this.S(p)}
+   p=p.replace(/ɾ/g,'T').replace(/ʔ/g,'t');for(const c of p){if(VOW.has(c)||CON.has(c)||c==='T'){fv=VOW.has(c);break}}if(p)o.push({a:x.a,b:x.b,w:1,p:p+(x.sp?' ':'')})}return o.reverse()}}
+const wt=p=>[...p].reduce((n,c)=>n+(DIPH.has(c)?2:1),0);
+// ---------- Palabras, números y signos, con su posición
+const RX=/(?:[$£€]\d+(?:,\d{3})*(?:\.\d\d)?|\d{1,2}:\d\d|\d+(?:,\d{3})*(?:\.\d+)?(?:st|nd|rd|th|s)?(?![A-Za-z]))|(?:(?:[A-Za-z]\.){2,}s?)|(?:['’](?:em|ere|tis|twas|til|cause|arry|ave|ow|appen)\b)|[A-Za-zÀ-ɏ]+(?:['’][A-Za-zÀ-ɏ]+)*(?:['’](?=[\s,.!?;:—-]|$))?(?:-+[A-Za-zÀ-ɏ]+(?:['’][A-Za-zÀ-ɏ]+)*)*|\.{2,}|…|-{2,}|[–—]|[;:,.!?"“”()&%+=]|[‘’']/giu;
+const COMB=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+export function tokens(t){const o=[];let m,dq=0;RX.lastIndex=0;while(m=RX.exec(t)){const r=m[0],a=m.index;let b=a+r.length;const sp=()=>/\s/.test(t[b]||''),push=x=>o.push({a,b,sp:sp(),...x}),bf=t[a-1]||' ';
+  if(/^[$£€\d]/.test(r)){const w=numWords(r);push(w?{w,say:w}:{pun:','});continue}
+  if(/^(?:[A-Za-z]\.){2,}/.test(r)&&!ABR[r.toLowerCase()]){const w=r.replace(/\./g,'');const end=/\s+["“‘(]?[A-Z]|^\s*$/.test(t.slice(b,b+4));const pl=/[A-Z]s$/.test(w);push({w:(pl?w.slice(0,-1):w).toUpperCase(),pl,ini:w.length<3?1:0});if(end&&!pl)o.push({a:b-1,b,sp:sp(),pun:'.'});continue}
+  if(/^[.]{2,}$|^…$/.test(r)){push({pun:'…'});continue}if(/^-{2,}$|^[–—]$/.test(r)){push({pun:'—'});o.at(-1).sp=false;if(o.length>1)o.at(-2).sp=false;continue}
+  if(r==='(' ||r===')'){if(r==='('){if(o.length&&!o.at(-1).pun){o.at(-1).sp=false;push({pun:','});o.at(-1).sp=true}}else if(!/^\s*[.,;:!?]/.test(t.slice(b))&&!o.at(-1)?.pun)push({pun:','});else if(o.length)o.at(-1).sp=sp();continue}
+  if(r==='"'){dq=/[\s(—–-]/.test(bf)?1:0;push({pun:dq?'“':'”'});continue}if(/^[‘’']$/.test(r)){const nx=t[b]||' ';if(/[\s(—–“"-]/.test(bf)&&/[A-Za-z]/.test(nx)&&r!=='’')push({pun:'“'});else if(/[.,!?…—–-]/.test(bf))push({pun:'”'});continue}
+  if(/^[;:,.!?“”]$/.test(r)){if(o.length&&o.at(-1).pun===r&&/[.,;:]/.test(r))continue;push({pun:r});continue}
+  if(r.length===1&&/[&%+=]/.test(r)){push({w:{'&':'and','%':'percent','+':'plus','=':'equals'}[r]});continue}
+  if(/^[A-Z]$/.test(r)&&t[b]==='.'&&/^\.\s*[A-Z]/.test(t.slice(b))&&(r!=='I'||/^\.\s*[A-Z]\./.test(t.slice(b)))){b++;RX.lastIndex=b;o.push({a,b,sp:sp(),w:r,ini:1});continue}
+  let w=COMB(r.replace(/[’‘]/g,"'"));const d=t[b]==='.'&&ABR[w.toLowerCase()+'.'];if(d&&(w.toLowerCase()!=='no'||/^\.\s*\d/.test(t.slice(b)))&&(w.toLowerCase()!=='st'||/^\. [A-Z]/.test(t.slice(b)))){b++;RX.lastIndex=b;o.push({a,b,sp:sp(),w:d,...(d.includes(' ')?{say:d}:{})});if(/^(etc|jr|sr)$/i.test(w)&&/^\s*($|["”’]|\s[A-Z])/.test(t.slice(b)))o.push({a:b-1,b,sp:sp(),pun:'.'});continue}
+  if(ABR[w.toLowerCase()]&&/^(mr|dr|ms)$/i.test(w))w=ABR[w.toLowerCase()];
+  if(w.includes('-')){const L=w.split(/-+/);if(L.some((x,i)=>i<L.length-1&&x.length<3&&L[i+1].toLowerCase().startsWith(x.toLowerCase())&&!/^(no|so|ha|he|bye)$/i.test(x))){push({w,parts:L,tarta:1,sep:'—'});continue}push({w,hy:w.toLowerCase(),parts:L});continue}push({w})}
+ return o}
+// ---------- Frases: sin cortar en Mr., siglas, puntos suspensivos ni en «…», said he».
+export function frases(t){const o=[];let s=0;const rx=/(?:[.!?…]+|\.{2,})["'”’)\]]*(?=\s|$)|[.!?…]["”’](?=[A-Z“‘"])/g;let m;while(m=rx.exec(t)){const e=m.index+m[0].length,pre=t.slice(s,m.index),post=t.slice(e).trimStart();if(!post)break;
+  if(/^\.$/.test(m[0])&&/(?:^|[\s“‘"'(])(?:Mr|Mrs|Ms|Dr|Prof|St|Jr|Sr|vs|Capt|Sgt|Col|Gen|No|[A-Z])$/.test(pre)&&!/(?:^|\s)I$/.test(pre))continue;
+  if(/^\.$/.test(m[0])&&/\b[Nn]o$/.test(pre)&&/^\d/.test(post))continue;if(/^[a-z]/.test(post))continue;if(/^[—–-]/.test(post))continue;
+  // «Hello!» said Ron / «Hello!» Ron said: la acotación va en la misma frase.
+  if(/[!?…]["”’]$/.test(m[0])&&/^(?:[A-Z][\w'’]+ ){1,2}(?:said|asked|cried|shouted|whispered|replied|muttered|yelled|called|added|answered|growled|hissed|gasped|snapped|roared|screamed)\b/.test(post))continue;
+  let z=e;while(/\s/.test(t[z]||''))z++;o.push([s,z]);s=z}
+ if(t.slice(s).trim())o.push([s,t.length]);return o}
+// Sonidos del respaldo (espeak, sin ligaduras) a los de la voz.
+const E2M=[['ʔˌn̩','tn'],['ʔn̩','tᵊn'],['aɪ','I'],['aʊ','W'],['dʒ','ʤ'],['eɪ','A'],['tʃ','ʧ'],['ɔɪ','Y'],['oʊ','O'],['əʊ','Q'],['əl','ᵊl'],['ʲ',''],['ɚ','əɹ'],['r','ɹ'],['x','k'],['ç','k'],['ɐ','ə'],['ɬ','l'],['̃','']];
+export function deEspeak(p,uk){p=p.replace(/\s+/g,'');for(const [a,b] of E2M)p=p.split(a).join(b);p=p.replace(/(\S)̩/gu,'ᵊ$1');if(uk)p=p.replace(/eə/g,'ɛː').replace(/iə/g,'ɪə');else p=p.replace(/ɜːɹ?/g,'ɜɹ').replace(/ɪə/g,'iə').replace(/ː/g,'');return p.replace(/e/g,'A').replace(/o/g,'ɔ').replace(/ɾ/g,'T').replace(/ʔ/g,'t').replace(/ɹɹ/g,'ɹ')}
