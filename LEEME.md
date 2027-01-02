@@ -120,6 +120,15 @@ El texto de los libros se guarda en IndexedDB (`book-…`) y, con la sesión ini
 | `js/panel.js` | Cielo de habilidades, regla de nivel, evolución de doce semanas, intentos por parte y calendario. Las animaciones respetan «reducir movimiento» |
 | `js/content-exams.js`, `js/exams.js` | `#/examenes`: comparación de exámenes con sus fuentes. Los datos cambian: revisa la fecha del pie |
 
+## Dilo en inglés y lecturas guiadas
+| Archivo | Qué hace |
+| --- | --- |
+| `js/content-dilo.js` | `DILO`: 10 historias de 8 frases `[español, inglés, otras formas, motivo]`, cada una con su regla (`r`). `VARIAS`: 8 palabras del español con varias en inglés, que se ven en `#/sinonimos/es-…` |
+| `js/dilo.js` | `#/dilo`: tiempo por frase, respuesta con voz, autoevaluación y tarjetas de lo fallado |
+| `js/content-lect.js` | `LECT`: 6 lecturas propias con preparación, verdadero/falso/no se dice y una tarea de destreza. `BC`: enlaces a las lecciones gratuitas del British Council; sus condiciones no permiten copiarlas ni adaptarlas, así que aquí solo se enlazan |
+| `js/lect.js` | `#/lecturas` |
+| `audio/v2` | Voces de estas frases. `js/bank.js` suma los índices de todas las carpetas de `DIRS` |
+
 ## Sinónimos
 | Archivo | Qué hace |
 | --- | --- |

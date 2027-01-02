@@ -1,15 +1,18 @@
 // Voces de la app para palabras y frases sueltas.
-// 1) audio/v1: grabadas con una voz neuronal, en dos acentos y sin conexión una vez oídas. 2) Personas: Wikimedia Commons, por internet.
-const DIR='audio/v1/';let ids=null,wait=null,cur=null,late=0;
+// 1) audio/v1 y audio/v2: grabadas con una voz neuronal, en dos acentos y sin conexión una vez oídas. 2) Personas: Wikimedia Commons, por internet.
+// El navegador guarda cada índice: para añadir voces se crea otra carpeta y se suma aquí.
+const DIRS=['audio/v1/','audio/v2/'];let ids=null,wait=null,cur=null,late=0;
 export const norm=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/^[^a-z0-9]+|[^a-z0-9]+$/g,'');
 // El nombre del archivo sale del texto. Debe dar lo mismo que tools/voces.py.
 export function fid(t){const n=norm(t);if(n.length<33&&/^[a-z' -]+$/.test(n))return n.replace(/ /g,'_').replace(/'/g,'.');let h=5381;for(let i=0;i<n.length;i++){const c=n.charCodeAt(i);h=((h*33)^(c&255))>>>0;h=((h*33)^(c>>8))>>>0}return'x'+h.toString(16).padStart(8,'0')}
-export const load=()=>ids?Promise.resolve(ids):wait??=fetch(DIR+'index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(l=>ids=new Set(l)).catch(()=>{wait=null;return new Set});
+export const load=()=>ids?Promise.resolve(ids):wait??=Promise.all(DIRS.map(d=>fetch(d+'index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(l=>l.map(f=>[f,d])))).then(l=>ids=new Map(l.flat())).catch(()=>{wait=null;return new Map});
 export const has=t=>!!ids?.has(fid(t));
 export function hush(){late++;cur?.pause();cur=null}
+// Espera a que termine lo que suena. Devuelve false si no suena nada.
+export const ended=()=>new Promise(r=>{const a=cur;if(!a||a.paused)return r(false);a.addEventListener('ended',()=>r(true),{once:true});a.addEventListener('pause',()=>r(true),{once:true})});
 export async function playUrl(u,rate=1){hush();const a=cur=new Audio(u);a.playbackRate=rate;try{await a.play();return true}catch(e){return e.name==='AbortError'}}
 // Devuelve false si la frase no está grabada o no hay conexión: entonces habla el dispositivo.
-export async function bank(t,acc,slow){const k=++late;const l=await load();if(k!==late)return true;const f=fid(t);return l.has(f)?playUrl(`${DIR}${acc}/${f}.mp3`,slow?.7:1):false}
+export async function bank(t,acc,slow){const k=++late;const l=await load();if(k!==late)return true;const f=fid(t);return l.has(f)?playUrl(`${l.get(f)}${acc}/${f}.mp3`,slow?.7:1):false}
 
 // ---------- Personas reales
 const API='https://en.wiktionary.org/w/api.php?action=query&format=json&origin=*&generator=images&gimlimit=200&prop=videoinfo&viprop=url%7Cderivatives%7Cextmetadata&viextmetadatafilter=Artist%7CLicenseShortName&titles=';

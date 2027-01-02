@@ -1319,6 +1319,78 @@ Repite la prueba otro día: las preguntas cambian. | Repeat the test another day
 Para seguir estudiando | Further study
 Tus libros, qué hacer con cada uno y qué límite tiene. | Your books, what to do with each one and its limits.
 Muestras gratuitas de los tres exámenes TOLES: | Free samples of the three TOLES exams:
+Dilo en inglés | Say it in English
+Historias cortas del español al inglés, en voz alta. Apoya el Speaking | Short stories from Spanish into English, out loud. Supports Speaking
+Una historia de ocho frases, del español al inglés | An eight-sentence story, from Spanish into English
+Lecturas guiadas | Guided readings
+Seis textos con preparación y dos tareas, y las lecciones gratuitas del British Council | Six texts with preparation and two tasks, plus free British Council lessons
+Historias cortas: de la frase en español a decirla en inglés | Short stories: see it in Spanish, say it in English
+Preparar, leer y dos tareas. Con lecciones del British Council | Prepare, read and two tasks. With British Council lessons
+10 historias cortas. Ves la frase en español, la dices en inglés a tiempo y la comparas. Cada historia trabaja una estructura. | 10 short stories. See the sentence in Spanish, say it in English in time and compare. Each story works on one structure.
+Construir frases enteras al hablar, sin escribirlas ni traducir palabra por palabra. | Build whole sentences as you speak, without writing them or translating word by word.
+Gramática al hablar y fluidez. Apoya las partes 1, 2 y 4 de Speaking. | Spoken grammar and fluency. Supports Speaking parts 1, 2 and 4.
+Reconocer una regla no basta para usarla al hablar. Recuperarla con prisa, dentro de una historia, se parece más a una conversación. | Recognising a rule isn’t enough to use it when you speak. Recalling it quickly, inside a story, is closer to a conversation.
+Lee la frase en español y dila en inglés en voz alta antes de que acabe el tiempo. | Read the sentence in Spanish and say it aloud in English before time runs out.
+Mira la respuesta, escúchala y repítela imitándola. | Look at the answer, listen and repeat it.
+Puntúate con honestidad: las que fallas vuelven en Repaso. | Mark yourself honestly: the ones you miss come back in Review.
+Al final, cuenta la historia entera sin leer. | At the end, tell the whole story without reading.
+Antes de empezar | Before you start
+Vas a contar esta historia en 8 frases. Lee cada una en español y dila en inglés en voz alta antes de que se acabe el tiempo. No traduzcas palabra por palabra: busca cómo se dice la idea. | You are going to tell this story in 8 sentences. Read each one in Spanish and say it aloud in English before time runs out. Don’t translate word by word: look for how the idea is said.
+Lo que se practica: | What you practise:
+Ver la regla | See the rule
+Palabras que te harán falta: | Words you will need:
+Tiempo por frase | Time per sentence
+Con más calma | More time
+Sin tiempo | No timer
+Dila en voz alta. | Say it aloud.
+Se acabó el tiempo. Di lo que tengas y mira la respuesta. | Time is up. Say what you have and look at the answer.
+Hablar y comprobar | Speak and check
+Necesito una ayuda | I need some help
+Empieza así: | Start like this:
+También vale: | Also correct:
+Casi | Almost
+No me salió | I couldn’t say it
+La historia ya es tuya | The story is yours now
+Vas por buen camino | You are on the right track
+Las que fallaste vuelven en Repaso. | The ones you missed will come back in Review.
+Repítela mañana sin mirar el español. | Repeat it tomorrow without looking at the Spanish.
+Ahora cuéntala entera | Now tell the whole story
+Un minuto, sin leer. Apóyate solo en estas palabras: | One minute, without reading. Use only these words:
+Oír la historia completa | Hear the whole story
+Otra historia | Another story
+Ver la historia en inglés | See the story in English
+Seis textos de distinto tipo. Preparas el vocabulario, lees y haces dos tareas: una de comprensión y otra de destreza. | Six texts of different types. You prepare the vocabulary, read and do two tasks: one on comprehension and one on a reading skill.
+Lecciones gratuitas del British Council | Free British Council lessons
+Se abren en su página, LearnEnglish, sin coste. Haz una por semana, en este orden: de lo informal a lo académico. | They open on their website, LearnEnglish, at no cost. Do one a week in this order, from informal to academic.
+Haz primero la tarea de preparación. | Do the preparation task first.
+Lee una vez sin parar y di en una frase de qué trata. | Read once without stopping and say in one sentence what it is about.
+Haz las dos tareas y vuelve aquí a marcarla. | Do both tasks and come back here to tick it off.
+Lleva tres palabras a tu repaso desde el | Add three words to your review from the
+Marcar | Mark
+Hecha | Done
+Los textos y ejercicios de esas lecciones son del British Council y no están copiados aquí. Northstar no tiene relación con esa institución. | The texts and exercises in those lessons belong to the British Council and are not copied here. Northstar is not connected with that organisation.
+Comprender un texto en dos niveles: lo que dice y cómo está construido. | Understand a text on two levels: what it says and how it is built.
+Detalle, deducción, propósito y organización. Prepara Reading 5, 6 y 7. «No se dice» es un tipo de pregunta de IELTS, no del B2 First. | Detail, inference, purpose and organisation. Prepares you for Reading 5, 6 and 7. “Not given” is an IELTS question type, not a B2 First one.
+Distinguir lo que el texto dice de lo que tú supones evita el error más común en Reading 5. | Separating what the text says from what you assume avoids the most common mistake in Reading 5.
+Comprueba el vocabulario antes de leer. | Check the vocabulary before you read.
+Lee una vez entera para captar la idea. | Read it all once to get the idea.
+Contesta volviendo al texto: cada respuesta tiene su frase. | Go back to the text to answer: every answer has its sentence.
+Usa el tema para hablar un minuto. | Use the topic to speak for a minute.
+3. Comprueba | 3. Check
+5. Úsalo | 5. Use it
+Di qué significa cada palabra y después ábrela para comprobarlo. | Say what each word means, then open it to check.
+Una vez entera, sin parar. Luego toca una palabra si la necesitas. | Once all the way through. Then tap a word if you need it.
+«No se dice» significa que el texto no lo confirma ni lo niega, aunque te parezca probable. | “Not given” means the text neither confirms nor denies it, even if it seems likely.
+Verdadero | True
+Falso | False
+No se dice | Not given
+Habla un minuto con tres palabras de la preparación. | Speak for one minute using three of the prepared words.
+Grabarte en Speaking | Record yourself in Speaking
+Una palabra en español, varias en inglés | One word in Spanish, several in English
+Aquí no se parecen entre sí: dependen de lo que quieres decir. | These are not similar to each other: it depends on what you mean.
+¿Cuál va en cada frase? | Which one fits each sentence?
+No se reconoció nada. Prueba otra vez | Nothing was recognised. Try again
+Permite el micrófono o revisa la conexión | Allow the microphone or check your connection
 `;
 // Textos con números o nombres dentro. t traduce la pieza capturada.
 export const PAT=[
@@ -1328,6 +1400,7 @@ export const PAT=[
 [/^El tono más intenso es tu meta diaria de (\d+) minutos\.$/,m=>`The darkest shade is your daily goal of ${m[1]} minutes.`],[/^Media de (\d) de 5 habilidades$/,m=>`Average of ${m[1]} of 5 skills`],
 [/^Tu media es (\d+) en la escala de Cambridge\. B2 empieza en 160\.$/,m=>`Your average is ${m[1]} on the Cambridge scale. B2 starts at 160.`],[/^Últimos intentos: (.+)$/,m=>`Latest attempts: ${m[1].replaceAll(' %','%')}`],
 [/^(Reading|Use of English|Writing|Listening|Speaking), últimas doce semanas: (?:de (\d+) a )?(\d+)$/,m=>`${m[1]}, last twelve weeks: ${m[2]?`from ${m[2]} to `:''}${m[3]}`],[/^(Reading|Use of English|Writing|Listening|Speaking): (\d+), (.+?)(?:\. Hace un mes, (\d+))?$/,(m,t)=>`${m[1]}: ${m[2]}, ${t(m[3])}${m[4]?`. A month ago, ${m[4]}`:''}`],
+[/^Frase (\d+) de (\d+)$/,m=>`Sentence ${m[1]} of ${m[2]}`],[/^Párrafo (\d)$/,m=>`Paragraph ${m[1]}`],[/^B2: tu nivel objetivo \((\d+) de (\d+)\)$/,m=>`B2: your target level (${m[1]} of ${m[2]})`],[/^C1: para cuando las de B2 te resulten cómodas \((\d+) de (\d+)\)$/,m=>`C1: for when B2 feels comfortable (${m[1]} of ${m[2]})`],[/^(\d+) casi bien\. $/,m=>`${m[1]} almost right. `],[/^«(.+)» en inglés$/,m=>`“${m[1]}” in English`],
 [/^(\d+) de (\d+)$/,(m)=>`${m[1]} of ${m[2]}`],
 [/^(\d+) de (\d+) hechos$/,m=>`${m[1]} of ${m[2]} done`],
 [/^(\d+) de (\d+) sueltas$/,m=>`${m[1]} of ${m[2]} fluent`],

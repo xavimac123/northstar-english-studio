@@ -20,8 +20,9 @@ const hasData=()=>COLL.some(c=>Object.keys(S[c]).length);
 const dirty=m=>{const p=split(S);return Object.keys(p).filter(k=>m.h?.[k]!==hash(p[k]))};
 
 // Un ciclo completo: baja lo que otro dispositivo cambió, combina y sube lo que falta.
-export async function sync(){if(!B||!user)return;if(busy)return busy;busy=(async()=>{const uid=user.uid;say('Sincronizando…');try{let changed=false;
-  for(let n=0;n<4;n++){const m=meta(),rev=m.uid===uid?m.rev||{}:{},h=m.uid===uid?{...m.h}:{},R=await B.revs(uid),news=Object.keys(R).filter(k=>R[k]!==rev[k]);if(!user||user.uid!==uid)return;
+// Una parte que está en la nube y aquí no existe se baja siempre: una versión anterior de la app pudo marcarla como vista sin saber guardarla (así se perdían los libros). Con all se baja todo.
+export async function sync(all){if(!B||!user)return;if(busy)return busy;busy=(async()=>{const uid=user.uid;say('Sincronizando…');try{let changed=false;
+  for(let n=0;n<4;n++){const m=meta(),rev=m.uid===uid?m.rev||{}:{},h=m.uid===uid?{...m.h}:{},R=await B.revs(uid),mine=split(S),news=Object.keys(R).filter(k=>R[k]!==rev[k]||!n&&(all||mine[k]===undefined&&COLL.includes(k.replace(/-\d+$/,''))));if(!user||user.uid!==uid)return;
    if(news.length){const got=await B.pull(uid,news),before=JSON.stringify(split(S));quiet=1;replace(merge(S,join(got)));quiet=0;changed||=before!==JSON.stringify(split(S));for(const k of news){rev[k]=R[k];if(got[k]!==undefined)h[k]=hash(got[k])}}
    const p=split(S),up=Object.keys(p).filter(k=>h[k]!==hash(p[k])),big=up.filter(k=>p[k].length>LIMIT),send=up.filter(k=>!big.includes(k));
    if(send.length){const r=await B.push(uid,Object.fromEntries(send.map(k=>[k,p[k]])),rev);if(!r)continue;for(const k of send){rev[k]=r[k];h[k]=hash(p[k])}}
@@ -50,5 +51,5 @@ export const deckUp=(id,blob,c,step)=>B.deckPut(user.uid,id,blob,c,step),deckDow
 const wipeLocal=()=>{quiet=1;replace(blank());quiet=0;setMeta(null);media.clear().catch(()=>{})};
 async function out(clear){if(dirty(meta()).length)await sync();if(clear&&dirty(meta()).length&&!await ask('Hay cambios que no llegaron a la nube. Si sigues, se pierden.','Borrar de todos modos'))return;await B.signOut();user=null;state='';if(clear)wipeLocal();paintBadge();redraw(1);toast('Sesión cerrada')}
 const fail=e=>{const c=e?.code||'';if(/popup-closed|cancel/i.test(c+(e?.message||'')))return;console.warn(e);toast(/popup-blocked/.test(c)?'El navegador bloqueó la ventana de Google. Permítela e inténtalo otra vez.':navigator.onLine===false?'Necesitas conexión para esto':'No se pudo completar. Inténtalo otra vez.')};
-export const actions={async cin(){if(!B)return toast('Todavía no está disponible');try{await B.signIn()}catch(e){fail(e)}},csync(){return sync()},cout(){return out(false)},coutx(){return out(true)},cno(){localStorage.setItem('northstar-sin-cuenta','1');return 1},
+export const actions={async cin(){if(!B)return toast('Todavía no está disponible');try{await B.signIn()}catch(e){fail(e)}},csync(){return sync(true)},cout(){return out(false)},coutx(){return out(true)},cno(){localStorage.setItem('northstar-sin-cuenta','1');return 1},
  async cdel(){if(!await ask('¿Eliminar tu cuenta y todos los datos de la nube? No se puede deshacer.','Eliminar'))return;clearTimeout(timer);try{const u=user;await B.reauth();if(busy)await busy;user=null;await B.remove(u.uid);setMeta(null);state='';paintBadge();redraw(1);toast('Cuenta eliminada')}catch(e){B.current&&(user=B.current());fail(e)}}};

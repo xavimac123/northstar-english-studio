@@ -24,13 +24,15 @@ import * as RD from './reader.js';
 import * as LW from './law.js';
 import {vExams} from './exams.js';
 import {vSyn} from './syn.js';
+import * as DI from './dilo.js';
+import * as LC from './lect.js';
 const K=EDITION.kids?await import('./kids.js'):null;
 load();
 const NAV={b2:[['','Hoy','today'],['practicar','Practicar','practice'],['aprender','Aprender','learn'],['repaso','Repaso','cards'],['progreso','Progreso','progress'],['diccionario','Diccionario','search']]};if(K)NAV.kids=K.NAV;
-const PARENT={uoe:'practicar',lectura:'practicar',escucha:'practicar',escribir:'practicar',hablar:'practicar',gramatica:'aprender',phrasal:'aprender',mazos:'aprender',frases:'aprender',irregulares:'aprender',vocabulario:'aprender',palabras:'aprender',diccionario:'diccionario',sonidos:'aprender',tecnica:'aprender',examen:'aprender',mas:'aprender',mcer:'aprender',simulacro:'aprender',ajustes:'-',metodo:'aprender',cuenta:'ajustes',errores:'progreso',decir:'practicar',afinar:'practicar',leer:'aprender',juridico:'aprender',expresiones:'aprender',examenes:'aprender',sinonimos:'aprender'};if(K)Object.assign(PARENT,K.PARENT);
+const PARENT={uoe:'practicar',lectura:'practicar',escucha:'practicar',escribir:'practicar',hablar:'practicar',gramatica:'aprender',phrasal:'aprender',mazos:'aprender',frases:'aprender',irregulares:'aprender',vocabulario:'aprender',palabras:'aprender',diccionario:'diccionario',sonidos:'aprender',tecnica:'aprender',examen:'aprender',mas:'aprender',mcer:'aprender',simulacro:'aprender',ajustes:'-',metodo:'aprender',cuenta:'ajustes',errores:'progreso',decir:'practicar',afinar:'practicar',leer:'aprender',juridico:'aprender',expresiones:'aprender',examenes:'aprender',sinonimos:'aprender',dilo:'practicar',lecturas:'practicar'};if(K)Object.assign(PARENT,K.PARENT);
 const V={'':A.vToday,practicar:A.vPractice,uoe:(p,i)=>i?A.vUoe(p,i):A.vUoeList(p),lectura:A.vReading,escucha:A.vListening,escribir:A.vWrite,hablar:A.vSpeak,progreso:A.vProgress,aprender:L.vLearn,mas:L.vLearn,examen:L.vTech,tecnica:L.vTech,gramatica:L.vGram,mazos:DK.vDecks,phrasal:L.vPhr,frases:VB.vDaily,irregulares:VB.vIrr,vocabulario:L.vVoc,palabras:L.vWords,diccionario:LX.vDict,sonidos:L.vSounds,mcer:L.vCefr,simulacro:L.vMockEnd,ajustes:settings,metodo:vMethod,
- repaso:(x,d)=>x==='sesion'?A.vSession(d):x==='errores'&&vArea(d)||(x==='tarjetas'?A.vMine():A.vCards()),cuenta:CL.vAccount,errores:T.vErrors,decir:SY.vSay,afinar:vFix,leer:RD.vRead,juridico:LW.vLaw,expresiones:LW.vExpr,examenes:vExams,sinonimos:vSyn};if(K)V.k=K.route;
-function render(keep){LX.closeDict();A.stopAll();L.stop();DK.stop();SY.stop();RD.stop();native?.quiet?.();const h=location.hash.replace(/^#\/?/,''),[r,...a]=h.split('/').map(decodeURIComponent);
+ repaso:(x,d)=>x==='sesion'?A.vSession(d):x==='errores'&&vArea(d)||(x==='tarjetas'?A.vMine():A.vCards()),cuenta:CL.vAccount,errores:T.vErrors,decir:SY.vSay,afinar:vFix,leer:RD.vRead,juridico:LW.vLaw,expresiones:LW.vExpr,examenes:vExams,sinonimos:vSyn,dilo:DI.vDilo,lecturas:LC.vLect};if(K)V.k=K.route;
+function render(keep){LX.closeDict();A.stopAll();L.stop();DK.stop();SY.stop();RD.stop();DI.stop();native?.quiet?.();const h=location.hash.replace(/^#\/?/,''),[r,...a]=h.split('/').map(decodeURIComponent);
  let sp='b2';if(K){if(r==='k'&&S.settings.space!=='kids')setting('space','kids');else if(r!=='k'&&r!=='ajustes'&&S.settings.space!=='b2')setting('space','b2');sp=S.settings.space}
  document.body.dataset.space=sp;const key=r==='k'&&a[0]?'k/'+a[0]:r,act=sp==='kids'&&r==='ajustes'?'ajustes':PARENT[key]??key;
  $('#nav').innerHTML=NAV[sp].map(([p,t,i])=>`<a href="#/${p}" ${p===act?'aria-current="page"':''}>${icon(i)}<span>${t}</span></a>`).join('');
@@ -59,7 +61,7 @@ async function fsync(ask){if(!fh)return;try{const o={mode:'readwrite'};if(await 
  const w=await fh.createWritable();await w.write(JSON.stringify(S));await w.close();fsay('Guardado en '+fh.name+' a las '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}))}catch(e){fsay('No se pudo guardar en el archivo. Tus datos siguen en este navegador.')}}
 let quiet=0;const replaceQuiet=m=>{quiet=1;replace(m);quiet=0};
 onSave(()=>{if(fh&&!quiet){clearTimeout(ft);ft=setTimeout(fsync,2500)}});
-const acts={idioma(){I18.set(I18.lang()==='en'?'es':'en')},tema(){const d=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(d);const r=$(`[name=theme][value=${d}]`);if(r)r.checked=true},adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.actions,...L.actions,...VB.actions,...DK.actions,...H.actions,...D.actions,...LX.actions,...SY.actions,...GM.actions,...SN.actions,...RD.actions,...LW.actions,
+const acts={idioma(){I18.set(I18.lang()==='en'?'es':'en')},tema(){const d=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(d);const r=$(`[name=theme][value=${d}]`);if(r)r.checked=true},adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.actions,...L.actions,...VB.actions,...DK.actions,...H.actions,...D.actions,...LX.actions,...SY.actions,...GM.actions,...SN.actions,...RD.actions,...LW.actions,...DI.actions,...LC.actions,
  addw(v){A.actions.addw(v);if($('#wl'))L.paintWords()},
  testv(){speak('What I like most about it is the peace and quiet.',S.settings.voice)},
  async export(){await send(`northstar-${iso()}.json`,JSON.stringify(S))},
