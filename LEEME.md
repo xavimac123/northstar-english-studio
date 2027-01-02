@@ -120,6 +120,14 @@ El texto de los libros se guarda en IndexedDB (`book-…`) y, con la sesión ini
 | `js/panel.js` | Cielo de habilidades, regla de nivel, evolución de doce semanas, intentos por parte y calendario. Las animaciones respetan «reducir movimiento» |
 | `js/content-exams.js`, `js/exams.js` | `#/examenes`: comparación de exámenes con sus fuentes. Los datos cambian: revisa la fecha del pie |
 
+## Biblia y teología
+| Archivo | Qué hace |
+| --- | --- |
+| `data/b1/*.json` | Textos de dominio público: Proverbios, Salmos y Romanos (King James), Isaac Watts y John Bunyan. Los genera `tools/biblia.py` a partir de los .epub. Si cambian, usa otra carpeta: el navegador los guarda |
+| `js/content-biblia.js` | Libros, claves, palabras antiguas, cambios de significado, vocabulario y expresiones. `tools/citas.mjs` comprueba que cada cita bíblica sea literal |
+| `js/antiguo.js` | Reconoce thou, hath, walketh… y da la forma actual |
+| `js/biblia.js` | `#/biblia`. La lectura usa `js/reader.js`, con `APP` para los libros incluidos; en la cuenta solo se guarda el avance |
+
 ## Aprender por niveles
 `js/ruta.js` dibuja `#/aprender`: cuatro etapas (`STAGES`) y sus áreas (`areas`). El avance sale de los resultados guardados: un bloque cuenta con 80 %, o 60 % en los ejercicios de examen, y todas las áreas pesan igual. Al añadir contenido, ponle `lv` (B1, B2 o C1) y aparecerá en su etapa. `#/aprender/prueba/base` y `/b2` son pruebas de gramática que dan por superada esa área.
 

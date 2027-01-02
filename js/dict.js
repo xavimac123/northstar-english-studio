@@ -1,5 +1,6 @@
 // Diccionario al tocar una palabra: qué significa aquí, en qué forma o tiempo está y cómo se pronuncia.
 // Los datos salen de data/dict.json: l = significados, p = pronunciación británica, e = análisis, f = palabra -> análisis (con las palabras vecinas cuando hay más de uno).
+import {old} from './antiguo.js';
 import {S,put,iso} from './store.js';
 import {$,esc,icon,btn,speak} from './ui.js';
 import {guided,openPop,hidePop} from './help.js';
@@ -45,7 +46,7 @@ function form(s,e){const [l,p,c,ph,full]=e,o=[],irr=FORMS[l],t=tense(c);
 // Resumen de la forma para la ventana de los phrasal verbs.
 export async function formOf(el){try{await loadDict();const n=document.createTreeWalker(el,4).nextNode();if(!n||el.closest('.cons'))return'';for(const m of n.data.matchAll(RX)){const a=around(n,m.index+1),e=a&&look(a.s,a.key);if(e&&/^[vxc]$/.test(e[1])){const t=tense(e[2]);if(t)return`${t[0]}${e[3]?`: <span lang="en">${esc(e[3])}</span>`:''}`}}}catch{}return''}
 const card=l=>'v'+l,has=l=>S.custom[card(l)]&&!S.custom[card(l)].del;let now=null;
-async function show(a,r,quiet){try{await loadDict()}catch{openPop('Diccionario','<p>Conéctate una vez para descargar el diccionario.</p>',r);return}
+async function show(a,r,quiet){if(a.node.parentElement?.closest('.bib,.olds')){const o=old(a.s);if(o){now={l:o.v||o.w,es:o.hoy||o.es,raw:a};return openPop(o.w,`<div class="poph"><b lang="en">${esc(o.w)}</b><button type="button" class="x" data-a="pvx" aria-label="Cerrar">×</button></div><p class="ty">${o.falso?'Cambió de significado':'Inglés antiguo'}</p><dl>${o.hoy?`<dt>Hoy</dt><dd lang="en">${esc(o.hoy)}</dd>`:''}${o.es?`<dt>Significa</dt><dd>${esc(o.es)}</dd>`:''}${o.nota?`<dt>Nota</dt><dd>${esc(o.nota)}</dd>`:''}</dl>${o.v?btn('Ver ficha de '+o.v,'dopen',{v:o.v}):''}`,r)}}try{await loadDict()}catch{openPop('Diccionario','<p>Conéctate una vez para descargar el diccionario.</p>',r);return}
  let e=look(a.s,a.key),l=e?e[0]:guess(a.s),se=e?senses(l,e[1]):senses(l,''),lv='',auto=0;
  const big1=await big().catch(()=>null),w=big1?.get(l)||big1?.get(a.s);if(w)lv=w[2];
  if(!e&&!D.l[l]){const q=big1&&guess(a.s);if(q&&big1.has(q)){l=q;const x=big1.get(q);se={es:x[3].join(', '),en:x[5],also:[]};lv=x[2];auto=1}}

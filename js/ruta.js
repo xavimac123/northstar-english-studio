@@ -15,6 +15,7 @@ import {G2} from './content-gram.js';
 import * as A from './adult.js';
 import {bcCount} from './lect.js';
 import {art,trail,SICON} from './art.js';
+import {bibDone} from './biblia.js';
 const PASS=80,low=t=>/^(Use of|Reading|Listening|Writing|Speaking|Phrasal)/.test(t)?t:t[0].toLowerCase()+t.slice(1);
 // Mejor resultado de cada ejercicio, en una sola pasada.
 const scan=()=>{const m=new Map();for(const a of all('attempts')){const v=Math.round(a.score/a.max*100);if(!(m.get(a.ex)>=v))m.set(a.ex,v)}return m};
@@ -59,7 +60,7 @@ function vExam(){const B=scan(),E=areas('examen',B),b=areas('b2',B),a=areas('bas
 function vExtra(){const B=scan(),n=l=>[l.filter(x=>B.get(x)>=PASS).length,l.length];
  return A.head('Aprender','No se examinan directamente. Dan soltura, oído, vocabulario y usos propios de tu profesión.')+tabs('complementos')+
  `<div class="sech"><h2>Ganar soltura</h2><p>Hablar, leer y escribir con guía.</p></div>${grid([['#/dilo','dil','s','Dilo en inglés','Historias cortas: de la frase en español a decirla en inglés',...n(DILO.map(x=>'di-'+x.id))],['#/lecturas','lec','r','Lecturas guiadas','Preparar, leer y dos tareas. Con lecciones del British Council',...n(LECT.map(x=>'le-'+x.id))],['#/escritura','esc','w','Escritura guiada','Un modelo y tres tareas antes de escribir el tuyo',...n(ESCR.map(x=>'ew-'+x.id))],['#/decir','dec','l','Decir frases','Oído, uniones, acento y entonación'],['#/frases','fra','s','Frases del día a día','Phrasal verbs en 80 frases con audio']])}
- <div class="sech"><h2>Tus intereses</h2><p>Inglés para tu profesión y para disfrutar.</p></div>${grid([['#/juridico','jur','g','Inglés jurídico','18 unidades por nivel: contratos, juicio, negociación, datos…',...n(LAW.map(x=>'law-'+x.id))],['#/leer','nov','r','Leer novelas','Tus libros .epub, con vocabulario, phrasal verbs y práctica']])}
+ <div class="sech"><h2>Tus intereses</h2><p>Inglés para tu profesión y para disfrutar.</p></div>${grid([['#/juridico','jur','g','Inglés jurídico','18 unidades por nivel: contratos, juicio, negociación, datos…',...n(LAW.map(x=>'law-'+x.id))],['#/leer','nov','r','Leer novelas','Tus libros .epub, con vocabulario, phrasal verbs y práctica'],['#/biblia','bib','w','Biblia y teología','Proverbios, Salmos, Romanos, Bunyan y Watts, con vocabulario y expresiones',...bibDone()]])}
  <div class="sech"><h2>Consultar y memorizar</h2><p>Para buscar una palabra o no olvidarla.</p></div>${grid([['#/diccionario','dic','g','Diccionario','23 000 entradas en inglés y español, sin conexión'],['#/mazos','maz','r','Flashcards','Tus mazos de Anki y los que crees: tarjetas y dictado'],['#/palabras','lis2','s','Listas por nivel','7000 palabras de A1 a C2 por frecuencia']])}`}
 // Prueba de gramática de una etapa: una pregunta por regla en Base y dos en B2. Cambia en cada intento.
 function vTest(k){const s=STAGES.find(x=>x[0]===k&&k!=='examen'&&k!=='c1');if(!s)return vRoute();A.start();const R=GRAM.filter(t=>k==='b2'?t.lv==='B2':t.lv!=='B2'),sd=Date.now()%99991;

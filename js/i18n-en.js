@@ -1499,6 +1499,41 @@ Parte 4 | Part 4
 Parte 5 | Part 5
 Parte 6 | Part 6
 Parte 7 | Part 7
+Biblia y teología | Bible and theology
+Proverbios, Salmos, Romanos, Bunyan y Watts, con vocabulario y expresiones | Proverbs, Psalms, Romans, Bunyan and Watts, with vocabulary and expressions
+Partes de la sección | Parts of this section
+Libros | Books
+Inglés antiguo | Archaic English
+Lee textos clásicos de dominio público con el vocabulario preparado, como tus novelas. Están en la app: aparecen en todos tus equipos. | Read public-domain classics with the vocabulary prepared, like your novels. They are in the app, so they appear on all your devices.
+Dichos breves de sabiduría sobre el trabajo, las palabras, el dinero y el temor de Dios. | Short wise sayings about work, words, money and the fear of God.
+150 oraciones y cantos: alabanza, lamento, confianza y arrepentimiento. | 150 prayers and songs: praise, lament, trust and repentance.
+La carta de Pablo a los creyentes de Roma: pecado, justificación por la fe, vida en el Espíritu y vida práctica. | Paul’s letter to the believers in Rome: sin, justification by faith, life in the Spirit and practical living.
+El viaje de Cristiano desde la Ciudad de Destrucción hasta la Ciudad Celestial. Cada personaje y lugar representa una idea. | Christian’s journey from the City of Destruction to the Celestial City. Each character and place stands for an idea.
+Los salmos en verso para cantar, leídos a la luz del Nuevo Testamento. De aquí sale «Joy to the World» (salmo 98). | The psalms in verse for singing, read in the light of the New Testament. “Joy to the World” (Psalm 98) comes from here.
+Más fácil. | Easier.
+Intermedio. | Intermediate.
+Exigente. | Demanding.
+Muy exigente. | Very demanding.
+Elegir capítulo | Choose a chapter
+Ver el índice | See the contents
+Antes de leer | Before you read
+Cómo leerlo | How to read it
+Capítulos | Chapters
+Inglés antiguo de este texto | Archaic English in this text
+Reconócelo para entender, pero no lo uses al escribir ni al hablar. | Recognise it to understand, but don’t use it when you write or speak.
+Ver las cinco claves | See the five keys
+32 palabras de teología con su definición, un versículo y un ejemplo de hoy. | 32 theology words with a definition, a verse and a present-day example.
+Dios y su carácter | God and his character
+Pecado y salvación | Sin and salvation
+Fe y vida cristiana | Faith and Christian life
+Iglesia y doctrina | Church and doctrine
+19 expresiones del inglés actual que vienen de estos libros. Se oyen en conversaciones, prensa y novelas. | 19 present-day English expressions that come from these books. You will hear them in conversation, the press and novels.
+Cinco claves bastan para leer la King James y a Bunyan sin detenerte en cada línea. | Five keys are enough to read the King James and Bunyan without stopping at every line.
+Palabras que cambiaron de significado | Words that changed meaning
+Son las más peligrosas: las conoces, pero aquí dicen otra cosa. | They are the most dangerous ones: you know them, but here they mean something else.
+Compruébalo | Check yourself
+Leer inglés clásico sin perderte y quedarte con lo que aún se usa. | Read classic English without getting lost and keep what is still used.
+Entender y usar las palabras con las que se habla de la fe en inglés. | Understand and use the words people use to talk about faith in English.
 `;
 // Textos con números o nombres dentro. t traduce la pieza capturada.
 export const PAT=[
@@ -1510,6 +1545,7 @@ export const PAT=[
 [/^(Reading|Use of English|Writing|Listening|Speaking), últimas doce semanas: (?:de (\d+) a )?(\d+)$/,m=>`${m[1]}, last twelve weeks: ${m[2]?`from ${m[2]} to `:''}${m[3]}`],[/^(Reading|Use of English|Writing|Listening|Speaking): (\d+), (.+?)(?:\. Hace un mes, (\d+))?$/,(m,t)=>`${m[1]}: ${m[2]}, ${t(m[3])}${m[4]?`. A month ago, ${m[4]}`:''}`],
 [/^Tienes la versión (.+)\.$/,m=>`You have version ${m[1]}.`],[/^Actualizada a la versión (.+)$/,m=>`Updated to version ${m[1]}`],[/^(\d+ %)\. Estás aquí$/,m=>`${m[1]}. You are here`],[/^(.+)\. Estás aquí$/,(m,t)=>`${t(m[1])||m[1]}. You are here`],[/^Tu etapa: (.+)$/,(m,t)=>`Your stage: ${t(m[1])||m[1]}`],[/^Siguiente paso en (.+):$/,(m,t)=>`Next step in ${(t(m[1][0].toUpperCase()+m[1].slice(1))||m[1]).toLowerCase()}:`],[/^(Seguir con|Abrir) (.+)$/,(m,t)=>{const x=t(m[2][0].toUpperCase()+m[2].slice(1));return x?`${m[1]==='Abrir'?'Open':'Continue with'} ${x}`:null}],[/^Prueba de gramática: (\d+) %$/,m=>`Grammar test: ${m[1]}%`],[/^Lecciones gratuitas del British Council \((\d+) de (\d+)\)$/,m=>`Free British Council lessons (${m[1]} of ${m[2]})`],[/^(\d+) palabras\. Objetivo: de (\d+) a (\d+)\.$/,m=>`${m[1]} words. Goal: ${m[2]} to ${m[3]}.`],
 [/^(\d+) de (\d+) ejercicios$/,m=>`${m[1]} of ${m[2]} exercises`],[/^(\d+) de 4 partes$/,m=>`${m[1]} of 4 parts`],
+[/^(\d+) de (\d+) tramos leídos$/,m=>`${m[1]} of ${m[2]} parts read`],[/^Libro ([IV]+): salmos (\d+) a (\d+)$/,m=>`Book ${m[1]}: Psalms ${m[2]} to ${m[3]}`],[/^Comparar con el salmo (\d+) en (la King James|verso, de Isaac Watts)$/,m=>`Compare with Psalm ${m[1]} in ${m[2][0]==='l'?'the King James':'verse, by Isaac Watts'}`],
 [/^Frase (\d+) de (\d+)$/,m=>`Sentence ${m[1]} of ${m[2]}`],[/^Párrafo (\d)$/,m=>`Paragraph ${m[1]}`],[/^B2: tu nivel objetivo \((\d+) de (\d+)\)$/,m=>`B2: your target level (${m[1]} of ${m[2]})`],[/^C1: para cuando las de B2 te resulten cómodas \((\d+) de (\d+)\)$/,m=>`C1: for when B2 feels comfortable (${m[1]} of ${m[2]})`],[/^(\d+) casi bien\. $/,m=>`${m[1]} almost right. `],[/^«(.+)» en inglés$/,m=>`“${m[1]}” in English`],
 [/^(\d+) de (\d+)$/,(m)=>`${m[1]} of ${m[2]}`],
 [/^(\d+) de (\d+) hechos$/,m=>`${m[1]} of ${m[2]} done`],
