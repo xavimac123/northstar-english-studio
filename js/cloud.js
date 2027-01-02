@@ -6,6 +6,8 @@ import {native} from './native.js';
 // Los datos se guardan primero en el dispositivo. La nube es una copia que se combina registro por registro:
 // gana el cambio más reciente. Se divide en partes para subir solo lo que cambió.
 const PARTS={cards:16,custom:4,decks:4,attempts:2,writings:2,talks:2},MKEY='northstar-sync',LIMIT=900000;
+// La primera vez que abre una versión nueva se baja todo otra vez: así nada queda fuera si la anterior no sabía guardarlo.
+const isNew=()=>{try{const v=self.NORTHSTAR||'',o=localStorage.getItem('northstar-ver');return o!==v}catch{return false}},seenVer=()=>{try{localStorage.setItem('northstar-ver',self.NORTHSTAR||'')}catch{}};
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return h};
 const partOf=(c,id)=>PARTS[c]?`${c}-${hash(id)%PARTS[c]}`:c;
 const sorted=o=>Object.fromEntries(Object.keys(o).sort().map(k=>[k,o[k]]));
@@ -26,16 +28,16 @@ export async function sync(all){if(!B||!user)return;if(busy)return busy;busy=(as
    if(news.length){const got=await B.pull(uid,news),before=JSON.stringify(split(S));quiet=1;replace(merge(S,join(got)));quiet=0;changed||=before!==JSON.stringify(split(S));for(const k of news){rev[k]=R[k];if(got[k]!==undefined)h[k]=hash(got[k])}}
    const p=split(S),up=Object.keys(p).filter(k=>h[k]!==hash(p[k])),big=up.filter(k=>p[k].length>LIMIT),send=up.filter(k=>!big.includes(k));
    if(send.length){const r=await B.push(uid,Object.fromEntries(send.map(k=>[k,p[k]])),rev);if(!r)continue;for(const k of send){rev[k]=r[k];h[k]=hash(p[k])}}
-   setMeta({uid,rev,h,at:Date.now()});last=Date.now();say(big.length?'Sincronizado, salvo un mazo demasiado grande. Divídelo en varios.':'Todo sincronizado');if(changed)redraw();setTimeout(synced);return}
+   setMeta({uid,rev,h,at:Date.now()});if(all)seenVer();last=Date.now();say(big.length?'Sincronizado, salvo un mazo demasiado grande. Divídelo en varios.':'Todo sincronizado');if(changed)redraw();setTimeout(synced);return}
   say('No se pudo sincronizar. Se intentará de nuevo.')}catch(e){console.warn('sync',e?.code||e);say(/permission-denied/.test(e?.code||'')?'Esta cuenta no tiene permiso para sincronizar aquí. Entra con la cuenta autorizada.':navigator.onLine===false?'Sin conexión. Se sincronizará cuando vuelva.':'No se pudo sincronizar. Se intentará de nuevo.')}finally{quiet=0;busy=null}})();return busy}
 const later=(ms=15000)=>{clearTimeout(timer);timer=setTimeout(()=>{if(user&&dirty(meta()).length)sync()},ms)};
 
 async function enter(u){const m=meta();if(m.uid&&m.uid!==u.uid&&hasData()){if(!await ask('En este dispositivo hay datos de otra cuenta. Para no mezclarlos, se quitarán de aquí y se cargarán los tuyos. Los de la otra cuenta siguen guardados en ella si estaba sincronizada.','Continuar')){await B.signOut();return}
   wipeLocal()}
- const guest=!meta().uid&&hasData();user=u;paintBadge();await sync();if(guest&&meta().uid)toast('Los datos de este dispositivo se añadieron a tu cuenta');redraw()}
+ const guest=!meta().uid&&hasData();user=u;paintBadge();await sync(isNew());if(guest&&meta().uid)toast('Los datos de este dispositivo se añadieron a tu cuenta');redraw()}
 export async function init(opt={}){redraw=opt.redraw||redraw;synced=opt.synced||synced;if(opt.backend)B=opt.backend;else if(FIREBASE)try{B=await (await import('./firebase-backend.js')).default(FIREBASE,native)}catch(e){console.warn('nube',e);return}else return;
  B.onUser(async u=>{if(u&&u.uid!==user?.uid)await enter(u);else if(!u&&user){user=null;state='';paintBadge();redraw()}ready=true});
- onSave(()=>{if(!quiet&&user)later()});document.addEventListener('visibilitychange',()=>{if(!user)return;if(document.hidden){if(dirty(meta()).length)sync()}else if(Date.now()-last>3e5)sync()});addEventListener('online',()=>user&&sync())}
+ onSave(()=>{if(!quiet&&user)later()});document.addEventListener('visibilitychange',()=>{if(!user)return;if(document.hidden){if(dirty(meta()).length)sync()}else if(Date.now()-last>6e4)sync()});setInterval(()=>{if(user&&!document.hidden&&Date.now()-last>3e5)sync()},6e4);addEventListener('online',()=>user&&sync())}
 
 const date=t=>new Date(t).toLocaleString('es',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 export function vAccount(){const m=meta();return `<header class="ph"><a class="back" href="#/ajustes">${icon('back')}Volver</a><h1>Tu cuenta</h1><p>${user?esc(user.email||''):'La app funciona sin cuenta. Con una, tu avance te sigue a otro dispositivo.'}</p></header>`+(user?`<section class="card"><h2>Sincronización</h2><p id="cst" role="status">${esc(state||'Sesión iniciada')}</p>${m.at?`<p class="fine">Última vez: ${date(m.at)}</p>`:''}<div class="row">${btn('Sincronizar ahora','csync',{c:'main'})}</div>${what}</section>

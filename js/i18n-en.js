@@ -1391,6 +1391,21 @@ Aquí no se parecen entre sí: dependen de lo que quieres decir. | These are not
 ¿Cuál va en cada frase? | Which one fits each sentence?
 No se reconoció nada. Prueba otra vez | Nothing was recognised. Try again
 Permite el micrófono o revisa la conexión | Allow the microphone or check your connection
+La app está al día | The app is up to date
+Versión de la app | App version
+Buscar actualizaciones | Check for updates
+Actualizar ahora | Update now
+Actualizar | Update
+Buscando… | Checking…
+Sincronizando y actualizando… | Syncing and updating…
+Hay una versión nueva lista. | A new version is ready.
+Tu avance se conserva y se sincroniza. Si sigues, se aplicará al cambiar de pantalla. | Your progress is kept and synced. If you carry on, it will be applied when you change screens.
+Descargando la versión nueva… | Downloading the new version…
+Ya tienes la versión más reciente. | You already have the latest version.
+No se pudo comprobar. Revisa la conexión. | Couldn’t check. Check your connection.
+Las versiones nuevas llegan solas. Tu avance se conserva y se sincroniza. | New versions arrive by themselves. Your progress is kept and synced.
+Ocultar aviso | Hide notice
+Perderás las respuestas de este ejercicio que aún no corregiste. ¿Actualizar ahora? | You will lose the answers in this exercise that you haven’t checked yet. Update now?
 `;
 // Textos con números o nombres dentro. t traduce la pieza capturada.
 export const PAT=[
@@ -1400,7 +1415,7 @@ export const PAT=[
 [/^El tono más intenso es tu meta diaria de (\d+) minutos\.$/,m=>`The darkest shade is your daily goal of ${m[1]} minutes.`],[/^Media de (\d) de 5 habilidades$/,m=>`Average of ${m[1]} of 5 skills`],
 [/^Tu media es (\d+) en la escala de Cambridge\. B2 empieza en 160\.$/,m=>`Your average is ${m[1]} on the Cambridge scale. B2 starts at 160.`],[/^Últimos intentos: (.+)$/,m=>`Latest attempts: ${m[1].replaceAll(' %','%')}`],
 [/^(Reading|Use of English|Writing|Listening|Speaking), últimas doce semanas: (?:de (\d+) a )?(\d+)$/,m=>`${m[1]}, last twelve weeks: ${m[2]?`from ${m[2]} to `:''}${m[3]}`],[/^(Reading|Use of English|Writing|Listening|Speaking): (\d+), (.+?)(?:\. Hace un mes, (\d+))?$/,(m,t)=>`${m[1]}: ${m[2]}, ${t(m[3])}${m[4]?`. A month ago, ${m[4]}`:''}`],
-[/^Frase (\d+) de (\d+)$/,m=>`Sentence ${m[1]} of ${m[2]}`],[/^Párrafo (\d)$/,m=>`Paragraph ${m[1]}`],[/^B2: tu nivel objetivo \((\d+) de (\d+)\)$/,m=>`B2: your target level (${m[1]} of ${m[2]})`],[/^C1: para cuando las de B2 te resulten cómodas \((\d+) de (\d+)\)$/,m=>`C1: for when B2 feels comfortable (${m[1]} of ${m[2]})`],[/^(\d+) casi bien\. $/,m=>`${m[1]} almost right. `],[/^«(.+)» en inglés$/,m=>`“${m[1]}” in English`],
+[/^Tienes la versión (.+)\.$/,m=>`You have version ${m[1]}.`],[/^Actualizada a la versión (.+)$/,m=>`Updated to version ${m[1]}`],[/^Frase (\d+) de (\d+)$/,m=>`Sentence ${m[1]} of ${m[2]}`],[/^Párrafo (\d)$/,m=>`Paragraph ${m[1]}`],[/^B2: tu nivel objetivo \((\d+) de (\d+)\)$/,m=>`B2: your target level (${m[1]} of ${m[2]})`],[/^C1: para cuando las de B2 te resulten cómodas \((\d+) de (\d+)\)$/,m=>`C1: for when B2 feels comfortable (${m[1]} of ${m[2]})`],[/^(\d+) casi bien\. $/,m=>`${m[1]} almost right. `],[/^«(.+)» en inglés$/,m=>`“${m[1]}” in English`],
 [/^(\d+) de (\d+)$/,(m)=>`${m[1]} of ${m[2]}`],
 [/^(\d+) de (\d+) hechos$/,m=>`${m[1]} of ${m[2]} done`],
 [/^(\d+) de (\d+) sueltas$/,m=>`${m[1]} of ${m[2]} fluent`],

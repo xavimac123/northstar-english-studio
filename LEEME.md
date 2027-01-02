@@ -4,7 +4,7 @@ App web para dos cosas: preparar el examen Cambridge B2 First y llevar el regist
 
 ## Publicar
 
-GitHub Pages sirve la rama `main` desde la raíz. Al subir cambios, sube carpetas completas y aumenta `VERSION` en `sw.js` para que los celulares reciban la actualización.
+GitHub Pages sirve la rama `main` desde la raíz. Al subir cambios, sube carpetas completas y aumenta el número de `version.js` para que los equipos reciban la actualización. `js/update.js` la busca al abrir, al volver a la app y cada 15 minutos; avisa con un botón, sincroniza y recarga. Si no se pulsa, se aplica al cambiar de pantalla.
 
 No subas copias de seguridad a este repositorio: es público y las copias llevan los nombres de tus hijos.
 

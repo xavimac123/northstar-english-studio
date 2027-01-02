@@ -26,6 +26,7 @@ import {vExams} from './exams.js';
 import {vSyn} from './syn.js';
 import * as DI from './dilo.js';
 import * as LC from './lect.js';
+import * as UP from './update.js';
 const K=EDITION.kids?await import('./kids.js'):null;
 load();
 const NAV={b2:[['','Hoy','today'],['practicar','Practicar','practice'],['aprender','Aprender','learn'],['repaso','Repaso','cards'],['progreso','Progreso','progress'],['diccionario','Diccionario','search']]};if(K)NAV.kids=K.NAV;
@@ -40,7 +41,7 @@ function render(keep){LX.closeDict();A.stopAll();L.stop();DK.stop();SY.stop();RD
  $('#main').innerHTML=(canSave?'':'<div class="note bad">Este navegador no permite guardar. Descarga una copia en Ajustes antes de salir.</div>')+(V[r]||A.vToday)(...a);
  if(!keep){scrollTo(0,0);document.title=($('#main h1')?.textContent||'Hoy')+' | Northstar'}A.wcount();native?.screen?.(r);H.onRender();SY.onRender();SN.onRender();D.unmark();if($('#ex'))D.loadDict().catch(()=>{});if(sp==='b2'){L.mockUI();H.count()}}
 const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-function settings(){const s=S.settings,vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return `<header class="ph"><h1>Ajustes y copias</h1></header>${CL.settingsCard()}<div class="two"><section class="card"><h2>Mi examen</h2><label class="f">Fecha del B2 First<input type="date" data-set="exam" value="${s.exam}"></label><p class="fine">¿Aún sin fecha? <a href="https://www.cambridgeenglish.org/exams-and-tests/first/exam-dates/" target="_blank" rel="noopener">Mira las fechas de 2027</a> y confirma con el centro. Una fecha real es lo que convierte el estudio en un plan.</p>
+function settings(){const s=S.settings,vs=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^en/i.test(v.lang));return `<header class="ph"><h1>Ajustes y copias</h1></header>${CL.settingsCard()}${UP.card()}<div class="two"><section class="card"><h2>Mi examen</h2><label class="f">Fecha del B2 First<input type="date" data-set="exam" value="${s.exam}"></label><p class="fine">¿Aún sin fecha? <a href="https://www.cambridgeenglish.org/exams-and-tests/first/exam-dates/" target="_blank" rel="noopener">Mira las fechas de 2027</a> y confirma con el centro. Una fecha real es lo que convierte el estudio en un plan.</p>
  <label class="f">Minutos por día<select data-set="minutes">${[15,30,45,60].map(n=>`<option ${n==s.minutes?'selected':''}>${n}</option>`).join('')}</select></label><label class="f">Tarjetas nuevas por día<select data-set="newCards">${[4,8,12,16].map(n=>`<option ${n==s.newCards?'selected':''}>${n}</option>`).join('')}</select></label>
  <fieldset class="f"><legend>Acento de palabras y frases</legend>${seg("acc",[["us","Estados Unidos"],["uk","Reino Unido"]],accent())}</fieldset><label class="f">Voz de respaldo<select data-set="voice"><option value="">Automática, según el acento</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===s.voice?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label><p class="fine">El respaldo solo habla cuando una palabra o frase no está grabada en la app.</p>${btn('Probar voz','testv',{i:'sound'})}</section>
  <section class="card"><h2>Mi semana</h2>${[1,2,3,4,5,6,0].map(d=>`<label class="f line2">${DAYS[d]}<select data-week="${d}">${Object.entries(A.SK).map(([k,v])=>`<option value="${k}" ${s.week[d]===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>`).join('')}</section></div>
@@ -61,7 +62,7 @@ async function fsync(ask){if(!fh)return;try{const o={mode:'readwrite'};if(await 
  const w=await fh.createWritable();await w.write(JSON.stringify(S));await w.close();fsay('Guardado en '+fh.name+' a las '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}))}catch(e){fsay('No se pudo guardar en el archivo. Tus datos siguen en este navegador.')}}
 let quiet=0;const replaceQuiet=m=>{quiet=1;replace(m);quiet=0};
 onSave(()=>{if(fh&&!quiet){clearTimeout(ft);ft=setTimeout(fsync,2500)}});
-const acts={idioma(){I18.set(I18.lang()==='en'?'es':'en')},tema(){const d=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(d);const r=$(`[name=theme][value=${d}]`);if(r)r.checked=true},adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.actions,...L.actions,...VB.actions,...DK.actions,...H.actions,...D.actions,...LX.actions,...SY.actions,...GM.actions,...SN.actions,...RD.actions,...LW.actions,...DI.actions,...LC.actions,
+const acts={idioma(){I18.set(I18.lang()==='en'?'es':'en')},tema(){const d=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(d);const r=$(`[name=theme][value=${d}]`);if(r)r.checked=true},adspriv(){native.adsPrivacy()},...A.actions,...K?.actions,...CL.actions,...L.actions,...VB.actions,...DK.actions,...H.actions,...D.actions,...LX.actions,...SY.actions,...GM.actions,...SN.actions,...RD.actions,...LW.actions,...DI.actions,...LC.actions,...UP.actions,
  addw(v){A.actions.addw(v);if($('#wl'))L.paintWords()},
  testv(){speak('What I like most about it is the peace and quiet.',S.settings.voice)},
  async export(){await send(`northstar-${iso()}.json`,JSON.stringify(S))},
@@ -89,8 +90,5 @@ media.get('file').then(h=>{if(h){fh=h;fsay('Vinculado a '+h.name);fsync()}}).cat
 navigator.storage?.persist?.();
 // El diccionario se guarda solo, sin prisa, para tenerlo sin conexión.
 if(!navigator.connection?.saveData)setTimeout(LX.prefetch,9000);
-if(!native&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
- // Una versión nueva se aplica sola: en cuanto cambies de pantalla, sin cortar un ejercicio a medias.
- const sw=navigator.serviceWorker;let had=!!sw.controller,stale=0;sw.addEventListener('controllerchange',()=>{if(had)stale=1;had=true});addEventListener('hashchange',()=>{if(stale){stale=0;location.reload()}});
- sw.register('sw.js',{updateViaCache:'none'}).then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
+UP.init();
 setTimeout(loadVoices,1500);
